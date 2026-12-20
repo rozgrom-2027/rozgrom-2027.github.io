@@ -563,6 +563,80 @@ body.ny-choosing .music-toggle{display:none!important}
   .mav-sent.is-active{background:linear-gradient(90deg,rgba(255,209,102,.38),rgba(255,209,102,.08));box-shadow:-3px 0 0 0 #d9a441}
   .mav-dialog.is-dark .mav-sent:hover{background:rgba(255,214,120,.08)}
   .mav-dialog.is-dark .mav-sent.is-active{background:linear-gradient(90deg,rgba(255,214,120,.22),rgba(255,214,120,.04));box-shadow:-3px 0 0 0 #ffd166}
+
+  /* Итоги года в цифрах */
+  .ny-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:calc(100% - 20px);max-width:960px;margin:0 auto 14px;position:relative;z-index:4}
+  .ny-stat{display:inline-flex;align-items:baseline;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,214,120,.28);background:linear-gradient(180deg,rgba(16,44,66,.72),rgba(10,26,54,.78));color:#e8eef8;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 6px 18px rgba(2,8,22,.28),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .ny-stats__label{flex-basis:100%;text-align:center;font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;color:rgba(255,217,138,.82);margin:0 0 2px;text-shadow:0 1px 8px rgba(2,8,22,.5)}
+  .ny-stat b{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;color:#ffd98a;text-shadow:0 0 12px rgba(255,196,84,.35)}
+  /* Поиск «Найди себя» */
+  .ny-search{display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:700px;margin:0 auto 16px;padding:8px 12px;border-radius:999px;position:relative;z-index:5;
+    background:linear-gradient(180deg,rgba(10,28,52,.86),rgba(7,20,40,.9));border:1px solid rgba(255,214,120,.38);
+    box-shadow:0 10px 26px rgba(2,8,22,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .ny-search:focus-within{border-color:rgba(255,224,150,.85);box-shadow:0 12px 30px rgba(2,8,22,.45),0 0 24px rgba(255,190,80,.16)}
+  .ny-search__icon{font-size:15px;line-height:1;flex:none;opacity:.85}
+  .ny-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:4px 0;line-height:1.2}
+  .ny-search input::placeholder{color:rgba(226,236,250,.55);font-weight:500}
+  .ny-search input::-webkit-search-cancel-button{display:none}
+  .ny-search__clear{flex:none;width:26px;height:26px;padding:0;border-radius:50%;border:1px solid rgba(255,214,120,.35);background:rgba(255,255,255,.06);color:#ffe6a8;font-size:12px;line-height:1;cursor:pointer}
+  .ny-search__clear:hover{background:rgba(255,214,120,.18)}
+  .ny-search__count{flex:none;font-size:11px;font-weight:600;color:#ffd98a;white-space:nowrap}
+  /* подсветка/затемнение результатов */
+  .card{transition:opacity .2s ease,filter .2s ease,transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .card.is-dim{opacity:.22;filter:grayscale(.5)}
+  .card.is-match{border-color:rgba(255,224,150,.95);box-shadow:0 0 0 2px rgba(255,214,120,.55),0 16px 36px rgba(0,0,0,.5),0 0 32px rgba(255,190,80,.28);transform:translateY(-2px)}
+  .card.is-flash,.roster-more__list li.is-flash{animation:nyFlash 1.6s ease}
+  @keyframes nyFlash{0%,100%{box-shadow:0 0 0 0 rgba(255,214,120,0)}25%,60%{box-shadow:0 0 0 3px rgba(255,214,120,.9),0 0 34px rgba(255,196,84,.5)}}
+  .roster-more__list li{transition:opacity .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .roster-more__list li.is-dim{opacity:.28}
+  .roster-more__list li.is-match{border-color:rgba(255,224,150,.9);background:rgba(255,214,120,.16);box-shadow:0 0 0 1px rgba(255,214,120,.4)}
+  .roster-chip{appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;line-height:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+  .roster-chip:focus-visible{outline:2px solid #ffd98a;outline-offset:2px;border-radius:6px}
+  /* Фразы года */
+  .ny-phrases{width:calc(100% - 20px);max-width:960px;margin:18px auto 0;padding:16px 18px 18px;border-radius:18px;position:relative;z-index:4;
+    background:linear-gradient(160deg,rgba(14,34,64,.78) 0%,rgba(9,24,48,.84) 100%);border:1px solid rgba(255,214,120,.28);
+    box-shadow:0 12px 30px rgba(2,8,22,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .ny-phrases__title{margin:0 0 12px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2.2vw,25px);font-weight:400;color:#fff;letter-spacing:.4px}
+  .ny-phrases__title span{display:inline-block;font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#ffd98a;font-weight:700;margin-left:8px;vertical-align:middle}
+  .ny-phrases__cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .ny-phrase{display:inline-block;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,214,120,.26);background:rgba(255,255,255,.05);color:#f3ead9;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px;line-height:1.15;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .ny-phrase--lg{font-size:16px;color:#fff;border-color:rgba(255,214,120,.42)}
+  .ny-phrase--sm{font-size:12.5px;color:#cfdcee;opacity:.92}
+  .ny-phrase--gold{color:#ffe6a8;border-color:rgba(255,214,120,.48);background:rgba(255,214,120,.10)}
+  /* Финальный блок */
+  .ny-finale{width:calc(100% - 20px);max-width:960px;margin:18px auto 0;padding:28px 22px 24px;border-radius:24px;position:relative;z-index:4;text-align:center;overflow:hidden;
+    background:radial-gradient(120% 120% at 50% 0%,rgba(40,110,120,.45),transparent 60%),linear-gradient(160deg,rgba(12,40,42,.92),rgba(10,22,52,.94));border:1px solid rgba(255,214,120,.42);
+    box-shadow:0 16px 40px rgba(2,8,22,.45),inset 0 1px 0 rgba(255,255,255,.1),0 0 40px rgba(255,190,80,.1)}
+  .ny-finale::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.5px),radial-gradient(circle,rgba(255,224,150,.5) 1px,transparent 1.5px);background-size:58px 58px,91px 91px;background-position:12px 18px,40px 44px;opacity:.16}
+  .ny-finale__orn{font-size:12px;letter-spacing:8px;color:#ffd98a;opacity:.85;margin-bottom:8px}
+  .ny-finale h2{position:relative;margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(27px,4.2vw,46px);line-height:1.15;letter-spacing:.5px;background:linear-gradient(180deg,#fff8e6 0%,#ffe6a8 55%,#e8b95e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(255,196,84,.25))}
+  .ny-finale h2 span{white-space:nowrap}
+  .ny-finale__sub{position:relative;margin:10px 0 0;font-size:clamp(14px,1.7vw,17px);font-weight:700;color:#ffe6a8;letter-spacing:.6px}
+  .ny-finale__sign{position:relative;margin:8px auto 0;max-width:620px;font-size:13px;line-height:1.55;color:#d7e2f1}
+  .ny-share-row{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:18px}
+  .ny-share-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,214,120,.45);background:linear-gradient(180deg,#ffdf8a,#eeb044);color:#1d1406;font:inherit;font-size:13px;font-weight:700;line-height:1;cursor:pointer;text-decoration:none;box-shadow:0 6px 18px rgba(255,180,70,.25);transition:transform .15s ease,filter .15s ease}
+  .ny-share-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .ny-share-btn:focus-visible{outline:2px solid #ffe08a;outline-offset:3px}
+  .ny-share-btn--alt{background:rgba(255,255,255,.08);color:#ffe6a8;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .ny-share-btn--alt:hover{background:rgba(255,214,120,.16)}
+  .ny-share-status{flex-basis:100%;min-height:1.1em;font-size:12px;font-weight:600;color:#9fe6b5}
+  body.mode-tall .ny-phrases,body.mode-tall .ny-finale{max-width:none;width:100%;margin-left:0;margin-right:0}
+  body.mode-tall .ny-stats,body.mode-tall .ny-search{max-width:none;width:100%}
+  @media (max-width:640px){
+    .ny-stats{gap:6px;margin-bottom:12px}
+    .ny-stat{padding:6px 9px;font-size:10.5px;gap:4px}
+    .ny-stat b{font-size:14px}
+    .ny-search{width:100%;margin-bottom:14px;padding:7px 10px;gap:6px}
+    .ny-search input{font-size:13px}
+    .ny-search__count{font-size:10px}
+    .ny-phrases,.ny-finale{width:100%;margin-top:14px;padding:14px 12px 16px;border-radius:16px}
+    .ny-phrase{font-size:12.5px;padding:7px 10px}
+    .ny-phrase--lg{font-size:14px}
+    .ny-phrase--sm{font-size:11.5px}
+    .ny-finale{padding:22px 14px 20px}
+    .ny-finale__sign{font-size:12px}
+    .ny-share-btn{padding:9px 13px;font-size:12px}
+  }
 </style>
 </head>
 <body class="ny-choosing">
@@ -617,6 +691,14 @@ body.ny-choosing .music-toggle{display:none!important}
   <p>Церемония вручения званий. Барабанная дробь… 🥁</p>
   <p class="collective">✨ «Семья года» — всему союзу РОЗ. Мы не просто союз, мы семья. ✨</p>
 </header>
+<div class="ny-stats" role="list" aria-label="Итоги года в цифрах">
+  <span class="ny-stats__label" aria-hidden="true">Итоги года в цифрах</span>
+  <span class="ny-stat" role="listitem"><b>39</b> героев</span>
+  <span class="ny-stat" role="listitem"><b>6</b> званий</span>
+  <span class="ny-stat" role="listitem"><b>47</b> участников в составе</span>
+  <span class="ny-stat" role="listitem"><b>8</b> минут письма Мав</span>
+  <span class="ny-stat" role="listitem"><b>1</b> новогодний фильм</span>
+</div>
 <a class="film-cta" id="film-cta" href="motion.html" target="_blank" rel="noopener">
   <span class="film-cta__icon" aria-hidden="true">🎬</span>
   <span class="film-cta__text">
@@ -637,18 +719,57 @@ body.ny-choosing .music-toggle{display:none!important}
   <span class="mav-cta__play">Открыть <span aria-hidden="true">→</span></span>
 </button>
 
+<div class="ny-search" role="search">
+  <span class="ny-search__icon" aria-hidden="true">🔍</span>
+  <input id="ny-search-input" type="search" placeholder="Найди себя: введи ник…" aria-label="Поиск участника по нику" autocomplete="off" spellcheck="false">
+  <button type="button" id="ny-search-clear" class="ny-search__clear" aria-label="Очистить поиск" hidden>✕</button>
+  <span class="ny-search__count" id="ny-search-count" role="status" aria-live="polite"></span>
+</div>
+
 <main class="grid" id="grid"></main>
 
 <details class="roster-more" id="roster-more">
   <summary><span class="roster-more__title">Наш состав</span><span class="roster-more__sub">Участники союза</span><span class="roster-more__chev" aria-hidden="true"></span></summary>
-  <ul class="roster-more__list"><li>stranNik313</li><li>Vira</li><li>Venera</li><li>Den007</li><li>Huligan</li><li>SoNick</li><li>beshenyitapochek</li><li>Stasya</li><li>Lana</li><li>Prus</li><li>Диверсант</li><li>Dim113</li><li>Kotyu</li><li>Nyusha</li><li>Mommy</li><li>Kolo</li><li>Перец68</li><li>Вован</li><li>Сашка</li><li>Chelentano</li><li>Olgagim63</li><li>Mejai</li><li>Doha44</li><li>IronFelix</li><li>Rina</li><li>Компот</li><li>Грешник</li><li>VipAlison</li><li>MaryBS</li><li>Александр79</li><li>Evgeniy.259</li><li>Беломорканал</li><li>Мафдет</li><li>Russ</li><li>uboynayashnyaga</li><li>Molly</li><li>Soslan</li><li>Anastasia Steele</li><li>Nicolay.263</li><li>Белка&amp;&amp;</li><li>Елена95</li><li>:):)</li><li>korist0325</li><li>Юми</li><li>Lera</li><li>Смешинка)</li><li>Анубис</li></ul>
+  <ul class="roster-more__list"><li data-nick="stranNik313"><button type="button" class="roster-chip" data-nick="stranNik313">stranNik313</button></li><li data-nick="Vira"><button type="button" class="roster-chip" data-nick="Vira">Vira</button></li><li data-nick="Venera"><button type="button" class="roster-chip" data-nick="Venera">Venera</button></li><li data-nick="Den007"><button type="button" class="roster-chip" data-nick="Den007">Den007</button></li><li data-nick="Huligan"><button type="button" class="roster-chip" data-nick="Huligan">Huligan</button></li><li data-nick="SoNick"><button type="button" class="roster-chip" data-nick="SoNick">SoNick</button></li><li data-nick="beshenyitapochek"><button type="button" class="roster-chip" data-nick="beshenyitapochek">beshenyitapochek</button></li><li data-nick="Stasya"><button type="button" class="roster-chip" data-nick="Stasya">Stasya</button></li><li data-nick="Lana"><button type="button" class="roster-chip" data-nick="Lana">Lana</button></li><li data-nick="Prus"><button type="button" class="roster-chip" data-nick="Prus">Prus</button></li><li data-nick="Диверсант"><button type="button" class="roster-chip" data-nick="Диверсант">Диверсант</button></li><li data-nick="Dim113"><button type="button" class="roster-chip" data-nick="Dim113">Dim113</button></li><li data-nick="Kotyu"><button type="button" class="roster-chip" data-nick="Kotyu">Kotyu</button></li><li data-nick="Nyusha"><button type="button" class="roster-chip" data-nick="Nyusha">Nyusha</button></li><li data-nick="Mommy"><button type="button" class="roster-chip" data-nick="Mommy">Mommy</button></li><li data-nick="Kolo"><button type="button" class="roster-chip" data-nick="Kolo">Kolo</button></li><li data-nick="Перец68"><button type="button" class="roster-chip" data-nick="Перец68">Перец68</button></li><li data-nick="Вован"><button type="button" class="roster-chip" data-nick="Вован">Вован</button></li><li data-nick="Сашка"><button type="button" class="roster-chip" data-nick="Сашка">Сашка</button></li><li data-nick="Chelentano"><button type="button" class="roster-chip" data-nick="Chelentano">Chelentano</button></li><li data-nick="Olgagim63"><button type="button" class="roster-chip" data-nick="Olgagim63">Olgagim63</button></li><li data-nick="Mejai"><button type="button" class="roster-chip" data-nick="Mejai">Mejai</button></li><li data-nick="Doha44"><button type="button" class="roster-chip" data-nick="Doha44">Doha44</button></li><li data-nick="IronFelix"><button type="button" class="roster-chip" data-nick="IronFelix">IronFelix</button></li><li data-nick="Rina"><button type="button" class="roster-chip" data-nick="Rina">Rina</button></li><li data-nick="Компот"><button type="button" class="roster-chip" data-nick="Компот">Компот</button></li><li data-nick="Грешник"><button type="button" class="roster-chip" data-nick="Грешник">Грешник</button></li><li data-nick="VipAlison"><button type="button" class="roster-chip" data-nick="VipAlison">VipAlison</button></li><li data-nick="MaryBS"><button type="button" class="roster-chip" data-nick="MaryBS">MaryBS</button></li><li data-nick="Александр79"><button type="button" class="roster-chip" data-nick="Александр79">Александр79</button></li><li data-nick="Evgeniy.259"><button type="button" class="roster-chip" data-nick="Evgeniy.259">Evgeniy.259</button></li><li data-nick="Беломорканал"><button type="button" class="roster-chip" data-nick="Беломорканал">Беломорканал</button></li><li data-nick="Мафдет"><button type="button" class="roster-chip" data-nick="Мафдет">Мафдет</button></li><li data-nick="Russ"><button type="button" class="roster-chip" data-nick="Russ">Russ</button></li><li data-nick="uboynayashnyaga"><button type="button" class="roster-chip" data-nick="uboynayashnyaga">uboynayashnyaga</button></li><li data-nick="Molly"><button type="button" class="roster-chip" data-nick="Molly">Molly</button></li><li data-nick="Soslan"><button type="button" class="roster-chip" data-nick="Soslan">Soslan</button></li><li data-nick="Anastasia Steele"><button type="button" class="roster-chip" data-nick="Anastasia Steele">Anastasia Steele</button></li><li data-nick="Nicolay.263"><button type="button" class="roster-chip" data-nick="Nicolay.263">Nicolay.263</button></li><li data-nick="Белка&amp;&amp;"><button type="button" class="roster-chip" data-nick="Белка&amp;&amp;">Белка&amp;&amp;</button></li><li data-nick="Елена95"><button type="button" class="roster-chip" data-nick="Елена95">Елена95</button></li><li data-nick=":):)"><button type="button" class="roster-chip" data-nick=":):)">:):)</button></li><li data-nick="korist0325"><button type="button" class="roster-chip" data-nick="korist0325">korist0325</button></li><li data-nick="Юми"><button type="button" class="roster-chip" data-nick="Юми">Юми</button></li><li data-nick="Lera"><button type="button" class="roster-chip" data-nick="Lera">Lera</button></li><li data-nick="Смешинка)"><button type="button" class="roster-chip" data-nick="Смешинка)">Смешинка)</button></li><li data-nick="Анубис"><button type="button" class="roster-chip" data-nick="Анубис">Анубис</button></li></ul>
 </details>
+
+<section class="ny-phrases" aria-labelledby="ny-phrases-title">
+  <h2 class="ny-phrases__title" id="ny-phrases-title">Фразы года <span>из письма Мав</span></h2>
+  <div class="ny-phrases__cloud">
+    <span class="ny-phrase ny-phrase--lg">«Мои хорошие»</span>
+    <span class="ny-phrase">«сколько бм, якорей»</span>
+    <span class="ny-phrase ny-phrase--sm">«поднять щиты»</span>
+    <span class="ny-phrase ny-phrase--gold">«делаем ВС»</span>
+    <span class="ny-phrase">«так и было задумано»</span>
+    <span class="ny-phrase ny-phrase--lg">«Игру по-крупному»</span>
+    <span class="ny-phrase ny-phrase--sm">«креееп/сбивай»</span>
+    <span class="ny-phrase ny-phrase--gold">«дайте капканы»</span>
+    <span class="ny-phrase">«Добрый вечер»</span>
+    <span class="ny-phrase ny-phrase--sm">«Спортлото»</span>
+    <span class="ny-phrase">«чаепития прямо на поле боя»</span>
+    <span class="ny-phrase ny-phrase--sm">«реалити-шоу»</span>
+    <span class="ny-phrase ny-phrase--gold">«отдельный подкаст»</span>
+    <span class="ny-phrase">«Ну, почти всегда»</span>
+  </div>
+</section>
 
 <footer>
   <p class="sign">✨ От летописца: спасибо всем, кто был с нами в этом году. Вы лучшие. Даже когда проспали ивент. Даже когда включили не тот бафф. Даже когда написали капсом. С Новым годом, союз РОЗ! ✨</p>
 </footer>
 
 <section class="final" id="final"></section>
+
+<section class="ny-finale" id="ny-finale" aria-labelledby="ny-finale-title">
+  <div class="ny-finale__orn" aria-hidden="true">✦ ✦ ✦</div>
+  <h2 id="ny-finale-title">С Новым годом, РОЗ! <span>2027</span></h2>
+  <p class="ny-finale__sub">Мы — одна семья. Больше, чем просто игра.</p>
+  <p class="ny-finale__sign">Спасибо, что были рядом в этом году. Обнимите своих — и до встречи в новом году ✨</p>
+  <div class="ny-share-row">
+    <button type="button" class="ny-share-btn" id="ny-share">🔗 Поделиться</button>
+    <a class="ny-share-btn ny-share-btn--alt" id="ny-postcard" href="postcard-2027.jpg" download="Союз ROZ[grom] — с Новым годом 2027.jpg">🖼 Скачать открытку</a>
+    <span class="ny-share-status" id="ny-share-status" role="status" aria-live="polite"></span>
+  </div>
+</section>
 </div>
 </div>
 
@@ -669,7 +790,7 @@ const order=players;
 function capHTML(){return '<div class="cap"><div class="body"></div><div class="fur"></div><div class="pom"></div></div>';}
 
 order.forEach(p=>{
-  const c=document.createElement("div");c.className="card";
+  const c=document.createElement("div");c.className="card";c.dataset.nick=p.n;
   const photo=p.img
     ?'<div class="photo-wrap"><img src="'+p.img+'" alt="'+p.n+'"></div>'
     :'<div class="photo-wrap"><div class="no-photo">'+p.n[0].toUpperCase()+'</div></div>';
@@ -999,6 +1120,80 @@ fin.innerHTML+=html+'</ul>'
   window.addEventListener('resize', updProg);
   setInterval(function(){ if(!modal.hidden && !audio.paused){ upd(); syncNow(); } }, 250);
   updProg(); upd(); setPlay(); syncNow();
+})();
+</script>
+
+<script>
+(function(){
+  /* Поиск «Найди себя» + кликабельный состав */
+  var input=document.getElementById('ny-search-input');
+  if(input){
+    var clearBtn=document.getElementById('ny-search-clear'), countEl=document.getElementById('ny-search-count');
+    var grid=document.getElementById('grid'), roster=document.getElementById('roster-more');
+    var cards=grid?Array.prototype.slice.call(grid.querySelectorAll('.card')):[];
+    var rosterItems=roster?Array.prototype.slice.call(roster.querySelectorAll('li[data-nick]')):[];
+    var autoOpened=false;
+    function norm(v){ return String(v||'').toLowerCase().replace(/ё/g,'е').trim(); }
+    function flash(el){ if(!el) return; el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); setTimeout(function(){ el.classList.remove('is-flash'); }, 1800); }
+    function apply(){
+      var q=norm(input.value), cm=0, rm=0;
+      cards.forEach(function(c){ var m=!!q && norm(c.dataset.nick).indexOf(q)!==-1; c.classList.toggle('is-match',m); c.classList.toggle('is-dim',!!q && !m); if(m) cm++; });
+      rosterItems.forEach(function(li){ var m=!!q && norm(li.dataset.nick).indexOf(q)!==-1; li.classList.toggle('is-match',m); li.classList.toggle('is-dim',!!q && !m); if(m) rm++; });
+      if(q && rm>0){ if(roster && !roster.open){ roster.open=true; autoOpened=true; } }
+      else if(!q && autoOpened && roster){ roster.open=false; autoOpened=false; }
+      if(clearBtn) clearBtn.hidden=!q;
+      if(!countEl) return;
+      if(!q){ countEl.textContent=''; return; }
+      if(cm+rm===0){ countEl.textContent='Никого не нашли'; }
+      else { var parts=[]; if(cm) parts.push('карточек: '+cm); if(rm) parts.push('в составе: '+rm); countEl.textContent='Найдено — '+parts.join(', '); }
+    }
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', function(e){
+      if(e.key==='Escape'){ input.value=''; apply(); return; }
+      if(e.key!=='Enter') return;
+      e.preventDefault(); var q=norm(input.value); if(!q) return;
+      var card=cards.filter(function(c){return norm(c.dataset.nick)===q;})[0] || cards.filter(function(c){return norm(c.dataset.nick).indexOf(q)!==-1;})[0];
+      if(card){ card.scrollIntoView({behavior:'smooth',block:'center'}); flash(card); return; }
+      var li=rosterItems.filter(function(li){return norm(li.dataset.nick)===q;})[0] || rosterItems.filter(function(li){return norm(li.dataset.nick).indexOf(q)!==-1;})[0];
+      if(li){ if(roster) roster.open=true; li.scrollIntoView({behavior:'smooth',block:'center'}); flash(li); }
+    });
+    if(clearBtn) clearBtn.addEventListener('click', function(){ input.value=''; apply(); input.focus(); });
+    if(roster) roster.addEventListener('click', function(e){
+      var btn=e.target.closest?e.target.closest('.roster-chip'):null; if(!btn) return;
+      var nick=btn.getAttribute('data-nick');
+      var card=cards.filter(function(c){return c.dataset.nick===nick;})[0];
+      if(!card){ var nn=norm(nick); card=cards.filter(function(c){ var cn=norm(c.dataset.nick); return cn.length>=3 && nn.indexOf(cn)!==-1; })[0]; }
+      if(card){
+        if(input.value && norm(nick).indexOf(norm(input.value))===-1){ input.value=''; apply(); }
+        card.scrollIntoView({behavior:'smooth',block:'center'}); flash(card);
+      }
+      else { input.value=nick; apply(); var li=btn.closest('li'); li.scrollIntoView({behavior:'smooth',block:'center'}); flash(li); }
+    });
+  }
+  /* Поделиться ссылкой */
+  var shareBtn=document.getElementById('ny-share'), shareStatus=document.getElementById('ny-share-status');
+  if(shareBtn){
+    var shareUrl=(location.protocol==='file:')?'https://rozgrom-2027.github.io/':location.href;
+    var shareTimer=0;
+    function shareMsg(msg){ if(!shareStatus) return; shareStatus.textContent=msg; clearTimeout(shareTimer); shareTimer=setTimeout(function(){ shareStatus.textContent=''; }, 2800); }
+    function copyUrl(){
+      function fallbackCopy(){ var ta=document.createElement('textarea'); ta.value=shareUrl; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.focus(); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); shareMsg(ok?'Ссылка скопирована':'Скопируй ссылку: '+shareUrl); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(shareUrl).then(function(){ shareMsg('Ссылка скопирована'); }, fallbackCopy); } else fallbackCopy();
+    }
+    function isMobileShare(){
+      try{
+        if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return true;
+        if(window.matchMedia && window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(hover: hover)').matches) return true;
+      }catch(e){}
+      return false;
+    }
+    shareBtn.addEventListener('click', function(){
+      var data={title:'Союз ROZ[grom] — итоги года', text:'Новогоднее поздравление союзу ROZ[grom]: 39 героев, итоги года и письмо Мав', url:shareUrl};
+      if(isMobileShare() && navigator.share){
+        navigator.share(data).then(function(){ shareMsg('Спасибо, что поделился!'); }, function(err){ if(err && err.name==='AbortError') return; copyUrl(); });
+      } else copyUrl();
+    });
+  }
 })();
 </script>
 </body>

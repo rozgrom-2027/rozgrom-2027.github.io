@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#04110d">
-<title>Союз ROZ[grom] — С Новым годом!</title>
+<title>Больше, чем игра — Союз ROZ[grom]</title>
 <style>
   :root{
     --gold:#e8c47a;
@@ -199,6 +199,11 @@
   @media (prefers-reduced-motion:reduce){
     *{scroll-behavior:auto!important}
   }
+
+  .site-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;padding:8px 14px;border-radius:999px;border:1px solid rgba(232,196,122,.35);color:var(--gold-2);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.04em;background:rgba(4,17,13,.45);transition:background .15s,border-color .15s}
+  .site-back:hover{background:rgba(232,196,122,.14);border-color:rgba(232,196,122,.6)}
+  .site-back:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
+  .site-back--top{margin-top:0;padding:7px 11px;font-size:11px;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -207,6 +212,7 @@
 <div class="topbar">
   <div class="brand"><b>ROZ[grom]</b><span>• новогоднее поздравление</span></div>
   <div class="top-actions">
+    <a class="site-back site-back--top" href="https://rozgrom-2027.github.io/">← На сайт</a>
     <div class="seg" role="group" aria-label="Формат видео">
       <button type="button" data-fmt="16x9" class="active">16:9</button>
       <button type="button" data-fmt="9x16">9:16</button>
@@ -234,6 +240,7 @@
       <button type="button" data-fmt="9x16">9:16 — телефон</button>
     </div>
     <div class="start-note">Со звуком • 1:30 • <span>ABBA — Happy New Year</span></div>
+    <a class="site-back" href="https://rozgrom-2027.github.io/">← Вернуться на сайт</a>
   </div>
 </div>
 
