@@ -386,6 +386,21 @@ body.ny-choosing .music-toggle{display:none!important}
   .ny-scroll{scroll-behavior:auto}
 }
 
+
+  /* Состав союза: свёрнутый список остальных участников */
+  .roster-more{max-width:960px;width:calc(100% - 20px);margin:18px auto 0;position:relative;z-index:4;overflow:hidden;border-radius:16px;
+    background:linear-gradient(160deg,rgba(14,34,64,.80) 0%,rgba(9,24,48,.86) 100%);border:1px solid rgba(255,214,120,.28);
+    box-shadow:0 12px 30px rgba(2,8,22,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .roster-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;user-select:none}
+  .roster-more summary::-webkit-details-marker{display:none}
+  .roster-more summary:focus-visible{outline:2px solid #ffd98a;outline-offset:-2px;border-radius:14px}
+  .roster-more__title{font-size:15px;font-weight:700;color:#fff;letter-spacing:.4px}
+  .roster-more__sub{font-size:12px;color:var(--gold);font-weight:600}
+  .roster-more__chev{margin-left:auto;width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s ease;flex:none}
+  .roster-more[open] .roster-more__chev{transform:rotate(-135deg)}
+  .roster-more__list{list-style:none;margin:0;padding:2px 18px 18px;display:flex;flex-wrap:wrap;gap:8px}
+  .roster-more__list li{font-size:12.5px;line-height:1;color:#f3ead9;background:rgba(255,255,255,.06);border:1px solid rgba(255,214,120,.18);border-radius:999px;padding:7px 11px;white-space:nowrap}
+  @media (max-width:640px){.roster-more summary{padding:12px 14px;gap:8px}.roster-more__list{padding:0 14px 14px;gap:6px}.roster-more__list li{font-size:12px;padding:6px 10px}}
 </style>
 </head>
 <body class="ny-choosing">
@@ -448,6 +463,11 @@ body.ny-choosing .music-toggle{display:none!important}
 </footer>
 
 <section class="final" id="final"></section>
+
+<details class="roster-more" id="roster-more">
+  <summary><span class="roster-more__title">Наш состав</span><span class="roster-more__sub">Участники союза</span><span class="roster-more__chev" aria-hidden="true"></span></summary>
+  <ul class="roster-more__list"><li>stranNik313</li><li>Vira</li><li>Venera</li><li>Den007</li><li>Huligan</li><li>SoNick</li><li>beshenyitapochek</li><li>Stasya</li><li>Lana</li><li>Prus</li><li>Диверсант</li><li>Dim113</li><li>Kotyu</li><li>Nyusha</li><li>Mommy</li><li>Kolo</li><li>Перец68</li><li>Вован</li><li>Сашка</li><li>Chelentano</li><li>Olgagim63</li><li>Mejai</li><li>Doha44</li><li>IronFelix</li><li>Rina</li><li>Компот</li><li>Грешник</li><li>VipAlison</li><li>MaryBS</li><li>Александр79</li><li>Evgeniy.259</li></ul>
+</details>
 </div>
 </div>
 
