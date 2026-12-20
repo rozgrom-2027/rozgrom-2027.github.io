@@ -444,6 +444,68 @@ body.ny-choosing .music-toggle{display:none!important}
   .ny-up:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
   body.ny-choosing .ny-up{display:none!important}
   @media (max-width:640px){.ny-up{right:10px;bottom:62px;width:40px;height:40px;font-size:18px}}
+
+  /* Письмо от Мав: баннер и модальное окно «читать / слушать» */
+  .mav-cta{display:flex;align-items:center;gap:14px;width:calc(100% - 20px);max-width:960px;margin:0 auto 16px;padding:12px 16px;border-radius:18px;position:relative;z-index:4;cursor:pointer;text-align:left;font:inherit;color:#eef3fb;
+    background:linear-gradient(120deg,rgba(74,54,26,.58),rgba(20,40,54,.86));border:1px solid rgba(255,214,120,.45);
+    box-shadow:0 10px 28px rgba(2,8,22,.42),0 0 26px rgba(255,185,80,.10);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .mav-cta:hover{transform:translateY(-2px);border-color:rgba(255,224,150,.9);box-shadow:0 16px 36px rgba(2,8,22,.55),0 0 30px rgba(255,190,80,.2)}
+  .mav-cta:focus-visible{outline:2px solid #ffd98a;outline-offset:3px}
+  .mav-cta__avatar,.mav-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,214,120,.75);box-shadow:0 4px 14px rgba(0,0,0,.4);background:#0e2238}
+  .mav-cta__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .mav-cta__eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#ffd98a;font-weight:700}
+  .mav-cta__title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(18px,2.4vw,26px);color:#fff;line-height:1.15;text-shadow:0 2px 12px rgba(240,196,84,.35)}
+  .mav-cta__sub{font-size:12px;color:#d7e2f1;line-height:1.4}
+  .mav-cta__play{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#1d1406;background:linear-gradient(180deg,#ffdf8a,#eeb044);padding:9px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(255,180,70,.3);white-space:nowrap}
+  body.mode-tall .mav-cta{max-width:none;width:100%;margin:0 0 14px;padding:10px 12px;gap:10px}
+  body.mav-open{overflow:hidden}
+  .mav-modal{position:fixed;inset:0;z-index:10002;display:flex;align-items:center;justify-content:center;padding:20px}
+  .mav-modal[hidden]{display:none!important}
+  .mav-modal__backdrop{position:absolute;inset:0;background:rgba(2,8,18,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .mav-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(880px,96vw);max-height:min(90vh,920px);border-radius:24px;overflow:hidden;background:#0b1f3a;border:1px solid rgba(255,214,120,.5);box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 60px rgba(255,190,90,.15)}
+  .mav-head{display:flex;align-items:center;gap:12px;padding:14px 18px;flex:none;background:linear-gradient(180deg,rgba(20,54,74,.92),rgba(10,24,48,.96));border-bottom:1px solid rgba(255,214,120,.22)}
+  .mav-head .mav-avatar{width:52px;height:52px}
+  .mav-head__txt{min-width:0}
+  .mav-head h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2.4vw,25px);color:#fff;line-height:1.15;text-shadow:0 2px 12px rgba(240,196,84,.3)}
+  .mav-head__sub{margin-top:3px;font-size:12px;color:#ffd98a;font-weight:600}
+  .mav-close{margin-left:auto;flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,214,120,.4);background:rgba(255,255,255,.06);color:#ffe6a8;font-size:16px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s}
+  .mav-close:hover{background:rgba(255,214,120,.16);border-color:rgba(255,224,150,.85)}
+  .mav-close:focus-visible,.mav-play:focus-visible,.mav-speed:focus-visible,.mav-seek:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  .mav-audio{display:flex;align-items:center;gap:10px;padding:10px 16px;flex:none;background:rgba(5,14,30,.96);border-bottom:1px solid rgba(255,214,120,.18)}
+  .mav-play{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:linear-gradient(180deg,#ffdf8a,#eeb044);color:#1d1406;font-size:16px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(255,180,70,.3)}
+  .mav-play:hover{filter:brightness(1.06)}
+  .mav-time{flex:none;font-size:12px;font-weight:600;color:#ffe6a8;font-variant-numeric:tabular-nums;min-width:82px;text-align:center}
+  .mav-seek{flex:1;min-width:60px;accent-color:#ffd166;cursor:pointer;height:18px}
+  .mav-speed{flex:none;min-width:46px;padding:7px 9px;border-radius:999px;border:1px solid rgba(255,214,120,.4);background:rgba(255,255,255,.06);color:#ffe6a8;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1}
+  .mav-speed:hover{background:rgba(255,214,120,.16)}
+  .mav-body{overflow-y:auto;padding:26px clamp(18px,4vw,46px) 34px;background:linear-gradient(180deg,#fbf6ea 0%,#f5eddb 100%);color:#2a2118;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.68;scrollbar-width:thin;scrollbar-color:#c9a35a #efe6d3}
+  .mav-body:focus{outline:none}
+  .mav-body::-webkit-scrollbar{width:8px}
+  .mav-body::-webkit-scrollbar-track{background:#efe6d3}
+  .mav-body::-webkit-scrollbar-thumb{background:#c9a35a;border-radius:8px}
+  .mav-body p{margin:0 0 16px}
+  .mav-body p:first-of-type{font-size:19px;line-height:1.55;color:#3a2b16}
+  .mav-body p:first-of-type::first-letter{float:left;font-size:3.05em;line-height:.82;padding:5px 9px 0 0;color:#b8862a;font-weight:700}
+  .mav-body p.mav-sign{text-align:right;font-style:italic;font-size:20px;color:#7a5a22;margin:22px 0 0;padding-right:6px}
+  @media (max-width:640px){
+    .mav-cta{width:calc(100% - 8px);padding:10px 12px;gap:10px}
+    .mav-cta__avatar{width:40px;height:40px}
+    .mav-cta__sub{font-size:11px}
+    .mav-cta__play{padding:8px 11px;font-size:11.5px}
+    .mav-modal{padding:8px}
+    .mav-dialog{width:100%;max-height:94vh;border-radius:18px}
+    .mav-head{padding:10px 12px;gap:10px}
+    .mav-head .mav-avatar{width:42px;height:42px}
+    .mav-head__sub{font-size:10.5px}
+    .mav-close{width:34px;height:34px}
+    .mav-audio{padding:8px 10px;gap:7px}
+    .mav-play{width:38px;height:38px;font-size:15px}
+    .mav-time{font-size:11px;min-width:70px}
+    .mav-speed{min-width:42px;padding:6px 7px;font-size:11px}
+    .mav-body{padding:18px 15px 24px;font-size:15.5px;line-height:1.62}
+    .mav-body p:first-of-type{font-size:17px}
+    .mav-body p.mav-sign{font-size:18px}
+  }
 </style>
 </head>
 <body class="ny-choosing">
@@ -507,6 +569,16 @@ body.ny-choosing .music-toggle{display:none!important}
   </span>
   <span class="film-cta__play">Смотреть <span aria-hidden="true">→</span></span>
 </a>
+
+<button class="mav-cta" id="mav-open" type="button" aria-haspopup="dialog">
+  <img class="mav-avatar mav-cta__avatar" alt="Мав" width="46" height="46">
+  <span class="mav-cta__text">
+    <span class="mav-cta__eyebrow">Письмо летописца · 8 минут</span>
+    <span class="mav-cta__title">«Итоги года от Мав»</span>
+    <span class="mav-cta__sub">Читать текст или слушать голосовую запись</span>
+  </span>
+  <span class="mav-cta__play">Открыть <span aria-hidden="true">→</span></span>
+</button>
 
 <main class="grid" id="grid"></main>
 
@@ -699,6 +771,39 @@ fin.innerHTML+=html+'</ul>'
 </script>
 
 
+<div class="mav-modal" id="mav-modal" hidden>
+  <div class="mav-modal__backdrop" data-mav-close></div>
+  <div class="mav-dialog" role="dialog" aria-modal="true" aria-labelledby="mav-title">
+    <div class="mav-head">
+      <img class="mav-avatar" alt="Мав" width="52" height="52">
+      <div class="mav-head__txt">
+        <h2 id="mav-title">Итоги года от Мав</h2>
+        <div class="mav-head__sub">Письмо летописца · читайте или слушайте · 8:00</div>
+      </div>
+      <button type="button" class="mav-close" data-mav-close aria-label="Закрыть письмо">✕</button>
+    </div>
+    <div class="mav-audio">
+      <button type="button" class="mav-play" id="mav-play" aria-label="Слушать запись">▶</button>
+      <span class="mav-time" id="mav-time">0:00 / 8:00</span>
+      <input class="mav-seek" id="mav-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка записи">
+      <button type="button" class="mav-speed" id="mav-speed" aria-label="Скорость воспроизведения">1×</button>
+      <audio id="mav-audio" preload="metadata" src="mav-otchet.m4a"></audio>
+    </div>
+    <div class="mav-body" id="mav-body" tabindex="0">
+        <p>Дорогой союз! Год был таким насыщенным, что летописец устал писать, но раз обещал — держитесь.</p>
+        <p>Мы бились за деревни так, что заражённые начали подавать жалобы в Спортлото. Объединились с Роз и Сму — и это было гениально: вместе мы могли не только брать бастионы, но и устраивать чаепития прямо на поле боя. Ангел кричал в чате: «А вы сделали ВС?» — этот крик до сих пор слышен в наших снах. Кукуруза (Гога) жег нас из-за Пупу и забирал власть, владея всеми территориями. Пробовали объединяться с Фениксом, уходили из-за Гоги в другой штат и не могли вернуться. Возвращение было долгим и эпичным.</p>
+        <p>Были ссоры Алечки с Добрым в штате — и интимные игры Калаша и Бороды. Петя считал, что мы все боты, и молчал до последнего. Молчание было таким громким, что мы начали подозревать, что он и есть бот. Спартанец с его «поднять щиты» — отдельный жанр искусства. Бились за урон на Льве, кто набьёт больше. Аркашу брали по таймеру и волнами — КФС считал, сбивался, но считал. Летали и жгли противников по ВС до тла, а они потом нас. Взаимно, с любовью. А как жгли друг друга с интересом «пробьёт или не пробьёт» — это была отдельная наука. Спорили, ставили ставки, проверяли. Иногда пробьёт, иногда нет, но азарт был всегда. А охота за углём! Сжигали другие поселения, чтобы добыть этот уголь, а потом овсе равно не хватало на исследования. А сколько отправок своровали у своих, пока выходили из союза — не счесть. Уходили тихо, но с ресурсами. Мы всё видели. И крепы кидали ночью Але с Петей, чтобы Добрый их не сжёг — забота по-союзному.</p>
+        <p>Первая сходка на винном фестивале — легенда. С Пухом общались в другом штате и ждали его назад, как родного. Вторая большая сходка в Москве, поездки в Иваново и Великий Новгород — уже история. А как кричали в баре, когда выиграли резервуар! Бар до сих пор помнит. Пары наши союзные — отдельная тема. Алю и Петю женили в чате, фоточки ждали с путешествий, как реалити-шоу. А фраза Доброго «Мои хорошие» после сходки стала легендарной — теперь мы все его «хорошие», даже когда проспали ивент. Сколько раз Добрый терялся на сходке — не счесть. Один раз искали его всей толпой, а он стоял в двух метрах и фотографировал фонтан. А как тусили и пили прямо на ВДНХ — это отдельная глава. Фонтаны, смех и разговоры до ночи. Сколько ребят познакомилось, подружилось, сколько нового узнали друг о друге и стали очень близки — этого не измерить ни ресурсами, ни якорями. Мы стали не просто союзом, мы стали семьёй.И знаете, за этот год кто-то встретил любовь. Кто-то нашёл друзей, о которых даже не мечтал. Кто-то просто понял, что он не один — и это, может, самое важное. Мы играли, брали бастионы, просыпали ивенты, но главное — мы были вместе. И это не про игру. Это про нас.</p>
+        <p>На нефти креп кричали и дрались до последнего — сколько эмоций, бессонные ночи, рестарты. Фраза «сколько бм, якорей» стала легендарной. Мы регулярно пили в чате — виртуально, но душевно. Играли в настольные игры по телемосту и общались так, будто сидели за одним столом. Брали бастионы по два часа, а они не хотели браться. Сколько раз включали не тот бафф — уже не счесть, но каждый раз говорили «так и было задумано». Сколько иичек поймали — не пересчитать, но каждое было ценным и желанным. Дарили друг другу пропуска, донатили в игру — кто сколько мог, а вместе получилось прилично. Фоточки в публикациях закидывали пачками. Апездол с Добрым рассматривали интересные публикации девушек, комментируя на весь чат — культурная программа, ничего не скажешь. Диди гоняла по тактике рр — строго, но с любовью. Полли, Текила и Мав раскидывали по бочкам и кранам: спокойно в игру нельзя было зайти — сразу следили, кто онлайн, и писали «креееп/сбивай».</p>
+        <p>А сколько раз бы мы брали топы черепашки и набивали миллиарды в ВС! Петя с Алей кричали «делаем ВС» так, что слышно было в соседних штатах. Каждый день ждали «Игру по-крупному», чтобы набить сундуки — и набивали. Ада, как многорукий Шива, раскидывала всем баффы, и у неё всегда всё было чётко: кому стройка, кому исследования. Рассылки Мав — то спеснями и фильмами, то с ностальгией и открытиями — читаешь и зачитываешься.</p>
+        <p>Маша с Дьяволицей открывали Льва и кричали «дайте капканы» — и капканы находились. Сколько раз мы вовремя не запустили бафф на ресы — не счесть, но каждый раз обещали исправиться. Сколько раз наши ребята рвали арену и набивали лайки — это уже спорт. Самурай появляется в чате как ясно-солнышко со своим «Добрый вечер» — и сразу тепло. Сколько детей ему приписали — не пересчитать. Клады с утра — кто успел, тот и забрал. А золотые подковы зебры — собрав больше всех наград с кладов, мы до сих пор гордимся. А как Маша первый раз осаду запустила случайно — и зомбаки пошли все домики жечь! Мы до сих пор вспоминаем с улыбкой, а Маша — с лёгким ужасом.</p>
+        <p>Мы потеряли многих: Алексеич, Саня Кувалда, Рамзес, Фран, Апездол, Совунья, Кингтигр, Рус152, Тони, Сехмет, Спартанец, Марисабэль и другие. Ева Маршмелло (Катана) — наша бывшая р5, мы помним. Пух захватывал власть, сделав двойника Самурая, или признавался в любви в штате — в общем, был занят. Добрый проспал столько львов, что сбился со счёта. Отпраздновали кучу дней рождений, девчонкам цветы дарили — все вместе собирали. И сколько голосовых Машиных послушали — отдельный подкаст.</p>
+        <p>Многое есть, что вспомнить — мы стали уже одной семьёй. Все вместе в одном союзе — РОЗ. Спасибо каждому за этот год. За терпение, за юмор, за то, что даже когда бастион не падал, вы не падали духом. За то, что приходили на помощь, даже если сами не читали тактику. За то, что были рядом. Пусть следующий год будет щедрее на ресурсы, быстрее на бастионы и добрее к Доброму. Пусть каждый в резервуар будет играть по тактике. Хотя бы разочек. И пусть «Мои хорошие» звучит чаще — мы правда хорошие. Ну, почти всегда.</p>
+        <p class="mav-sign">Ваша Мав</p>
+    </div>
+  </div>
+</div>
+
 <button class="ny-up" id="ny-up" type="button" aria-label="Наверх" title="Наверх"><span aria-hidden="true">↑</span></button>
 <script>
 (function(){
@@ -719,6 +824,44 @@ fin.innerHTML+=html+'</ul>'
   });
   if(window.MutationObserver) new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['class']});
   update();
+})();
+</script>
+
+<script>
+(function(){
+  var list = (typeof players !== 'undefined' && players) ? players : [];
+  var mav = null; for (var i=0;i<list.length;i++) if (list[i].n === 'Мав') { mav = list[i]; break; }
+  if (mav) { var av = document.querySelectorAll('.mav-avatar'); for (var k=0;k<av.length;k++) av[k].src = mav.img; }
+  var modal=document.getElementById('mav-modal'), openBtn=document.getElementById('mav-open');
+  if(!modal||!openBtn) return;
+  var audio=document.getElementById('mav-audio'), playBtn=document.getElementById('mav-play'), seek=document.getElementById('mav-seek'), timeEl=document.getElementById('mav-time'), speedBtn=document.getElementById('mav-speed'), bodyEl=document.getElementById('mav-body');
+  var siteAudio=document.getElementById('newyear-music'), resumeSite=false;
+  function fmt(s){ if(!isFinite(s)||s<0) s=0; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function upd(){ timeEl.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration||480); if(document.activeElement!==seek){ seek.value=audio.duration?Math.round(audio.currentTime/audio.duration*1000):0; } }
+  function setPlay(){ playBtn.textContent = audio.paused ? '▶' : '❚❚'; playBtn.setAttribute('aria-label', audio.paused ? 'Слушать запись' : 'Пауза'); }
+  function openModal(){
+    modal.hidden=false; document.body.classList.add('mav-open');
+    if(siteAudio && !siteAudio.paused){ resumeSite=true; siteAudio.pause(); }
+    try{ openBtn.blur(); }catch(e){}
+    setTimeout(function(){ try{ bodyEl.focus({preventScroll:true}); }catch(e){} }, 40);
+  }
+  function closeModal(){
+    if(modal.hidden) return;
+    modal.hidden=true; document.body.classList.remove('mav-open');
+    try{ audio.pause(); }catch(e){}
+    if(resumeSite && siteAudio){ resumeSite=false; try{ var pr=siteAudio.play(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} }
+    try{ openBtn.focus({preventScroll:true}); }catch(e){}
+  }
+  openBtn.addEventListener('click', openModal);
+  var closers=modal.querySelectorAll('[data-mav-close]'); for(var c=0;c<closers.length;c++) closers[c].addEventListener('click', closeModal);
+  document.addEventListener('keydown', function(e){ if((e.key==='Escape'||e.key==='Esc') && !modal.hidden) closeModal(); });
+  playBtn.addEventListener('click', function(){ if(audio.paused){ try{ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} } else { audio.pause(); } });
+  audio.addEventListener('play', setPlay); audio.addEventListener('pause', setPlay); audio.addEventListener('ended', setPlay);
+  audio.addEventListener('loadedmetadata', upd); audio.addEventListener('durationchange', upd); audio.addEventListener('timeupdate', upd);
+  seek.addEventListener('input', function(){ if(audio.duration){ try{ audio.currentTime = audio.duration * (seek.value/1000); }catch(e){} upd(); } });
+  var speeds=[1,1.25,1.5,2], si=0;
+  speedBtn.addEventListener('click', function(){ si=(si+1)%speeds.length; audio.playbackRate=speeds[si]; speedBtn.textContent=speeds[si]+'×'; });
+  upd(); setPlay();
 })();
 </script>
 </body>
