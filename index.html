@@ -753,6 +753,89 @@ body.ny-choosing .music-toggle{display:none!important}
     .ny-quiz-opts{grid-template-columns:1fr;gap:8px}
     .ny-quiz-opt{min-height:46px;font-size:13.5px}
   }
+
+  /* ===== Пожелания и поздравления ===== */
+  .ny-wish-pill{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,214,120,.45);
+    background:rgba(10,26,54,.72);color:#ffe6a8;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;text-decoration:none;
+    box-shadow:0 6px 18px rgba(2,8,22,.28),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .15s ease,border-color .15s ease,transform .15s ease}
+  .ny-wish-pill:hover{background:rgba(255,214,120,.14);border-color:rgba(255,224,150,.8);transform:translateY(-1px)}
+  .ny-wish-pill:focus-visible{outline:2px solid #ffe08a;outline-offset:3px}
+  .ny-wishes{width:calc(100% - 20px);max-width:960px;margin:18px auto 0;padding:46px 18px 20px;border-radius:24px;position:relative;z-index:4;scroll-margin-top:24px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(56,128,132,.5),transparent 58%),radial-gradient(90% 60% at 50% 105%,rgba(255,190,80,.12),transparent 60%),linear-gradient(160deg,rgba(14,34,64,.9),rgba(9,22,46,.93));
+    border:1px solid rgba(255,214,120,.36);box-shadow:0 16px 40px rgba(2,8,22,.45),inset 0 1px 0 rgba(255,255,255,.09),0 0 40px rgba(255,190,80,.08);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .ny-wishes::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background-image:radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,224,150,.5) 1px,transparent 1.6px);
+    background-size:64px 64px,97px 97px;background-position:14px 20px,44px 48px;opacity:.14}
+  .ny-wishes::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-70px;height:130px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(226,240,255,.22),rgba(226,240,255,0) 70%);filter:blur(2px)}
+  .ny-wishes__garland{position:absolute;left:14px;top:2px;height:44px;width:calc(100% - 28px);pointer-events:none;z-index:2;opacity:.95}
+  .ny-wishes__garland .gb{animation:nyWishTwinkle 2.8s ease-in-out infinite}
+  .ny-wishes__garland .gb:nth-of-type(2n){animation-duration:2.2s;animation-delay:-.7s}
+  .ny-wishes__garland .gb:nth-of-type(3n){animation-duration:3.4s;animation-delay:-1.4s}
+  @keyframes nyWishTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
+  .ny-wishes__snow{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .ny-wishes__snow span{position:absolute;color:rgba(255,236,190,.35);font-size:18px;line-height:1;animation:nyWishFloat 6s ease-in-out infinite alternate;text-shadow:0 0 12px rgba(255,214,120,.35)}
+  .ny-wishes__snow span:nth-child(1){left:22px;top:70px;font-size:20px;animation-delay:-1s}
+  .ny-wishes__snow span:nth-child(2){right:28px;top:82px;font-size:16px;color:rgba(180,225,255,.35);animation-delay:-2.5s}
+  .ny-wishes__snow span:nth-child(3){left:4%;bottom:150px;font-size:14px;animation-delay:-3.2s}
+  .ny-wishes__snow span:nth-child(4){right:4%;bottom:220px;font-size:17px;color:rgba(180,225,255,.32);animation-delay:-.6s}
+  .ny-wishes__snow span:nth-child(5){left:46%;top:12px;font-size:12px;animation-delay:-4s}
+  .ny-wishes__snow span:nth-child(6){right:44%;bottom:30px;font-size:14px;animation-delay:-1.8s}
+  @keyframes nyWishFloat{0%{transform:translateY(0) rotate(0deg);opacity:.45}100%{transform:translateY(-7px) rotate(14deg);opacity:.9}}
+  .ny-wishes__head{position:relative;text-align:center;margin-bottom:22px;z-index:1}
+  .ny-wishes__badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,214,120,.4);background:rgba(255,214,120,.09);color:#ffe6a8;font-size:10.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:10px}
+  .ny-wishes__orn{font-size:11px;letter-spacing:8px;color:#ffd98a;opacity:.85;margin-bottom:4px}
+  .ny-wishes__title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(25px,3.6vw,38px);line-height:1.15;letter-spacing:.4px;
+    background:linear-gradient(180deg,#fff8e6 0%,#ffe6a8 55%,#e8b95e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(255,196,84,.22))}
+  .ny-wishes__title span{display:inline-block;font-family:'Segoe UI',system-ui,sans-serif;font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:700;color:#ffd98a;-webkit-text-fill-color:#ffd98a;margin-left:10px;vertical-align:middle}
+  .ny-wishes__sub{position:relative;margin:8px 0 0;font-size:13px;line-height:1.45;color:#d7e2f1}
+  .ny-wishes__count{color:#ffd98a;font-weight:600}
+  .ny-wishes__shuffle{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,214,120,.45);
+    background:linear-gradient(180deg,#ffdf8a,#eeb044);color:#1d1406;font:inherit;font-size:12px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(255,180,70,.26);transition:transform .15s ease,filter .15s ease}
+  .ny-wishes__shuffle:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .ny-wishes__shuffle:focus-visible{outline:2px solid #ffe08a;outline-offset:3px}
+  .ny-wishes__grid{position:relative;column-count:2;column-gap:16px;z-index:1;padding:6px 4px 0}
+  .ny-wish{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;display:inline-block;width:calc(100% - 10px);margin:0 0 20px;padding:18px 16px 13px;border-radius:14px;position:relative;
+    background:linear-gradient(160deg,rgba(22,58,80,.82) 0%,rgba(15,34,72,.88) 50%,rgba(24,24,64,.9) 100%);border:1px solid rgba(255,214,120,.3);
+    box-shadow:0 10px 24px rgba(2,8,22,.42),inset 0 1px 0 rgba(255,255,255,.09);
+    opacity:0;transform:translate(0,28px) rotate(0deg) scale(.95);
+    transition:opacity .6s ease,transform .7s cubic-bezier(.2,.85,.3,1.08),box-shadow .2s ease,border-color .2s ease;
+    transition-delay:var(--delay,0ms);will-change:transform,opacity}
+  .ny-wish.is-open{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--rot,0deg))}
+  .ny-wish:hover{box-shadow:0 16px 32px rgba(2,8,22,.55),0 0 26px rgba(255,190,80,.14),inset 0 1px 0 rgba(255,255,255,.12)}
+  .ny-wish::before{content:"«";position:absolute;right:13px;top:2px;font-family:Georgia,'Times New Roman',serif;font-size:56px;line-height:1;color:rgba(255,214,120,.18);pointer-events:none}
+  .ny-wish::after{content:"";position:absolute;left:14%;right:14%;top:0;height:2px;border-radius:0 0 4px 4px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,214,120,.7),transparent);opacity:.7}
+  .ny-wish__tape{position:absolute;left:50%;top:-10px;width:72px;height:18px;transform:translateX(-50%) rotate(var(--tape,-3deg));border-radius:2px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,236,180,.78),rgba(226,184,104,.62));box-shadow:0 2px 6px rgba(0,0,0,.28);opacity:.82;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+  .ny-wish__sticker{position:absolute;left:-8px;top:-10px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-size:14px;line-height:1;pointer-events:none;z-index:2;
+    background:radial-gradient(circle at 35% 30%,#16345a,#0a1a33);border:1px solid rgba(255,214,120,.55);box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(var(--sticker-rot,-8deg))}
+  .ny-wish__text{position:relative;margin:0;font-family:'Segoe UI',system-ui,-apple-system,'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-size:15px;line-height:1.58;color:#f3ead9;white-space:pre-line;overflow-wrap:break-word;text-wrap:pretty}
+  .ny-wish--long .ny-wish__text{font-size:14.5px;line-height:1.6}
+  .ny-wish__emoji{display:inline-block;width:1.18em;height:1.18em;vertical-align:-0.2em;margin:0 1px;pointer-events:none}
+  .ny-wish__author{position:relative;display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,214,120,.16)}
+  .ny-wish__avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(255,214,120,.65);background:#0e2238;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  .ny-wish__avatar--fallback{display:grid;place-items:center;font-family:Georgia,'Times New Roman',serif;font-size:18px;color:#ffd98a;font-weight:700}
+  .ny-wish__who{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .ny-wish__name{font-size:13.5px;font-weight:700;color:#ffe6a8;line-height:1.15}
+  .ny-wish__role{font-size:11px;color:rgba(215,226,241,.62);line-height:1.25}
+  .ny-wishes__foot{position:relative;z-index:1;text-align:center;margin:4px 0 0;font-size:11.5px;letter-spacing:.4px;color:rgba(215,226,241,.62)}
+  body.mode-tall .ny-wishes{max-width:none;width:100%}
+  @media (prefers-reduced-motion:reduce){
+    .ny-wishes__garland .gb,.ny-wishes__snow span{animation:none!important}
+  }
+  @media (max-width:640px){
+    .ny-wish-pill{padding:7px 11px;font-size:11px}
+    .ny-wishes{padding:40px 12px 14px;border-radius:20px}
+    .ny-wishes__garland{left:8px;width:calc(100% - 16px);height:38px}
+    .ny-wishes__sub{font-size:12px}
+    .ny-wishes__grid{column-count:1;column-gap:0;padding:4px 2px 0}
+    .ny-wish{width:100%;padding:16px 13px 12px;margin-bottom:18px;border-radius:14px}
+    .ny-wish__text{font-size:14px}
+    .ny-wish--long .ny-wish__text{font-size:13.5px}
+    .ny-wishes__badge{font-size:9.5px;letter-spacing:1.2px;padding:4px 11px}
+  }
 </style>
 </head>
 <body class="ny-choosing">
@@ -815,6 +898,7 @@ body.ny-choosing .music-toggle{display:none!important}
     </span>
   </div>
   <button type="button" class="ny-salute-pill" id="ny-salute-top" aria-label="Запустить салют"><span aria-hidden="true">🎆</span> Салют</button>
+  <a class="ny-wish-pill" id="ny-wishes-link" href="#ny-wishes"><span aria-hidden="true">💌</span> Пожелания</a>
 </div>
 <div class="ny-stats" role="list" aria-label="Итоги года в цифрах">
   <span class="ny-stats__label" aria-hidden="true">Итоги года в цифрах</span>
@@ -893,6 +977,42 @@ body.ny-choosing .music-toggle{display:none!important}
 </footer>
 
 <section class="final" id="final"></section>
+
+<section class="ny-wishes" id="ny-wishes" aria-labelledby="ny-wishes-title">
+  <svg class="ny-wishes__garland" viewBox="0 0 960 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path d="M0,8 Q240,52 480,16 Q720,52 960,8" fill="none" stroke="rgba(255,214,120,.55)" stroke-width="2"/>
+    <g>
+      <circle class="gb" cx="40" cy="21" r="5" fill="#ffd166"/>
+      <circle class="gb" cx="100" cy="29" r="5.5" fill="#ff6b6b"/>
+      <circle class="gb" cx="160" cy="34.5" r="5" fill="#6fe3c1"/>
+      <circle class="gb" cx="220" cy="37.5" r="5.5" fill="#7fd3ff"/>
+      <circle class="gb" cx="280" cy="38" r="5" fill="#ffd166"/>
+      <circle class="gb" cx="340" cy="36" r="5.5" fill="#ff9f6b"/>
+      <circle class="gb" cx="400" cy="31.5" r="5" fill="#ff6b6b"/>
+      <circle class="gb" cx="440" cy="27" r="5.5" fill="#6fe3c1"/>
+      <circle class="gb" cx="480" cy="21.5" r="5" fill="#ffd166"/>
+      <circle class="gb" cx="520" cy="27" r="5.5" fill="#7fd3ff"/>
+      <circle class="gb" cx="560" cy="31.5" r="5" fill="#ff9f6b"/>
+      <circle class="gb" cx="620" cy="36" r="5.5" fill="#ffd166"/>
+      <circle class="gb" cx="680" cy="38" r="5" fill="#ff6b6b"/>
+      <circle class="gb" cx="740" cy="37.5" r="5.5" fill="#6fe3c1"/>
+      <circle class="gb" cx="800" cy="34.5" r="5" fill="#7fd3ff"/>
+      <circle class="gb" cx="860" cy="29" r="5.5" fill="#ffd166"/>
+      <circle class="gb" cx="920" cy="21" r="5" fill="#ff9f6b"/>
+    </g>
+  </svg>
+  <div class="ny-wishes__snow" aria-hidden="true"><span>❄</span><span>✦</span><span>✦</span><span>❄</span><span>✦</span><span>❄</span></div>
+  <div class="ny-wishes__head">
+    <div class="ny-wishes__badge"><span aria-hidden="true">💌</span> Новогодняя открытка от союза</div>
+    <div class="ny-wishes__orn" aria-hidden="true">✦ ✦ ✦</div>
+    <h2 class="ny-wishes__title" id="ny-wishes-title">Пожелания и поздравления <span>2027</span></h2>
+    <p class="ny-wishes__sub">Тёплые слова от своих — с Новым годом! <span class="ny-wishes__count" id="ny-wishes-count"></span></p>
+    <button type="button" class="ny-wishes__shuffle" id="ny-wishes-shuffle"><span aria-hidden="true">🔀</span> Перемешать пожелания</button>
+  </div>
+  <div class="ny-wishes__grid" id="ny-wishes-grid"></div>
+  <p class="ny-wishes__foot">Спасибо каждому, кто написал эти слова 💛</p>
+</section>
+
 
 <section class="ny-finale" id="ny-finale" aria-labelledby="ny-finale-title">
   <div class="ny-finale__orn" aria-hidden="true">✦ ✦ ✦</div>
@@ -1867,6 +1987,111 @@ fin.innerHTML+=html+'</ul>'
   })();
 })();
 
+</script>
+<script>
+(function(){
+  var WISHES=[{"nick":"Вольный Сокол","text":"Дорогие союзники, мои любимые РОЗгромовчане!❤️❤️❤️😊\n\nПоздравляю всех игроков с наступающим Новым годом! 🎉 Пусть этот год принесет КАЖДОМУ (персонально) новые возможности, яркие впечатления и радостные моменты от общих встреч!!! 😄🥰\n\nПусть наша команда всегда будет верной и надежной опорой друг для друга, несмотря на различия в возрасте, полу или месте на географической карте; не только на просторах мессенджеров и игры! 🙃😉\n\nЖелаю вам и вашим семьям крепкого здоровья. Пусть каждый день приносит только положительные эмоции😇🥰🤣🤩 Поменьше ссор и недоговоренностей)))) побольше улыбок и позитивного настроения 😄😂😅\n\nС Новым 2027 годом!!!! Оставайтесь такими же замечательными людьми, которые умеют дружить и поддерживать друг друга в любой ситуации. 🤝🥰 люблю Вас 🫠😘😘 как до космоса и обратно)"},{"nick":"Добрый","text":"Мои хорошие, солнышки, розочки, пусть это будет такой год, когда вы ебете жизнь, а не она вас)) 😊"},{"nick":"Маша","text":"Горжусь быть частью нашей команды! Всем добра, удачи и крутого настроения.\nВ новом году желаю нашему союзу еще больше громких побед, крутых событий и тепла в чате. Пусть каждый из нас будет счастлив и успешен!"},{"nick":"Маша","text":"Самых ярких эмоций! Любви в новом году )"},{"nick":"Ламия","author":"KODA (Ламия)","text":"С Новым годом, команда! Пусть прокачка идёт быстрее, чем загрузка сервера, а все ачивки сами падают в коллекцию! 🌨️🫶🫶🫶🥳🥳🎉"},{"nick":"Алечка","text":"маихарошии🫶желаю вам незабываемых игровых моментов, ярких побед и отличного настроения. Пусть каждый день в игре приносит только удовольствие☺️🎄"}];
+  var grid=document.getElementById('ny-wishes-grid'); if(!grid) return;
+  var section=document.getElementById('ny-wishes');
+  var shuffleBtn=document.getElementById('ny-wishes-shuffle');
+  var countEl=document.getElementById('ny-wishes-count');
+  if(countEl) countEl.textContent='· '+WISHES.length+' пожеланий';
+  var reduced=false; try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  var STICKERS=['❄️','⭐','🎁','🔔','🎄','✨','🕯️','🌟'];
+  var io=null, timers=[];
+  function heroCard(nick){
+    var cards=document.querySelectorAll('#grid .card');
+    for(var i=0;i<cards.length;i++){ if(cards[i].dataset.nick===nick) return cards[i]; }
+    return null;
+  }
+  function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function rand(a,b){ return a+Math.random()*(b-a); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var EMOJI_IMGS={"🫶":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGREM1RCIgZD0iTTEzLjk5NiAyMy40OThhMTAuODY2IDEwLjg2NiAwIDAgMS01LjkwNS01LjMxNiA3LjI4OCA3LjI4OCAwIDAgMS0uNS01LjIyNSAyLjg0OSAyLjg0OSAwIDAgMSAxLjg0NC0xLjkzNiA0LjgzNSA0LjgzNSAwIDAgMSAzLjEyMS4wMjFsMS43NDEuNjA3Yy40NDkuMjI1Ljc5MS42MTkuOTUgMS4wOTZsLjQzNiAxLjMwN2MuMTkuNTY2LjcyLjk0OCAxLjMxNy45NDggMCAwIDEgMCAxLTF2LTIuMjJhMy44IDMuOCAwIDAgMC0xLjM2OC0yLjkybC0zLjgyLTMuMTgzYTIuMDAxIDIuMDAxIDAgMCAwLTEuODMtLjM4N0w1LjYxNCA2LjgyNWEyIDIgMCAwIDAtMS4wMTMuNjczTDAgMTJ2OC43N2wxLjI2NiAzLjE0MiAzLjE3OSAxLjQxOUM1LjEyOCAyNS4xMjcgNS44MzggMjUgNi41IDI1YzIuNjk0IDAgNi4wMjMuNjQyIDguOTA1IDIuODA0bC45MzcuNzAzYS45NDkuOTQ5IDAgMCAwIDEuMjM5LS4wODhMMTggMjh2LTJjMC0xLTQuMDA0LTIuNTAyLTQuMDA0LTIuNTAyeiIvPjxwYXRoIGZpbGw9IiNGRkRDNUQiIGQ9Ik0zMS4zOTkgNy40OThhMiAyIDAgMCAwLTEuMDEyLS42NzRMMjUuMDE4IDUuMjlhMiAyIDAgMCAwLTEuODMuMzg3bC0zLjgyIDMuMTgzQTMuOCAzLjggMCAwIDAgMTggMTEuNzhWMTRjMCAxIDEgMSAxIDEgLjU5NyAwIDEuMTI3LS4zODIgMS4zMTYtLjk0OWwuNDM2LTEuMzA3Yy4xNTktLjQ3Ny41MDEtLjg3MS45NS0xLjA5NmwxLjc0MS0uNjA3YTQuODM1IDQuODM1IDAgMCAxIDMuMTIxLS4wMjEgMi44NSAyLjg1IDAgMCAxIDEuODQ0IDEuOTM2IDcuMjg4IDcuMjg4IDAgMCAxLS41IDUuMjI1IDEwLjg3IDEwLjg3IDAgMCAxLTUuOTA1IDUuMzE2QzIyLjAwNCAyMy40OTggMTggMjUgMTggMjZ2MmwuNDE5LjQxOWEuOTQ5Ljk0OSAwIDAgMCAxLjIzOS4wODhsLjkzNy0uNzAzQzIzLjQ3NyAyNS42NDIgMjYuODA2IDI1IDI5LjUgMjVjLjY2MSAwIDEuMzcyLjEyOCAyLjA1NC4zMzJsMy4xOC0xLjQyTDM2IDIwLjc3VjEybC00LjYwMS00LjUwMnoiLz48cGF0aCBmaWxsPSIjRjlDQTU1IiBkPSJNNC40NDUgMjUuMzMxYy0xLjU3MS0xLjMtMi4xNzYtLjgzNi0zLjE3OS0yLjQxOS0uMDg1LS4xMy0xLjA2LTIuMDgzLTEuMjY2LTIuMTQyVjI4bDEuOTY3LTEuNDc1Yy42MzYtLjQ3NyAxLjUzMi0uOTEgMi40NzktMS4xOTNsLS4wMDEtLjAwMXptMzAuMjg5LTIuNDE5Yy0xLjAwMyAxLjU4My0xLjYwOCAxLjExOS0zLjE4IDIuNDIuOTQ4LjI4MyAxLjg0My43MTYgMi40NzkgMS4xOTNMMzYgMjh2LTcuMjNjLS4yMDYuMDU5LTEuMTgxIDIuMDEyLTEuMjY2IDIuMTQyeiIvPjwvc3ZnPg==","🫠":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTM1LjA3IDMyLjU1OGExLjkyIDEuOTIgMCAwIDAgLjgzNi0yLjI0MWMtLjI1OS0uODEtMS4wNy0xLjMxNy0xLjkyMS0xLjMxN0gzMmExIDEgMCAwIDEgMC0yaDEuNWExLjUgMS41IDAgMSAwLS4wNC0zYy0uOC4wMjEtMS40Ni0uNjIzLTEuNDYtMS40MjN2LS4wMDNjMC0uMjkzLjA2LS41NzguMTc2LS44NDdhMTUuMjk0IDE1LjI5NCAwIDAgMCAxLjI5NC03LjE5MUMzMi45NzggNi42NiAyNi40MTEuMjY5IDE4LjUyNC4wMDkgOS43MjQtLjI4MSAyLjUgNi43NjYgMi41IDE1LjVjMCAyLjM3MS41NDggNC42MDkgMS41IDYuNjE5djEuODhjMCAxLjA4Ni0uODY1IDIuMDIxLTEuOTUxIDJhMiAyIDAgMCAwLTIuMDM0IDIuMTY3Qy4xMDEgMjkuMjI1IDEuMDY5IDMwIDIuMTMzIDMwaDguMDM5QTEuMTcgMS4xNyAwIDAgMSAxMSAzMmwtMy4wMy43NTdhMS4yODEgMS4yODEgMCAwIDAgMCAyLjQ4NWMxLjkzMi40ODMgMy45MTQuNzM3IDUuOTA1Ljc1NmwyLjcxMi4wMjZjMS40MDYuMDE0IDIuODAzLS4zMSA0LjAyOS0xYTguMjg5IDguMjg5IDAgMCAxIDUuNjQyLS45MTNjMy4wMjguNTg4IDYuMTY3LjAzNCA4LjgxMi0xLjU1M3oiLz48cGF0aCBmaWxsPSIjNjU0NzFCIiBkPSJNMTguNzM2IDI0LjAwM2MtLjc1NCAwLTEuNTA0LS4wNzgtMi4yNDQtLjIzNC0yLjY5My0uNTcxLTUuMDAzLTIuMTE1LTYuMzM4LTQuMjM2YTEgMSAwIDAgMSAxLjY5Mi0xLjA2NmMxLjAzMyAxLjY0MiAyLjkyNSAyLjg5MiA1LjA2IDMuMzQ1IDEuNzY3LjM3NSA0LjUwNy4zOTMgNy41MzYtMS42NDJhMSAxIDAgMCAxIDEuMTE2IDEuNjZjLTIuMTI5IDEuNDMtNC40ODkgMi4xNzMtNi44MjIgMi4xNzN6Ii8+PGVsbGlwc2UgZmlsbD0iIzY1NDcxQiIgY3g9IjE0IiBjeT0iMTIiIHJ4PSIyIiByeT0iMyIvPjxlbGxpcHNlIGZpbGw9IiM2NTQ3MUIiIGN4PSIyMyIgY3k9IjE0IiByeD0iMiIgcnk9IjMiLz48L3N2Zz4="};
+  function setWishText(el, text){
+    var i=0, buf='';
+    function flush(){ if(buf){ el.appendChild(document.createTextNode(buf)); buf=''; } }
+    while(i<text.length){
+      var cp=text.codePointAt(i), ch=String.fromCodePoint(cp);
+      if(EMOJI_IMGS[ch]){
+        flush();
+        var im=document.createElement('img'); im.className='ny-wish__emoji'; im.alt=ch; im.draggable=false; im.src=EMOJI_IMGS[ch]; el.appendChild(im);
+      } else { buf+=ch; }
+      i+=ch.length;
+    }
+    flush();
+  }
+  function build(){
+    timers.forEach(clearTimeout); timers=[];
+    var order=shuffleArr(WISHES.map(function(_,i){ return i; }));
+    var narrow=(window.innerWidth||1200)<641;
+    var rotMax=narrow?1.4:2.8, dxMax=narrow?4:9;
+    var stickerBag=shuffleArr(STICKERS.slice());
+    grid.innerHTML='';
+    order.forEach(function(wi, pos){
+      var w=WISHES[wi];
+      var card=document.createElement('article');
+      card.className='ny-wish'+(w.text.length>420?' ny-wish--long':'');
+      card.style.setProperty('--rot', rand(-rotMax,rotMax).toFixed(2)+'deg');
+      card.style.setProperty('--dx', rand(-dxMax,dxMax).toFixed(1)+'px');
+      card.style.setProperty('--dy', rand(-7,8).toFixed(1)+'px');
+      card.style.setProperty('--tape', rand(-7,7).toFixed(1)+'deg');
+      card.style.setProperty('--sticker-rot', rand(-18,18).toFixed(0)+'deg');
+      var tape=document.createElement('span'); tape.className='ny-wish__tape'; tape.setAttribute('aria-hidden','true'); card.appendChild(tape);
+      var st=document.createElement('span'); st.className='ny-wish__sticker'; st.setAttribute('aria-hidden','true'); st.textContent=stickerBag[pos % stickerBag.length]; card.appendChild(st);
+      var p=document.createElement('p'); p.className='ny-wish__text'; setWishText(p, w.text); card.appendChild(p);
+      var ar=document.createElement('div'); ar.className='ny-wish__author';
+      var hc=heroCard(w.nick);
+      if(hc){ var im=hc.querySelector('img'); if(im){ var av=document.createElement('img'); av.className='ny-wish__avatar'; av.alt=''; av.src=im.currentSrc||im.src; ar.appendChild(av); } }
+      if(!ar.firstChild){
+        var fb=document.createElement('span'); fb.className='ny-wish__avatar ny-wish__avatar--fallback'; fb.setAttribute('aria-hidden','true');
+        fb.textContent=(w.author||w.nick||'?').charAt(0); ar.appendChild(fb);
+      }
+      var who=document.createElement('div'); who.className='ny-wish__who';
+      var nm=document.createElement('span'); nm.className='ny-wish__name'; nm.textContent=w.author||w.nick; who.appendChild(nm);
+      if(hc){ var tt=hc.querySelector('.title'); if(tt){ var rl=document.createElement('span'); rl.className='ny-wish__role'; rl.textContent=tt.textContent.trim(); who.appendChild(rl); } }
+      ar.appendChild(who); card.appendChild(ar); grid.appendChild(card);
+    });
+  }
+  function reveal(){
+    var cards=Array.prototype.slice.call(grid.querySelectorAll('.ny-wish'));
+    if(!cards.length) return;
+    timers.forEach(clearTimeout); timers=[];
+    if(reduced){
+      cards.forEach(function(c){ c.style.setProperty('--delay','0ms'); c.classList.add('is-open'); });
+      return;
+    }
+    cards.forEach(function(c){ c.classList.remove('is-open'); });
+    var order=shuffleArr(cards.map(function(_,i){ return i; }));
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        order.forEach(function(ci, rank){
+          var c=cards[ci];
+          c.style.setProperty('--delay', (rank*110+Math.round(Math.random()*70))+'ms');
+          void c.offsetWidth;
+          timers.push(setTimeout(function(){ c.classList.add('is-open'); }, 40));
+        });
+      });
+    });
+  }
+  function reshuffle(){ build(); reveal(); }
+  build();
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ reveal(); if(io){ io.disconnect(); io=null; } } });
+    }, {threshold:0.12});
+    io.observe(section);
+  } else {
+    reveal();
+  }
+  if(shuffleBtn) shuffleBtn.addEventListener('click', reshuffle);
+  var link=document.getElementById('ny-wishes-link');
+  if(link) link.addEventListener('click', function(e){
+    if(!section) return;
+    e.preventDefault(); section.scrollIntoView({behavior:'smooth',block:'start'});
+    try{ history.replaceState(null,'','#ny-wishes'); }catch(err){}
+  });
+})();
 </script>
 </body>
 </html>
