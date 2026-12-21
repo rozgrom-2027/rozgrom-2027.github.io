@@ -726,6 +726,7 @@ body.ny-choosing .music-toggle{display:none!important}
   .ny-quiz-result__score{font-family:Georgia,'Times New Roman',serif;font-size:clamp(40px,7vw,64px);line-height:1;background:linear-gradient(180deg,#fff8e6 0%,#ffe6a8 55%,#e8b95e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px rgba(255,196,84,.25));margin:6px 0 6px}
   .ny-quiz-result__rank{font-size:clamp(16px,2.2vw,20px);font-weight:700;color:#ffe6a8;margin-bottom:8px}
   .ny-quiz-result__note{font-size:13px;line-height:1.55;color:#d7e2f1;max-width:480px;margin:0 auto 14px}
+  .ny-quiz-result__hint{margin:-2px auto 12px;font-size:11.5px;line-height:1.4;color:rgba(215,226,241,.68)}
   .ny-quiz-result__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
   .ny-quiz-result__status{min-height:1.2em;margin-top:10px;font-size:12px;font-weight:600;color:#9fe6b5}
   /* Диплом на карточке */
@@ -866,9 +867,9 @@ body.ny-choosing .music-toggle{display:none!important}
 <section class="ny-quiz-cta" aria-labelledby="ny-quiz-cta-title">
   <span class="ny-quiz-cta__icon" aria-hidden="true">🎯</span>
   <span class="ny-quiz-cta__text">
-    <span class="ny-quiz-cta__eyebrow">Квиз · 10 вопросов</span>
+    <span class="ny-quiz-cta__eyebrow">Квиз · 10 случайных вопросов</span>
     <span class="ny-quiz-cta__title" id="ny-quiz-cta-title">«Кто из ROZ[grom]?»</span>
-    <span class="ny-quiz-cta__sub">Угадай героя по фразе и званию — проверь, насколько хорошо ты знаешь союз.</span>
+    <span class="ny-quiz-cta__sub">Каждый раз — новые 10 вопросов: угадай героя по фразе, званию или пожеланию.</span>
   </span>
   <button type="button" class="ny-quiz-cta__btn" id="ny-quiz-open">Начать квиз <span aria-hidden="true">→</span></button>
 </section>
@@ -1544,9 +1545,14 @@ fin.innerHTML+=html+'</ul>'
     var body=document.getElementById('ny-quiz-body');
     var sub=document.getElementById('ny-quiz-sub');
     var bar=document.getElementById('ny-quiz-bar');
-    var titles={};
-    Array.prototype.forEach.call(document.querySelectorAll('#grid .card'), function(c){ var t=c.querySelector('.title'); titles[c.dataset.nick]=t?t.textContent.trim():''; });
-    var QS=[
+    var ALL=[], TITLES={};
+    Array.prototype.forEach.call(document.querySelectorAll('#grid .card'), function(c){
+      var t=c.querySelector('.title');
+      TITLES[c.dataset.nick]=t?t.textContent.trim():'';
+      ALL.push(c.dataset.nick);
+    });
+    var WISHES={"Добрый":"Пусть сны будут сладкими, а «мои хорошие» — рядом","Самурай":"Пусть дела подождут, а команда дождётся","Мав":"Пусть ресурсы не кончаются, а сходки продолжаются","Текила":"Пусть конфликты решаются, а нефть качается","Алечка":"Пусть чат зажигается, как гирлянда","Петя":"Пусть ночи будут добрыми, а боты — только мы","Полли":"Пусть нефть идёт по часам, а приказы — с юмором","Симона":"Пусть правда звучит с любовью, а характер помогает","Макря":"Пусть силы прибавляются, а броски попадают","Пухыхлик":"Пусть утро будет добрым, а Самурай — не против","Ice-D":"Пусть рок звучит громче, а сын гордится","Карамелька":"Пусть возвращения будут тёплыми, а ожидание — коротким","Ламия":"Пусть тебя находят даже под новым ником","Рваное мясо":"Пусть всё решается само, а встречи случаются","Радист":"Пусть маяк горит, а шеф радует","Капитан Бо":"Пусть штурвал держится, а команда встаёт","Технолог":"Пусть маяк не гаснет, а опыт помогает","Ада":"Пусть секреты открываются, а Москва удивляет","Маша":"Пусть домики не горят, а объятия согревают","Дьяволица":"Пусть интриги будут добрыми, а аккаунты целы","Дидилда":"Пусть резервуар идёт как часы, а настолки собирают","Василиса":"Пусть чай не остывает, а мудрость — с юмором","Вольный Сокол":"Пусть оливье хватает, а шутки долетают","Дина":"Пусть три аккаунта успевают, а сон находится","Кучер":"Пусть праздник приходит вовремя — как ты","Мих-Мих":"Пусть солнце заглядывает чаще, а тепло остаётся","Ириска":"Пусть радость находится в кармане, как конфета","Ёла":"Пусть год будет ярким, как ёлочная игрушка","Вадястый":"Пусть объятия будут золотыми, а отряд сильнее","Anastasha":"Пусть тепло согревает, а игра радует","add.infinitum":"Пусть оптимизм не заканчивается — он бесконечен","Админ":"Пусть пожары будут только в игре, а движение вечным","Бастет":"Пусть грация не теряется, а дом ждёт","Lilu-ся":"Пусть звёздочка сияет, а праздник длится","MiAcXe24":"Пусть опыт растёт, а наставник рядом","Зебра":"Пусть клады находятся, а сила прибавляется","Labrador":"Пусть верность ценится, а друг всегда рядом","Елена":"Пусть часовые пояса не мешают, а сердце — с союзом","Дядюшка Ау":"Пусть всё будет под контролем, даже если непонятно что","Yumi":"Пусть рестарты случаются реже, а фонарик всегда горит","Stasya":"Пусть день будет ярким, как гирлянда, и никогда — серым","Muse":"Пусть муза вдохновляет, а сила всегда будет на месте"};
+    var CURATED=[
       {q:'Кто в союзе — «ночной ангел рестартов» с фонариком и добрым словом?', a:'Yumi', wrong:['Дина','Маша','Технолог']},
       {q:'Кому принадлежит легендарная фраза «Мои хорошие»?', a:'Добрый', wrong:['Мав','Самурай','Петя']},
       {q:'Кто «Креативный организатор с баффом на душевность» и автор письма-летописи?', a:'Мав', wrong:['Алечка','Полли','Капитан Бо']},
@@ -1556,20 +1562,71 @@ fin.innerHTML+=html+'</ul>'
       {q:'Кто «Заводила чата и королева сходки»?', a:'Алечка', wrong:['Маша','Дьяволица','Василиса']},
       {q:'Кто «Трёхголовый ночной страж», который ведёт три аккаунта и успевает везде?', a:'Дина', wrong:['Yumi','Дьяволица','MiAcXe24']},
       {q:'Кто «Праздник, который приходит вовремя»?', a:'Кучер', wrong:['Добрый','Дядюшка Ау','Радист']},
-      {q:'Кто в союзе «Яркая вспышка РОЗ»?', a:'Stasya', wrong:['Василиса','Lilu-ся','Алечка']}
+      {q:'Кто в союзе «Яркая вспышка РОЗ»?', a:'Stasya', wrong:['Василиса','Lilu-ся','Алечка']},
+      {q:'Кто, по письму Мав, «проспал столько львов, что сбился со счёта»?', a:'Добрый', wrong:['Самурай','Петя','Кучер']},
+      {q:'Кто появляется в чате как ясно-солнышко со своим «Добрый вечер»?', a:'Самурай', wrong:['Добрый','Технолог','Дядюшка Ау']},
+      {q:'Кто, по письму Мав, «считал, что мы все боты, и молчал до последнего»?', a:'Петя', wrong:['Добрый','Радист','Админ']},
+      {q:'Кто первый раз запустил осаду случайно — и зомбаки пошли все домики жечь?', a:'Маша', wrong:['Дьяволица','Алечка','Василиса']},
+      {q:'Кто, по письму, «захватывал власть, сделав двойника Самурая»?', a:'Пухыхлик', wrong:['Самурай','Петя','Добрый']},
+      {q:'Кого в письме Мав сравнили с многоруким Шивой за баффы «кому стройка, кому исследования»?', a:'Ада', wrong:['Мав','Симона','Пухыхлик']},
+      {q:'Про кого в письме Мав сказано: «гоняла по тактике рр — строго, но с любовью»?', a:'Дидилда', wrong:['Мав','Полли','Дьяволица']}
     ];
-    var order=[], qi=0, score=0, answered=false, lastFocus=null;
+    var SKIP_TITLE={'Muse':1,'Stasya':1,'Самурай':1,'Мав':1,'Текила':1,'Алечка':1,'Дина':1,'Кучер':1,'Елена':1,'Дядюшка Ау':1,'Пухыхлик':1,'Симона':1};
+    var POOL=[], uid=0;
+    function addQ(q,a,wrong){ POOL.push({id:++uid, q:q, a:a, wrong:wrong||null}); }
+    CURATED.forEach(function(it){ addQ(it.q, it.a, it.wrong); });
+    Object.keys(TITLES).forEach(function(nick){
+      if(SKIP_TITLE[nick]) return;
+      var raw=TITLES[nick]; if(!raw) return;
+      var clean=raw.replace(/^«/,'').replace(/»$/,'');
+      if(!clean) return;
+      addQ('Кто из героев — «'+clean+'»?', nick, null);
+    });
+    function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+    Object.keys(WISHES).forEach(function(nick){
+      var w=WISHES[nick]; if(!w) return;
+      var clash=false;
+      for(var i=0;i<ALL.length;i++){
+        var n=ALL[i]; if(n===nick||n.length<4) continue;
+        try{ if(new RegExp('(^|[^А-Яа-яЁёA-Za-z0-9])'+escRe(n)+'([^А-Яа-яЁёA-Za-z0-9]|$)').test(w)){ clash=true; break; } }catch(e){}
+      }
+      if(clash) return;
+      addQ('Кому из героев адресовано пожелание из фильма: «'+w+'»?', nick, null);
+    });
+    var total=POOL.length;
+    var eyebrow=document.querySelector('.ny-quiz-cta__eyebrow');
+    if(eyebrow) eyebrow.textContent='Квиз · 10 из '+total+' вопросов';
+    var ctaSub=document.querySelector('.ny-quiz-cta__sub');
+    if(ctaSub) ctaSub.textContent='Каждый раз — новые 10 вопросов: угадай героя по фразе, званию или пожеланию.';
+    var round=[], qi=0, score=0, answered=false, lastFocus=null, lastSet={};
     function shuffle(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+    function pickRound(){
+      var fresh=[], i;
+      for(i=0;i<POOL.length;i++){ if(!lastSet[POOL[i].id]) fresh.push(POOL[i]); }
+      var src=fresh.length>=10?fresh:POOL.slice();
+      shuffle(src);
+      var chosen=src.slice(0,10);
+      lastSet={};
+      for(i=0;i<chosen.length;i++) lastSet[chosen[i].id]=true;
+      return chosen;
+    }
     function start(){
-      order=shuffle(QS.map(function(_,i){ return i; })); qi=0; score=0;
+      round=pickRound(); qi=0; score=0;
       renderQ();
     }
     function renderQ(){
       answered=false;
-      var item=QS[order[qi]];
-      if(sub) sub.textContent='Вопрос '+(qi+1)+' из '+QS.length;
-      if(bar) bar.style.width=Math.round((qi/QS.length)*100)+'%';
-      var opts=shuffle([item.a].concat(item.wrong.slice()));
+      var item=round[qi];
+      if(sub) sub.textContent='Вопрос '+(qi+1)+' из '+round.length;
+      if(bar) bar.style.width=Math.round((qi/round.length)*100)+'%';
+      var opts;
+      if(item.wrong && item.wrong.length){
+        opts=shuffle([item.a].concat(item.wrong.slice()));
+      } else {
+        var others=ALL.filter(function(n){ return n!==item.a; });
+        shuffle(others);
+        opts=shuffle([item.a].concat(others.slice(0,3)));
+      }
       body.innerHTML='';
       var qEl=document.createElement('p'); qEl.className='ny-quiz-q'; qEl.id='ny-quiz-q'; qEl.textContent=item.q; body.appendChild(qEl);
       var gridEl=document.createElement('div'); gridEl.className='ny-quiz-opts'; gridEl.setAttribute('role','group'); gridEl.setAttribute('aria-labelledby','ny-quiz-q');
@@ -1596,15 +1653,15 @@ fin.innerHTML+=html+'</ul>'
       });
       var fb=document.getElementById('ny-quiz-feedback');
       if(fb){
-        var extra=titles[correct]?' — '+esc(titles[correct]):'';
+        var extra=TITLES[correct]?' — '+esc(TITLES[correct]):'';
         fb.className='ny-quiz-feedback '+(ok?'ok':'no');
         fb.innerHTML=ok?('<b>Верно!</b> Это '+esc(correct)+extra):('<b>Не угадал.</b> Это '+esc(correct)+extra);
       }
       var nr=document.getElementById('ny-quiz-next-row');
       if(nr){
         var nb=document.createElement('button'); nb.type='button'; nb.className='ny-quiz-next';
-        nb.textContent=(qi+1<QS.length)?'Далее →':'Показать результат →';
-        nb.addEventListener('click', function(){ if(qi+1<QS.length){ qi++; renderQ(); } else { renderResult(); } });
+        nb.textContent=(qi+1<round.length)?'Далее →':'Показать результат →';
+        nb.addEventListener('click', function(){ if(qi+1<round.length){ qi++; renderQ(); } else { renderResult(); } });
         nr.appendChild(nb);
         try{ nb.focus({preventScroll:true}); }catch(e){}
       }
@@ -1612,7 +1669,7 @@ fin.innerHTML+=html+'</ul>'
     function renderResult(){
       if(sub) sub.textContent='Результат';
       if(bar) bar.style.width='100%';
-      var n=QS.length, rank, note;
+      var n=round.length, rank, note;
       if(score===n){ rank='🏆 Хранитель традиций РОЗ'; note='Идеально! Ты знаешь союз лучше, чем Мав помнит все рестарты.'; }
       else if(score>=8){ rank='💛 Душа компании'; note='Почти всё в точку! Ты явно знаешь, что происходило в чате в этом году.'; }
       else if(score>=6){ rank='🤝 Верный союзник'; note='Хороший результат! Ещё пара вопросов — и будет идеально.'; }
@@ -1623,6 +1680,7 @@ fin.innerHTML+=html+'</ul>'
       wrap.innerHTML='<div class="ny-quiz-result__score">'+score+' из '+n+'</div>'
         +'<div class="ny-quiz-result__rank">'+rank+'</div>'
         +'<p class="ny-quiz-result__note">'+note+'</p>'
+        +'<div class="ny-quiz-result__hint">Вопросы каждый раз новые — в игре '+total+' вопросов, попробуй ещё!</div>'
         +'<div class="ny-quiz-result__btns">'
         +'<button type="button" class="ny-quiz-next" data-quiz-restart>Пройти ещё раз</button>'
         +'<button type="button" class="ny-share-btn ny-share-btn--alt" data-quiz-share>🔗 Поделиться результатом</button>'
@@ -1635,9 +1693,9 @@ fin.innerHTML+=html+'</ul>'
       wrap.querySelector('[data-quiz-share]').addEventListener('click', function(){ shareResult(score, n, wrap.querySelector('[data-quiz-status]')); });
       try{ wrap.querySelector('[data-quiz-restart]').focus({preventScroll:true}); }catch(e){}
     }
-    function shareResult(sc, total, statusEl){
+    function shareResult(sc, totalQ, statusEl){
       var url=(location.protocol==='file:')?'https://rozgrom-2027.github.io/':(location.href.split('#')[0]);
-      var text='Мой результат в квизе «Кто из ROZ[grom]?» — '+sc+' из '+total+'! Проверь себя:';
+      var text='Мой результат в квизе «Кто из ROZ[grom]?» — '+sc+' из '+totalQ+'! Проверь себя:';
       function msg(m){ if(statusEl) statusEl.textContent=m; }
       function fallbackCopy(){
         var ta=document.createElement('textarea'); ta.value=text+' '+url; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.focus(); ta.select();
