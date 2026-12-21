@@ -859,6 +859,16 @@ body.ny-choosing .music-toggle{display:none!important}
     .ny-wishes--modal{padding:40px 10px 14px}
     .ny-wishes-close{top:8px;right:8px;width:36px!important;height:36px!important}
   }
+
+  /* Получатели коллективных званий */
+  .medal-content{flex:1;min-width:0}
+  .medal-people{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .medal-person{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,214,120,.28);color:#ffe6a8;font-size:12px;font-weight:600;line-height:1.1;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .medal-person img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid rgba(255,214,120,.7);background:#0e2238}
+  @media (max-width:640px){
+    .medal-person{font-size:11px;padding:2px 8px 2px 2px;gap:5px}
+    .medal-person img{width:26px;height:26px}
+  }
 </style>
 </head>
 <body class="ny-choosing">
@@ -1070,13 +1080,21 @@ const medals=[
   {title:'Шутники года',desc:'Пухыхлик, Добрый и Вольный Сокол. Их подколы и приколы держат чат в тонусе. Без них было бы скучно.',names:['Пухыхлик','Добрый','Вольный Сокол']}
 ];
 
+const heroPhoto={};
+document.querySelectorAll('#grid .card').forEach(c=>{const im=c.querySelector('img'); if(im) heroPhoto[c.dataset.nick]=im.src;});
 let html='';
 medals.forEach(m=>{
+  let people='';
+  (m.names||[]).forEach(n=>{
+    const src=heroPhoto[n];
+    people+='<span class="medal-person">'+(src?'<img src="'+src+'" alt="" width="30" height="30">':'')+'<span>'+n+'</span></span>';
+  });
   html+='<li class="medal-item">'
     +'<div class="medal-icon" aria-hidden="true">🏅</div>'
     +'<div class="medal-content">'
       +'<div class="medal-title">'+m.title+'</div>'
       +'<div class="medal-desc">'+m.desc+'</div>'
+      +(people?'<div class="medal-people" aria-label="Кто получил звание">'+people+'</div>':'')
     +'</div>'
   +'</li>';
 });
