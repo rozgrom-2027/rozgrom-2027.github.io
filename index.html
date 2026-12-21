@@ -873,6 +873,35 @@ body.ny-choosing .music-toggle{display:none!important}
   /* ===== Баннер «Хроника года» ===== */
   .chron-cta{background:linear-gradient(120deg,rgba(46,42,96,.82),rgba(16,56,76,.9));text-decoration:none}
   .chron-cta__icon{display:grid;place-items:center;font-size:22px;line-height:1;background:radial-gradient(circle at 35% 30%,#2c4a7c,#0a1a33);color:#ffe6a8}
+
+  /* ===== Фильм как отдельный раздел (модальное окно) ===== */
+  body.ny-film-open{overflow:hidden}
+  .ny-film-modal{position:fixed;inset:0;z-index:10005;display:flex;align-items:center;justify-content:center;padding:18px}
+  .ny-film-modal[hidden]{display:none!important}
+  .ny-film-modal__backdrop{position:absolute;inset:0;background:rgba(2,8,18,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .ny-film-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(1280px,97vw);height:min(88vh,900px);max-height:94vh;border-radius:22px;overflow:hidden;
+    background:#04110d;border:1px solid rgba(255,214,120,.5);box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 60px rgba(255,190,90,.14)}
+  .ny-film-bar{display:flex;align-items:center;gap:11px;padding:10px 14px;flex:none;background:linear-gradient(180deg,rgba(20,54,74,.94),rgba(10,24,48,.97));border-bottom:1px solid rgba(255,214,120,.24)}
+  .ny-film-bar__icon{font-size:22px;line-height:1;flex:none}
+  .ny-film-bar__txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ny-film-bar h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(17px,2.1vw,23px);color:#fff;line-height:1.1;text-shadow:0 2px 12px rgba(240,196,84,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ny-film-bar__sub{font-size:11px;color:#ffd98a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ny-film-open{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,214,120,.38);background:rgba(255,255,255,.05);color:#ffe6a8;text-decoration:none;font-size:11.5px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}
+  .ny-film-open:hover{background:rgba(255,214,120,.16);border-color:rgba(255,224,150,.8)}
+  .ny-film-open:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  .ny-film-frame{position:relative;flex:1;min-height:0;background:#020806}
+  .ny-film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  @media (max-width:640px){
+    .ny-film-modal{padding:8px}
+    .ny-film-dialog{width:100%;height:88vh;border-radius:16px}
+    .ny-film-bar{padding:8px 10px;gap:8px}
+    .ny-film-bar h2{font-size:16px}
+    .ny-film-bar__sub{font-size:10px}
+    .ny-film-open{display:none}
+    .ny-film-dialog .mav-close{width:34px;height:34px}
+  }
+
+  body{display:block!important}
 </style>
 </head>
 <body class="ny-choosing">
@@ -945,7 +974,7 @@ body.ny-choosing .music-toggle{display:none!important}
   <span class="ny-stat" role="listitem"><b>8</b> минут письма Мав</span>
   <span class="ny-stat" role="listitem"><b>1</b> новогодний фильм</span>
 </div>
-<a class="film-cta" id="film-cta" href="motion.html" target="_blank" rel="noopener">
+<a class="film-cta" id="film-cta" href="motion.html" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="ny-film-modal">
   <span class="film-cta__icon" aria-hidden="true">🎬</span>
   <span class="film-cta__text">
     <span class="film-cta__eyebrow">Новогодний фильм · 2:17</span>
@@ -1339,6 +1368,24 @@ fin.innerHTML+=html+'</ul>'
   <div class="ny-wishes__grid" id="ny-wishes-grid"></div>
   <p class="ny-wishes__foot">Спасибо каждому, кто написал эти слова 💛</p>
 </section>
+    </div>
+  </div>
+</div>
+
+<div class="ny-film-modal" id="ny-film-modal" hidden>
+  <div class="ny-film-modal__backdrop" data-film-close></div>
+  <div class="ny-film-dialog" role="dialog" aria-modal="true" aria-labelledby="ny-film-title">
+    <div class="ny-film-bar">
+      <span class="ny-film-bar__icon" aria-hidden="true">🎬</span>
+      <div class="ny-film-bar__txt">
+        <h2 id="ny-film-title">Больше, чем игра</h2>
+        <div class="ny-film-bar__sub">Новогодний фильм · 42 героя · со звуком</div>
+      </div>
+      <a class="ny-film-open" href="motion.html" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
+      <button type="button" class="mav-close ny-film-close" data-film-close aria-label="Закрыть фильм">✕</button>
+    </div>
+    <div class="ny-film-frame">
+      <iframe id="ny-film-frame" src="about:blank" title="Фильм «Больше, чем игра» — Союз ROZ[grom]" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
   </div>
 </div>
@@ -2175,6 +2222,33 @@ fin.innerHTML+=html+'</ul>'
     Array.prototype.forEach.call(modal.querySelectorAll('[data-wishes-close]'), function(el){ el.addEventListener('click', closeWishes); });
   }
   if(shuffleBtn) shuffleBtn.addEventListener('click', reshuffle);
+})();
+</script>
+<script>
+(function(){
+  var modal=document.getElementById('ny-film-modal'); if(!modal) return;
+  var cta=document.getElementById('film-cta'), frame=document.getElementById('ny-film-frame');
+  var lastFocus=null;
+  function onKey(e){ if(e.key==='Escape'){ e.preventDefault(); closeFilm(); } }
+  function openFilm(e){
+    if(e) e.preventDefault();
+    lastFocus=document.activeElement;
+    modal.hidden=false; document.body.classList.add('ny-film-open');
+    document.addEventListener('keydown', onKey);
+    try{ frame.src='motion.html'; }catch(err){}
+    try{ var c=modal.querySelector('.ny-film-close'); if(c) c.focus({preventScroll:true}); }catch(err){}
+  }
+  function closeFilm(){
+    modal.hidden=true; document.body.classList.remove('ny-film-open');
+    document.removeEventListener('keydown', onKey);
+    try{ frame.src='about:blank'; }catch(err){}
+    try{ if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); }catch(err){}
+  }
+  if(cta) cta.addEventListener('click', function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button===1) return;
+    openFilm(e);
+  });
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-film-close]'), function(el){ el.addEventListener('click', closeFilm); });
 })();
 </script>
 </body>

@@ -204,9 +204,12 @@
   .site-back:hover{background:rgba(232,196,122,.14);border-color:rgba(232,196,122,.6)}
   .site-back:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
   .site-back--top{margin-top:0;padding:7px 11px;font-size:11px;pointer-events:auto}
+
+  html.in-frame .site-back{display:none!important}
 </style>
 </head>
 <body>
+<script>if(window.self!==window.top){document.documentElement.classList.add('in-frame');}</script>
 <div id="wrap"><canvas id="stage" width="1920" height="1080" aria-label="Новогодний ролик Союза ROZ[grom]"></canvas></div>
 
 <div class="topbar">

@@ -250,6 +250,75 @@
     .chron-album b{font-size:12px}
     .chron-section{scroll-margin-top:98px}
   }
+
+  /* ===== Клип года ===== */
+  .clip{position:relative;width:min(980px,100%);margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(255,214,120,.45);background:#071528;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(255,190,80,.1)}
+  .clip__stage{position:relative;aspect-ratio:16/9;background:#071528;overflow:hidden;user-select:none}
+  .clip__bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(26px) brightness(.42) saturate(1.1);opacity:0;transition:opacity .9s ease;transform:scale(1.08);pointer-events:none}
+  .clip__bg.is-on{opacity:1}
+  .clip__photo{position:absolute;left:50%;top:47%;max-width:86%;max-height:76%;width:auto;height:auto;transform:translate(-50%,-50%);opacity:0;transition:opacity .8s ease;
+    border-radius:8px;background:#071528;pointer-events:none;
+    box-shadow:0 0 0 2px #f6ead0,0 0 0 7px #c99a4a,0 0 0 8px rgba(255,236,180,.55),0 22px 60px rgba(0,0,0,.65)}
+  .clip__photo.is-on{opacity:1;animation:clipKB 5.6s ease-out forwards}
+  @keyframes clipKB{0%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1.055)}}
+  .clip__vignette{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 42%,rgba(3,8,20,.55) 100%),linear-gradient(180deg,rgba(3,8,20,.42) 0%,rgba(3,8,20,0) 22%,rgba(3,8,20,0) 66%,rgba(3,8,20,.86) 100%)}
+  .clip__poster{position:absolute;inset:0;background-size:cover;background-position:center;z-index:1;filter:brightness(.72) saturate(1.05);transition:opacity .8s ease}
+  .clip__poster::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(4,12,28,.12) 0%,rgba(4,12,28,.86) 100%)}
+  .clip.is-started .clip__poster{opacity:0;pointer-events:none}
+  .clip__card{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px;
+    background:radial-gradient(ellipse at 50% 40%,rgba(24,68,86,.92) 0%,rgba(5,14,32,.96) 72%);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s ease;pointer-events:none}
+  .clip__card.is-on{opacity:1;visibility:visible}
+  .clip__card-kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ffd98a;font-weight:700}
+  .clip__card-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,4.6vw,52px);line-height:1.08;background:linear-gradient(180deg,#fff9ea,#ffe7b3 55%,#e3ae52);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(255,190,80,.22));text-wrap:balance;max-width:90%}
+  .clip__card-sub{font-size:clamp(12px,1.5vw,16px);line-height:1.55;color:#d7e2f1;max-width:620px;text-wrap:pretty}
+  .clip__card-orn{font-size:11px;letter-spacing:8px;color:#ffd98a;opacity:.8}
+  .clip__caption{position:absolute;left:0;right:0;bottom:14px;z-index:4;padding:0 22px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;opacity:0;transition:opacity .4s ease;pointer-events:none}
+  .clip__caption.is-on{opacity:1}
+  .clip__caption.is-pop{animation:clipCap .55s ease}
+  @keyframes clipCap{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+  .clip__chapter{font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:#ffd98a;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .clip__text{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(13px,1.9vw,21px);line-height:1.32;color:#fff8e8;text-shadow:0 2px 12px rgba(0,0,0,.8);max-width:860px;text-wrap:balance}
+  .clip__idx{font-size:10.5px;letter-spacing:1.8px;color:rgba(255,217,138,.85);font-weight:700}
+  .clip__bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;display:inline-flex;align-items:center;gap:10px;padding:14px 24px 14px 16px;border-radius:999px;border:1px solid rgba(255,224,150,.7);
+    background:linear-gradient(180deg,#ffdf8a,#eeb044);color:#1d1406;font:inherit;font-size:14.5px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px rgba(255,180,70,.35),0 0 0 6px rgba(255,220,150,.14);transition:transform .15s ease,filter .15s ease,opacity .3s ease}
+  .clip__bigplay:hover{transform:translate(-50%,-50%) scale(1.04);filter:brightness(1.05)}
+  .clip__bigplay:focus-visible{outline:2px solid #ffe08a;outline-offset:4px}
+  .clip__bigplay .tri{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(29,20,6,.14);font-size:12px}
+  .clip.is-started .clip__bigplay{opacity:0;pointer-events:none;visibility:hidden}
+  .clip.is-ended .clip__bigplay{opacity:1;pointer-events:auto;visibility:visible}
+  .clip__bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(180deg,rgba(8,22,44,.96),rgba(5,14,30,.98));border-top:1px solid rgba(255,214,120,.22)}
+  .clip__btn{appearance:none;-webkit-appearance:none;flex:none;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,214,120,.4);background:rgba(255,255,255,.06);color:#ffe6a8;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+  .clip__btn:hover{background:rgba(255,214,120,.16);border-color:rgba(255,224,150,.85)}
+  .clip__btn:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  .clip__btn--play{background:linear-gradient(180deg,#ffdf8a,#eeb044);color:#1d1406;border-color:rgba(255,224,150,.7);font-size:13px;font-weight:700}
+  .clip__btn--play:hover{background:linear-gradient(180deg,#ffe39a,#f3b956)}
+  .clip__time{flex:none;font-size:11.5px;font-weight:600;color:#dbe6f5;letter-spacing:.02em;font-variant-numeric:tabular-nums;min-width:82px;text-align:center}
+  .clip__progress{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+  .clip__progress::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);border-radius:999px;background:rgba(255,255,255,.12)}
+  .clip__progress i{position:absolute;left:0;top:50%;height:6px;transform:translateY(-50%);width:0;border-radius:999px;background:linear-gradient(90deg,#ffdf8a,#eeb044);box-shadow:0 0 10px rgba(255,190,80,.45)}
+  .clip__progress i::after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:#fff3d4;border:2px solid #eeb044;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .clip__progress:focus-visible{outline:2px solid #ffd98a;outline-offset:2px;border-radius:8px}
+  .clip:fullscreen{width:100vw;max-width:none;height:100vh;border-radius:0;border:0;display:flex;flex-direction:column;justify-content:center;background:#02060f}
+  .clip:fullscreen .clip__stage{aspect-ratio:auto;flex:1;min-height:0}
+  .clip:fullscreen .clip__photo{max-height:84%}
+  .clip.is-fs{position:fixed;inset:0;z-index:300;width:100vw;max-width:none;height:100vh;border-radius:0;border:0;display:flex;flex-direction:column;justify-content:center;background:#02060f}
+  .clip.is-fs .clip__stage{aspect-ratio:auto;flex:1;min-height:0}
+  @media (max-width:640px){
+    .clip{border-radius:18px}
+    .clip__stage{aspect-ratio:4/5}
+    .clip__photo{max-width:90%;max-height:72%}
+    .clip__bar{gap:8px;padding:8px 10px}
+    .clip__btn{width:34px;height:34px;font-size:13px}
+    .clip__time{font-size:10.5px;min-width:76px}
+    .clip__caption{bottom:12px;padding:0 14px}
+    .clip__bigplay{font-size:13px;padding:12px 20px 12px 13px}
+    .clip__card-title{font-size:clamp(24px,7.4vw,36px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .clip__photo.is-on{animation:none}
+    .clip__caption.is-pop{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -296,6 +365,7 @@
     <div class="chron-hero__btns">
       <a class="chron-btn chron-btn--gold" href="#timeline">Листать хронику <span aria-hidden="true">↓</span></a>
       <a class="chron-btn" href="motion.html">Смотреть фильм <span aria-hidden="true">▸</span></a>
+      <a class="chron-btn" href="#clip">Клип года <span aria-hidden="true">▸</span></a>
     </div>
     <a class="chron-scrolldown" href="#heroes" aria-label="К галерее героев">вниз <i aria-hidden="true">↓</i></a>
   </div>
@@ -382,6 +452,40 @@
         </div>
       </li>
     </ol>
+  </section>
+
+
+  <section class="chron-section chron-clipsection" id="clip" aria-labelledby="clip-title">
+    <div class="chron-head">
+      <div class="chron-eyebrow" id="clip-eyebrow">Клип года · 2:34</div>
+      <h2 class="chron-h2" id="clip-title">Хроника 2026 в движении</h2>
+      <p class="chron-lead">Все 87 кадров года в одном клипе: герои, игра, сходки и мемы под музыку. Нажми «Смотреть клип» — и проживи этот год ещё раз.</p>
+    </div>
+    <div class="clip" id="clip-player">
+      <div class="clip__stage" id="clip-stage">
+        <div class="clip__poster" id="clip-poster" style="background-image:url('chronicle/img/m28-f.webp')"></div>
+        <div class="clip__bg" id="clip-bg-a"></div>
+        <div class="clip__bg" id="clip-bg-b"></div>
+        <img class="clip__photo" id="clip-photo-a" alt="">
+        <img class="clip__photo" id="clip-photo-b" alt="">
+        <div class="clip__vignette"></div>
+        <div class="clip__card" id="clip-card" aria-live="polite"></div>
+        <div class="clip__caption" id="clip-caption">
+          <span class="clip__chapter" id="clip-chapter"></span>
+          <span class="clip__text" id="clip-text"></span>
+          <span class="clip__idx" id="clip-idx"></span>
+        </div>
+        <button type="button" class="clip__bigplay" id="clip-bigplay"><span class="tri" aria-hidden="true">▶</span><span id="clip-big-label">Смотреть клип</span></button>
+      </div>
+      <div class="clip__bar">
+        <button type="button" class="clip__btn clip__btn--play" id="clip-play" aria-label="Играть клип">▶</button>
+        <span class="clip__time" id="clip-time">0:00 / 0:00</span>
+        <div class="clip__progress" id="clip-progress" role="slider" tabindex="0" aria-label="Перемотка клипа" aria-valuemin="0" aria-valuemax="154" aria-valuenow="0"><i id="clip-bar"></i></div>
+        <button type="button" class="clip__btn" id="clip-mute" aria-label="Выключить звук">🔊</button>
+        <button type="button" class="clip__btn" id="clip-expand" aria-label="Во весь экран">⛶</button>
+      </div>
+      <audio id="clip-audio" src="chronicle/clip-music.m4a" loop preload="metadata"></audio>
+    </div>
   </section>
 
   <div class="chron-divider" aria-hidden="true">✦ ✦ ✦</div>
@@ -637,6 +741,169 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
       try{ history.replaceState(null,'','#'+id); }catch(err){}
     }
   });
+
+
+  /* ---------- клип года ---------- */
+  (function(){
+    var root=document.getElementById('clip-player'); if(!root) return;
+    var stage=document.getElementById('clip-stage');
+    var card=document.getElementById('clip-card');
+    var cap=document.getElementById('clip-caption'), capCh=document.getElementById('clip-chapter'), capTx=document.getElementById('clip-text'), capIx=document.getElementById('clip-idx');
+    var big=document.getElementById('clip-bigplay'), bigLbl=document.getElementById('clip-big-label');
+    var btnPlay=document.getElementById('clip-play'), btnMute=document.getElementById('clip-mute'), btnFs=document.getElementById('clip-expand');
+    var bar=document.getElementById('clip-progress'), barFill=document.getElementById('clip-bar'), timeEl=document.getElementById('clip-time');
+    var audio=document.getElementById('clip-audio');
+    var layers=[{img:document.getElementById('clip-photo-a'),bg:document.getElementById('clip-bg-a')},{img:document.getElementById('clip-photo-b'),bg:document.getElementById('clip-bg-b')}];
+    var activeLayer=0, tok=0, segIdx=-1, SEG=[], t=0;
+    var GROUP_TITLE={heroes:'Герои в жизни', game:'Будни союза', meet:'Сходка союза'};
+    function cardSeg(dur, kicker, title, sub){ SEG.push({type:'card', start:t, dur:dur, kicker:kicker, title:title, sub:sub}); t+=dur; }
+    function photoSegs(group, dur){
+      var list=PHOTOS[group];
+      for(var i=0;i<list.length;i++){ SEG.push({type:'photo', start:t, dur:dur, group:group, idx:i, photo:list[i]}); t+=dur; }
+    }
+    cardSeg(3.8,'Союз ROZ[grom]','Хроника 2026','87 кадров, которые мы прожили вместе');
+    cardSeg(2.6,'Глава I · 24 кадра','Герои в жизни','За каждым ником — живой человек');
+    photoSegs('heroes', 1.55);
+    cardSeg(2.6,'Глава II · 10 кадров','Игра и мемы','Рестарты, победы и «так и было задумано»');
+    photoSegs('game', 1.75);
+    cardSeg(2.6,'Глава III · 53 кадра','Сходка союза','Как мы встретились');
+    photoSegs('meet', 1.55);
+    cardSeg(6.0,'С Новым 2027 годом!','РОЗ, мы — семья','Спасибо за этот год каждому из нас');
+    var TOTAL=t;
+    function fmt(s){ s=Math.max(0,Math.floor(s)); var m=Math.floor(s/60), q=s%60; return m+':'+(q<10?'0':'')+q; }
+    function setTimeLabel(){ timeEl.textContent=fmt(ct)+' / '+fmt(TOTAL); barFill.style.width=(Math.min(1,ct/TOTAL)*100).toFixed(2)+'%'; bar.setAttribute('aria-valuenow',String(Math.round(ct))); }
+    var ct=0, playing=false, lastTs=0, raf=0;
+    var eyebrow=document.getElementById('clip-eyebrow'); if(eyebrow) eyebrow.textContent='Клип года · '+fmt(TOTAL);
+    bar.setAttribute('aria-valuemax',String(Math.round(TOTAL)));
+    timeEl.textContent='0:00 / '+fmt(TOTAL);
+
+    function applyCard(seg){
+      card.innerHTML='<div class="clip__card-orn" aria-hidden="true">✦ ✦ ✦</div><div class="clip__card-kicker"></div><div class="clip__card-title"></div><div class="clip__card-sub"></div>';
+      card.querySelector('.clip__card-kicker').textContent=seg.kicker;
+      card.querySelector('.clip__card-title').textContent=seg.title;
+      card.querySelector('.clip__card-sub').textContent=seg.sub;
+      card.classList.add('is-on');
+      cap.classList.remove('is-on');
+      layers[0].img.classList.remove('is-on'); layers[0].bg.classList.remove('is-on');
+      layers[1].img.classList.remove('is-on'); layers[1].bg.classList.remove('is-on');
+      tok++;
+    }
+    function applyPhoto(seg){
+      card.classList.remove('is-on');
+      var next=1-activeLayer, prev=activeLayer, L=layers[next], P=layers[prev];
+      var src='chronicle/img/'+seg.photo.id+'-f.webp';
+      var my=++tok;
+      L.img.classList.remove('is-on'); L.bg.classList.remove('is-on');
+      L.bg.style.backgroundImage='url("'+src+'")';
+      L.img.onload=function(){
+        if(my!==tok) return;
+        L.img.classList.remove('is-on'); void L.img.offsetWidth; L.img.classList.add('is-on');
+        L.bg.classList.add('is-on');
+        P.img.classList.remove('is-on'); P.bg.classList.remove('is-on');
+      };
+      L.img.src=src; L.img.alt=seg.photo.cap;
+      if(L.img.complete && L.img.naturalWidth){ L.img.onload(); }
+      activeLayer=next;
+      capCh.textContent=GROUP_TITLE[seg.group];
+      capTx.textContent=seg.photo.cap;
+      capIx.textContent=(seg.idx+1)+' / '+PHOTOS[seg.group].length;
+      cap.classList.add('is-on');
+      cap.classList.remove('is-pop'); void cap.offsetWidth; cap.classList.add('is-pop');
+    }
+    function applySeg(seg){
+      if(seg.type==='card') applyCard(seg); else applyPhoto(seg);
+    }
+    function segAt(x){
+      for(var i=0;i<SEG.length;i++){ if(x>=SEG[i].start && x<SEG[i].start+SEG[i].dur) return i; }
+      return SEG.length-1;
+    }
+    function render(force){
+      var i=segAt(ct);
+      if(i!==segIdx || force){ segIdx=i; applySeg(SEG[i]); }
+      setTimeLabel();
+    }
+    function frame(ts){
+      if(!playing) return;
+      if(!lastTs) lastTs=ts;
+      var dt=Math.min(0.1,(ts-lastTs)/1000); lastTs=ts;
+      ct+=dt;
+      if(ct>=TOTAL){ ct=TOTAL; render(); finish(); return; }
+      render();
+      raf=requestAnimationFrame(frame);
+    }
+    function audioPlay(){ try{ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+    function play(){
+      if(playing) return;
+      if(ct>=TOTAL){ ct=0; segIdx=-1; }
+      root.classList.remove('is-ended');
+      root.classList.add('is-started');
+      playing=true; lastTs=0;
+      btnPlay.textContent='❚❚'; btnPlay.setAttribute('aria-label','Пауза');
+      render(ct===0);
+      audioPlay();
+      raf=requestAnimationFrame(frame);
+    }
+    function pause(){
+      if(!playing) return;
+      playing=false; if(raf) cancelAnimationFrame(raf); raf=0; lastTs=0;
+      try{ audio.pause(); }catch(e){}
+      btnPlay.textContent='▶'; btnPlay.setAttribute('aria-label','Играть клип');
+    }
+    function finish(){
+      playing=false; if(raf) cancelAnimationFrame(raf); raf=0; lastTs=0;
+      try{ audio.pause(); }catch(e){}
+      root.classList.add('is-ended');
+      bigLbl.textContent='Смотреть ещё раз';
+      btnPlay.textContent='▶'; btnPlay.setAttribute('aria-label','Играть клип');
+      render();
+    }
+    function seek(sec, keepState){
+      ct=Math.max(0,Math.min(TOTAL-0.02,sec));
+      root.classList.add('is-started'); root.classList.remove('is-ended');
+      bigLbl.textContent='Смотреть ещё раз';
+      lastTs=0;
+      segIdx=-1;
+      render(true);
+      if(playing){ audioPlay(); }
+    }
+    big.addEventListener('click', function(){ if(ct>=TOTAL){ ct=0; segIdx=-1; } play(); });
+    btnPlay.addEventListener('click', function(){ if(playing) pause(); else play(); });
+    btnMute.addEventListener('click', function(){
+      audio.muted=!audio.muted;
+      btnMute.textContent=audio.muted?'🔇':'🔊';
+      btnMute.setAttribute('aria-label', audio.muted?'Включить звук':'Выключить звук');
+    });
+    function toggleFs(){
+      var d=document;
+      if(d.fullscreenElement){ d.exitFullscreen(); return; }
+      if(root.requestFullscreen){ root.requestFullscreen().catch(function(){ root.classList.toggle('is-fs'); }); }
+      else root.classList.toggle('is-fs');
+    }
+    btnFs.addEventListener('click', toggleFs);
+    document.addEventListener('fullscreenchange', function(){ btnFs.textContent=document.fullscreenElement?'⤡':'⛶'; btnFs.setAttribute('aria-label', document.fullscreenElement?'Выйти из полноэкранного режима':'Во весь экран'); });
+    /* прогресс: клик и перетаскивание */
+    function seekFromEvent(e){
+      var r=bar.getBoundingClientRect(); var x=(e.touches&&e.touches[0]?e.touches[0].clientX:e.clientX)-r.left;
+      var ratio=Math.max(0,Math.min(1,x/r.width));
+      seek(ratio*TOTAL);
+    }
+    var dragging=false;
+    bar.addEventListener('pointerdown', function(e){ dragging=true; try{ bar.setPointerCapture(e.pointerId); }catch(err){} seekFromEvent(e); });
+    bar.addEventListener('pointermove', function(e){ if(dragging) seekFromEvent(e); });
+    bar.addEventListener('pointerup', function(e){ dragging=false; try{ bar.releasePointerCapture(e.pointerId); }catch(err){} });
+    bar.addEventListener('pointercancel', function(){ dragging=false; });
+    bar.addEventListener('keydown', function(e){
+      if(e.key==='ArrowLeft'){ e.preventDefault(); seek(ct-5); }
+      else if(e.key==='ArrowRight'){ e.preventDefault(); seek(ct+5); }
+      else if(e.key==='Home'){ e.preventDefault(); seek(0); }
+      else if(e.key==='End'){ e.preventDefault(); seek(TOTAL-2); }
+      else if(e.key===' '){ e.preventDefault(); if(playing) pause(); else play(); }
+    });
+    window.__chronClip={
+      play: play, pause: pause, seek: seek,
+      state: function(){ return {t:ct, total:TOTAL, playing:playing, seg:segIdx, type:SEG[segIdx]?SEG[segIdx].type:null, chapter:capCh.textContent, caption:capTx.textContent, counter:capIx.textContent, cardTitle:card.classList.contains('is-on')?card.querySelector('.clip__card-title').textContent:null, audioPaused:audio.paused, ended:root.classList.contains('is-ended')}; }
+    };
+  })();
 
   /* ---------- поделиться ---------- */
   var shareBtn=document.getElementById('chron-share'), shareStatus=document.getElementById('chron-share-status');
