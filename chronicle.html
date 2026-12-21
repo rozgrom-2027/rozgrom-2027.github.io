@@ -462,7 +462,7 @@
     </div>
     <div class="clip" id="clip-player">
       <div class="clip__stage" id="clip-stage">
-        <div class="clip__poster" id="clip-poster" style="background-image:url('chronicle/img/m28-f.webp')"></div>
+        <div class="clip__poster" id="clip-poster" style="background-image:url('chronicle/img/m28-t.webp')"></div>
         <div class="clip__bg" id="clip-bg-a"></div>
         <div class="clip__bg" id="clip-bg-b"></div>
         <img class="clip__photo" id="clip-photo-a" alt="">
@@ -754,6 +754,15 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
     var layers=[{img:document.getElementById('clip-photo-a'),bg:document.getElementById('clip-bg-a')},{img:document.getElementById('clip-photo-b'),bg:document.getElementById('clip-bg-b')}];
     var activeLayer=0, tok=0, segIdx=-1, SEG=[], t=0;
     var GROUP_TITLE={heroes:'Герои в жизни', game:'Будни союза', meet:'Сходка союза'};
+    /* предзагрузка превью клипа: все 87 t.webp по чуть-чуть */
+    (function(){
+      var lists=['heroes','game','meet'];
+      var queue=[]; var seen={}; var i=0;
+      lists.forEach(function(g){ (PHOTOS[g]||[]).forEach(function(w){ if(!seen[w.id]){ seen[w.id]=true; queue.push(w.id); } }); });
+      var tick=function(){ if(!queue.length) return; var b=0; while(b<9 && queue.length){ var id=queue.shift(); var im=new Image(); im.src='chronicle/img/'+id+'-t.webp'; b++; } setTimeout(tick, 60); };
+      try{ tick(); }catch(e){}
+    })();
+
     function cardSeg(dur, kicker, title, sub){ SEG.push({type:'card', start:t, dur:dur, kicker:kicker, title:title, sub:sub}); t+=dur; }
     function photoSegs(group, dur){
       var list=PHOTOS[group];
@@ -789,7 +798,7 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
     function applyPhoto(seg){
       card.classList.remove('is-on');
       var next=1-activeLayer, prev=activeLayer, L=layers[next], P=layers[prev];
-      var src='chronicle/img/'+seg.photo.id+'-f.webp';
+      var src='chronicle/img/'+seg.photo.id+'-t.webp';
       var my=++tok;
       L.img.classList.remove('is-on'); L.bg.classList.remove('is-on');
       L.bg.style.backgroundImage='url("'+src+'")';
