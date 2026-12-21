@@ -836,6 +836,29 @@ body.ny-choosing .music-toggle{display:none!important}
     .ny-wish--long .ny-wish__text{font-size:13.5px}
     .ny-wishes__badge{font-size:9.5px;letter-spacing:1.2px;padding:4px 11px}
   }
+
+  /* ===== Пожелания: баннер и модальный раздел ===== */
+  .wishes-cta{background:linear-gradient(120deg,rgba(34,74,62,.86),rgba(30,26,70,.9))}
+  .wishes-cta__icon{display:grid;place-items:center;font-size:22px;line-height:1;background:radial-gradient(circle at 35% 30%,#1d4468,#0a1a33);color:#ffe6a8}
+  body.ny-wishes-open{overflow:hidden}
+  .ny-wishes-modal{position:fixed;inset:0;z-index:10004;display:flex;align-items:center;justify-content:center;padding:18px}
+  .ny-wishes-modal[hidden]{display:none!important}
+  .ny-wishes-modal__backdrop{position:absolute;inset:0;background:rgba(2,8,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .ny-wishes-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(1000px,96vw);max-height:min(92vh,980px);border-radius:24px;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(56,128,132,.5),transparent 58%),linear-gradient(160deg,#0f2540 0%,#0a1d36 55%,#071528 100%);
+    border:1px solid rgba(255,214,120,.5);box-shadow:0 30px 90px rgba(0,0,0,.78),0 0 60px rgba(255,190,90,.14)}
+  .ny-wishes-scroll{position:relative;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:rgba(255,214,120,.45) transparent}
+  .ny-wishes-scroll::-webkit-scrollbar{width:9px}
+  .ny-wishes-scroll::-webkit-scrollbar-thumb{background:rgba(255,214,120,.35);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+  .ny-wishes-close{position:absolute;top:12px;right:12px;z-index:9;margin:0!important;width:40px!important;height:40px!important;background:rgba(8,22,42,.85)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .ny-wishes--modal{width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .ny-wishes--modal::after{display:none}
+  @media (max-width:640px){
+    .ny-wishes-modal{padding:8px}
+    .ny-wishes-dialog{width:100%;max-height:95vh;border-radius:18px}
+    .ny-wishes--modal{padding:40px 10px 14px}
+    .ny-wishes-close{top:8px;right:8px;width:36px!important;height:36px!important}
+  }
 </style>
 </head>
 <body class="ny-choosing">
@@ -918,6 +941,16 @@ body.ny-choosing .music-toggle{display:none!important}
   <span class="film-cta__play">Смотреть <span aria-hidden="true">→</span></span>
 </a>
 
+<button class="mav-cta wishes-cta" id="wishes-open" type="button" aria-haspopup="dialog" aria-controls="ny-wishes-modal">
+  <span class="mav-cta__avatar wishes-cta__icon" aria-hidden="true">💌</span>
+  <span class="mav-cta__text">
+    <span class="mav-cta__eyebrow">Пожелания и поздравления · 7 пожеланий</span>
+    <span class="mav-cta__title">«Тёплые слова от союза»</span>
+    <span class="mav-cta__sub">Новогодние пожелания от своих — с любовью и юмором</span>
+  </span>
+  <span class="mav-cta__play">Открыть <span aria-hidden="true">→</span></span>
+</button>
+
 <button class="mav-cta" id="mav-open" type="button" aria-haspopup="dialog">
   <img class="mav-avatar mav-cta__avatar" alt="Мав" width="46" height="46">
   <span class="mav-cta__text">
@@ -977,42 +1010,6 @@ body.ny-choosing .music-toggle{display:none!important}
 </footer>
 
 <section class="final" id="final"></section>
-
-<section class="ny-wishes" id="ny-wishes" aria-labelledby="ny-wishes-title">
-  <svg class="ny-wishes__garland" viewBox="0 0 960 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <path d="M0,8 Q240,52 480,16 Q720,52 960,8" fill="none" stroke="rgba(255,214,120,.55)" stroke-width="2"/>
-    <g>
-      <circle class="gb" cx="40" cy="21" r="5" fill="#ffd166"/>
-      <circle class="gb" cx="100" cy="29" r="5.5" fill="#ff6b6b"/>
-      <circle class="gb" cx="160" cy="34.5" r="5" fill="#6fe3c1"/>
-      <circle class="gb" cx="220" cy="37.5" r="5.5" fill="#7fd3ff"/>
-      <circle class="gb" cx="280" cy="38" r="5" fill="#ffd166"/>
-      <circle class="gb" cx="340" cy="36" r="5.5" fill="#ff9f6b"/>
-      <circle class="gb" cx="400" cy="31.5" r="5" fill="#ff6b6b"/>
-      <circle class="gb" cx="440" cy="27" r="5.5" fill="#6fe3c1"/>
-      <circle class="gb" cx="480" cy="21.5" r="5" fill="#ffd166"/>
-      <circle class="gb" cx="520" cy="27" r="5.5" fill="#7fd3ff"/>
-      <circle class="gb" cx="560" cy="31.5" r="5" fill="#ff9f6b"/>
-      <circle class="gb" cx="620" cy="36" r="5.5" fill="#ffd166"/>
-      <circle class="gb" cx="680" cy="38" r="5" fill="#ff6b6b"/>
-      <circle class="gb" cx="740" cy="37.5" r="5.5" fill="#6fe3c1"/>
-      <circle class="gb" cx="800" cy="34.5" r="5" fill="#7fd3ff"/>
-      <circle class="gb" cx="860" cy="29" r="5.5" fill="#ffd166"/>
-      <circle class="gb" cx="920" cy="21" r="5" fill="#ff9f6b"/>
-    </g>
-  </svg>
-  <div class="ny-wishes__snow" aria-hidden="true"><span>❄</span><span>✦</span><span>✦</span><span>❄</span><span>✦</span><span>❄</span></div>
-  <div class="ny-wishes__head">
-    <div class="ny-wishes__badge"><span aria-hidden="true">💌</span> Новогодняя открытка от союза</div>
-    <div class="ny-wishes__orn" aria-hidden="true">✦ ✦ ✦</div>
-    <h2 class="ny-wishes__title" id="ny-wishes-title">Пожелания и поздравления <span>2027</span></h2>
-    <p class="ny-wishes__sub">Тёплые слова от своих — с Новым годом! <span class="ny-wishes__count" id="ny-wishes-count"></span></p>
-    <button type="button" class="ny-wishes__shuffle" id="ny-wishes-shuffle"><span aria-hidden="true">🔀</span> Перемешать пожелания</button>
-  </div>
-  <div class="ny-wishes__grid" id="ny-wishes-grid"></div>
-  <p class="ny-wishes__foot">Спасибо каждому, кто написал эти слова 💛</p>
-</section>
-
 
 <section class="ny-finale" id="ny-finale" aria-labelledby="ny-finale-title">
   <div class="ny-finale__orn" aria-hidden="true">✦ ✦ ✦</div>
@@ -1270,6 +1267,49 @@ fin.innerHTML+=html+'</ul>'
   </div>
 </div>
 <canvas class="ny-fw" id="ny-fw" aria-hidden="true"></canvas>
+
+<div class="ny-wishes-modal" id="ny-wishes-modal" hidden>
+  <div class="ny-wishes-modal__backdrop" data-wishes-close></div>
+  <div class="ny-wishes-dialog" role="dialog" aria-modal="true" aria-labelledby="ny-wishes-title">
+    <button type="button" class="mav-close ny-wishes-close" data-wishes-close aria-label="Закрыть пожелания">✕</button>
+    <div class="ny-wishes-scroll" id="ny-wishes-scroll">
+<section class="ny-wishes ny-wishes--modal" id="ny-wishes" aria-labelledby="ny-wishes-title">
+  <svg class="ny-wishes__garland" viewBox="0 0 960 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path d="M0,8 Q240,52 480,16 Q720,52 960,8" fill="none" stroke="rgba(255,214,120,.55)" stroke-width="2"/>
+    <g>
+      <circle class="gb" cx="40" cy="21" r="5" fill="#ffd166"/>
+      <circle class="gb" cx="100" cy="29" r="5.5" fill="#ff6b6b"/>
+      <circle class="gb" cx="160" cy="34.5" r="5" fill="#6fe3c1"/>
+      <circle class="gb" cx="220" cy="37.5" r="5.5" fill="#7fd3ff"/>
+      <circle class="gb" cx="280" cy="38" r="5" fill="#ffd166"/>
+      <circle class="gb" cx="340" cy="36" r="5.5" fill="#ff9f6b"/>
+      <circle class="gb" cx="400" cy="31.5" r="5" fill="#ff6b6b"/>
+      <circle class="gb" cx="440" cy="27" r="5.5" fill="#6fe3c1"/>
+      <circle class="gb" cx="480" cy="21.5" r="5" fill="#ffd166"/>
+      <circle class="gb" cx="520" cy="27" r="5.5" fill="#7fd3ff"/>
+      <circle class="gb" cx="560" cy="31.5" r="5" fill="#ff9f6b"/>
+      <circle class="gb" cx="620" cy="36" r="5.5" fill="#ffd166"/>
+      <circle class="gb" cx="680" cy="38" r="5" fill="#ff6b6b"/>
+      <circle class="gb" cx="740" cy="37.5" r="5.5" fill="#6fe3c1"/>
+      <circle class="gb" cx="800" cy="34.5" r="5" fill="#7fd3ff"/>
+      <circle class="gb" cx="860" cy="29" r="5.5" fill="#ffd166"/>
+      <circle class="gb" cx="920" cy="21" r="5" fill="#ff9f6b"/>
+    </g>
+  </svg>
+  <div class="ny-wishes__snow" aria-hidden="true"><span>❄</span><span>✦</span><span>✦</span><span>❄</span><span>✦</span><span>❄</span></div>
+  <div class="ny-wishes__head">
+    <div class="ny-wishes__badge"><span aria-hidden="true">💌</span> Новогодняя открытка от союза</div>
+    <div class="ny-wishes__orn" aria-hidden="true">✦ ✦ ✦</div>
+    <h2 class="ny-wishes__title" id="ny-wishes-title">Пожелания и поздравления <span>2027</span></h2>
+    <p class="ny-wishes__sub">Тёплые слова от своих — с Новым годом! <span class="ny-wishes__count" id="ny-wishes-count"></span></p>
+    <button type="button" class="ny-wishes__shuffle" id="ny-wishes-shuffle"><span aria-hidden="true">🔀</span> Перемешать пожелания</button>
+  </div>
+  <div class="ny-wishes__grid" id="ny-wishes-grid"></div>
+  <p class="ny-wishes__foot">Спасибо каждому, кто написал эти слова 💛</p>
+</section>
+    </div>
+  </div>
+</div>
 
 <button class="ny-up" id="ny-up" type="button" aria-label="Наверх" title="Наверх"><span aria-hidden="true">↑</span></button>
 <script>
@@ -1990,15 +2030,18 @@ fin.innerHTML+=html+'</ul>'
 </script>
 <script>
 (function(){
-  var WISHES=[{"nick":"Вольный Сокол","text":"Дорогие союзники, мои любимые РОЗгромовчане!❤️❤️❤️😊\n\nПоздравляю всех игроков с наступающим Новым годом! 🎉 Пусть этот год принесет КАЖДОМУ (персонально) новые возможности, яркие впечатления и радостные моменты от общих встреч!!! 😄🥰\n\nПусть наша команда всегда будет верной и надежной опорой друг для друга, несмотря на различия в возрасте, полу или месте на географической карте; не только на просторах мессенджеров и игры! 🙃😉\n\nЖелаю вам и вашим семьям крепкого здоровья. Пусть каждый день приносит только положительные эмоции😇🥰🤣🤩 Поменьше ссор и недоговоренностей)))) побольше улыбок и позитивного настроения 😄😂😅\n\nС Новым 2027 годом!!!! Оставайтесь такими же замечательными людьми, которые умеют дружить и поддерживать друг друга в любой ситуации. 🤝🥰 люблю Вас 🫠😘😘 как до космоса и обратно)"},{"nick":"Добрый","text":"Мои хорошие, солнышки, розочки, пусть это будет такой год, когда вы ебете жизнь, а не она вас)) 😊"},{"nick":"Маша","text":"Горжусь быть частью нашей команды! Всем добра, удачи и крутого настроения.\nВ новом году желаю нашему союзу еще больше громких побед, крутых событий и тепла в чате. Пусть каждый из нас будет счастлив и успешен!"},{"nick":"Маша","text":"Самых ярких эмоций! Любви в новом году )"},{"nick":"Ламия","author":"KODA (Ламия)","text":"С Новым годом, команда! Пусть прокачка идёт быстрее, чем загрузка сервера, а все ачивки сами падают в коллекцию! 🌨️🫶🫶🫶🥳🥳🎉"},{"nick":"Алечка","text":"маихарошии🫶желаю вам незабываемых игровых моментов, ярких побед и отличного настроения. Пусть каждый день в игре приносит только удовольствие☺️🎄"}];
+  var WISHES=[{"nick":"Вольный Сокол","text":"Дорогие союзники, мои любимые РОЗгромовчане!❤️❤️❤️😊\n\nПоздравляю всех игроков с наступающим Новым годом! 🎉 Пусть этот год принесет КАЖДОМУ (персонально) новые возможности, яркие впечатления и радостные моменты от общих встреч!!! 😄🥰\n\nПусть наша команда всегда будет верной и надежной опорой друг для друга, несмотря на различия в возрасте, полу или месте на географической карте; не только на просторах мессенджеров и игры! 🙃😉\n\nЖелаю вам и вашим семьям крепкого здоровья. Пусть каждый день приносит только положительные эмоции😇🥰🤣🤩 Поменьше ссор и недоговоренностей)))) побольше улыбок и позитивного настроения 😄😂😅\n\nС Новым 2027 годом!!!! Оставайтесь такими же замечательными людьми, которые умеют дружить и поддерживать друг друга в любой ситуации. 🤝🥰 люблю Вас 🫠😘😘 как до космоса и обратно)"},{"nick":"Добрый","text":"Мои хорошие, солнышки, розочки, пусть это будет такой год, когда вы ебете жизнь, а не она вас)) 😊"},{"nick":"Маша","text":"Горжусь быть частью нашей команды! Всем добра, удачи и крутого настроения.\nВ новом году желаю нашему союзу еще больше громких побед, крутых событий и тепла в чате. Пусть каждый из нас будет счастлив и успешен!"},{"nick":"Маша","text":"Самых ярких эмоций! Любви в новом году )"},{"nick":"Ламия","author":"KODA (Ламия)","text":"С Новым годом, команда! Пусть прокачка идёт быстрее, чем загрузка сервера, а все ачивки сами падают в коллекцию! 🌨️🫶🫶🫶🥳🥳🎉"},{"nick":"Алечка","text":"маихарошии🫶желаю вам незабываемых игровых моментов, ярких побед и отличного настроения. Пусть каждый день в игре приносит только удовольствие☺️🎄"},{"nick":"Василиса","text":"ROZгром, с Новым годом! 🎄Пусть наш союз гремит во всех штатах так, чтобы соперники чувствовали нашу силу издалека.💥 ⚡️Желаю не терять боевой дух и покорять самые сложные вершины. Пусть в новом году у каждого будет свой звёздный момент,✨ а вместе мы будем непобедимы.🤝 Желаю, чтоб баффы держались дольше, враги падали быстрее, а в чате всегда было ТЕПЛО И ВЕСЕЛО! 🤪Хоть мы и далеко, но обнимаю всех крепко.😘 🤗"}];
+  var EMOJI_IMGS={"🫶":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGREM1RCIgZD0iTTEzLjk5NiAyMy40OThhMTAuODY2IDEwLjg2NiAwIDAgMS01LjkwNS01LjMxNiA3LjI4OCA3LjI4OCAwIDAgMS0uNS01LjIyNSAyLjg0OSAyLjg0OSAwIDAgMSAxLjg0NC0xLjkzNiA0LjgzNSA0LjgzNSAwIDAgMSAzLjEyMS4wMjFsMS43NDEuNjA3Yy40NDkuMjI1Ljc5MS42MTkuOTUgMS4wOTZsLjQzNiAxLjMwN2MuMTkuNTY2LjcyLjk0OCAxLjMxNy45NDggMCAwIDEgMCAxLTF2LTIuMjJhMy44IDMuOCAwIDAgMC0xLjM2OC0yLjkybC0zLjgyLTMuMTgzYTIuMDAxIDIuMDAxIDAgMCAwLTEuODMtLjM4N0w1LjYxNCA2LjgyNWEyIDIgMCAwIDAtMS4wMTMuNjczTDAgMTJ2OC43N2wxLjI2NiAzLjE0MiAzLjE3OSAxLjQxOUM1LjEyOCAyNS4xMjcgNS44MzggMjUgNi41IDI1YzIuNjk0IDAgNi4wMjMuNjQyIDguOTA1IDIuODA0bC45MzcuNzAzYS45NDkuOTQ5IDAgMCAwIDEuMjM5LS4wODhMMTggMjh2LTJjMC0xLTQuMDA0LTIuNTAyLTQuMDA0LTIuNTAyeiIvPjxwYXRoIGZpbGw9IiNGRkRDNUQiIGQ9Ik0zMS4zOTkgNy40OThhMiAyIDAgMCAwLTEuMDEyLS42NzRMMjUuMDE4IDUuMjlhMiAyIDAgMCAwLTEuODMuMzg3bC0zLjgyIDMuMTgzQTMuOCAzLjggMCAwIDAgMTggMTEuNzhWMTRjMCAxIDEgMSAxIDEgLjU5NyAwIDEuMTI3LS4zODIgMS4zMTYtLjk0OWwuNDM2LTEuMzA3Yy4xNTktLjQ3Ny41MDEtLjg3MS45NS0xLjA5NmwxLjc0MS0uNjA3YTQuODM1IDQuODM1IDAgMCAxIDMuMTIxLS4wMjEgMi44NSAyLjg1IDAgMCAxIDEuODQ0IDEuOTM2IDcuMjg4IDcuMjg4IDAgMCAxLS41IDUuMjI1IDEwLjg3IDEwLjg3IDAgMCAxLTUuOTA1IDUuMzE2QzIyLjAwNCAyMy40OTggMTggMjUgMTggMjZ2MmwuNDE5LjQxOWEuOTQ5Ljk0OSAwIDAgMCAxLjIzOS4wODhsLjkzNy0uNzAzQzIzLjQ3NyAyNS42NDIgMjYuODA2IDI1IDI5LjUgMjVjLjY2MSAwIDEuMzcyLjEyOCAyLjA1NC4zMzJsMy4xOC0xLjQyTDM2IDIwLjc3VjEybC00LjYwMS00LjUwMnoiLz48cGF0aCBmaWxsPSIjRjlDQTU1IiBkPSJNNC40NDUgMjUuMzMxYy0xLjU3MS0xLjMtMi4xNzYtLjgzNi0zLjE3OS0yLjQxOS0uMDg1LS4xMy0xLjA2LTIuMDgzLTEuMjY2LTIuMTQyVjI4bDEuOTY3LTEuNDc1Yy42MzYtLjQ3NyAxLjUzMi0uOTEgMi40NzktMS4xOTNsLS4wMDEtLjAwMXptMzAuMjg5LTIuNDE5Yy0xLjAwMyAxLjU4My0xLjYwOCAxLjExOS0zLjE4IDIuNDIuOTQ4LjI4MyAxLjg0My43MTYgMi40NzkgMS4xOTNMMzYgMjh2LTcuMjNjLS4yMDYuMDU5LTEuMTgxIDIuMDEyLTEuMjY2IDIuMTQyeiIvPjwvc3ZnPg==","🫠":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTM1LjA3IDMyLjU1OGExLjkyIDEuOTIgMCAwIDAgLjgzNi0yLjI0MWMtLjI1OS0uODEtMS4wNy0xLjMxNy0xLjkyMS0xLjMxN0gzMmExIDEgMCAwIDEgMC0yaDEuNWExLjUgMS41IDAgMSAwLS4wNC0zYy0uOC4wMjEtMS40Ni0uNjIzLTEuNDYtMS40MjN2LS4wMDNjMC0uMjkzLjA2LS41NzguMTc2LS44NDdhMTUuMjk0IDE1LjI5NCAwIDAgMCAxLjI5NC03LjE5MUMzMi45NzggNi42NiAyNi40MTEuMjY5IDE4LjUyNC4wMDkgOS43MjQtLjI4MSAyLjUgNi43NjYgMi41IDE1LjVjMCAyLjM3MS41NDggNC42MDkgMS41IDYuNjE5djEuODhjMCAxLjA4Ni0uODY1IDIuMDIxLTEuOTUxIDJhMiAyIDAgMCAwLTIuMDM0IDIuMTY3Qy4xMDEgMjkuMjI1IDEuMDY5IDMwIDIuMTMzIDMwaDguMDM5QTEuMTcgMS4xNyAwIDAgMSAxMSAzMmwtMy4wMy43NTdhMS4yODEgMS4yODEgMCAwIDAgMCAyLjQ4NWMxLjkzMi40ODMgMy45MTQuNzM3IDUuOTA1Ljc1NmwyLjcxMi4wMjZjMS40MDYuMDE0IDIuODAzLS4zMSA0LjAyOS0xYTguMjg5IDguMjg5IDAgMCAxIDUuNjQyLS45MTNjMy4wMjguNTg4IDYuMTY3LjAzNCA4LjgxMi0xLjU1M3oiLz48cGF0aCBmaWxsPSIjNjU0NzFCIiBkPSJNMTguNzM2IDI0LjAwM2MtLjc1NCAwLTEuNTA0LS4wNzgtMi4yNDQtLjIzNC0yLjY5My0uNTcxLTUuMDAzLTIuMTE1LTYuMzM4LTQuMjM2YTEgMSAwIDAgMSAxLjY5Mi0xLjA2NmMxLjAzMyAxLjY0MiAyLjkyNSAyLjg5MiA1LjA2IDMuMzQ1IDEuNzY3LjM3NSA0LjUwNy4zOTMgNy41MzYtMS42NDJhMSAxIDAgMCAxIDEuMTE2IDEuNjZjLTIuMTI5IDEuNDMtNC40ODkgMi4xNzMtNi44MjIgMi4xNzN6Ii8+PGVsbGlwc2UgZmlsbD0iIzY1NDcxQiIgY3g9IjE0IiBjeT0iMTIiIHJ4PSIyIiByeT0iMyIvPjxlbGxpcHNlIGZpbGw9IiM2NTQ3MUIiIGN4PSIyMyIgY3k9IjE0IiByeD0iMiIgcnk9IjMiLz48L3N2Zz4="};
   var grid=document.getElementById('ny-wishes-grid'); if(!grid) return;
-  var section=document.getElementById('ny-wishes');
+  var modal=document.getElementById('ny-wishes-modal');
+  var scrollBox=document.getElementById('ny-wishes-scroll');
   var shuffleBtn=document.getElementById('ny-wishes-shuffle');
   var countEl=document.getElementById('ny-wishes-count');
   if(countEl) countEl.textContent='· '+WISHES.length+' пожеланий';
+  var ctaEyebrow=document.querySelector('.wishes-cta .mav-cta__eyebrow'); if(ctaEyebrow) ctaEyebrow.textContent='Пожелания и поздравления · '+WISHES.length+' пожеланий';
   var reduced=false; try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
   var STICKERS=['❄️','⭐','🎁','🔔','🎄','✨','🕯️','🌟'];
-  var io=null, timers=[];
+  var timers=[], lastFocus=null;
   function heroCard(nick){
     var cards=document.querySelectorAll('#grid .card');
     for(var i=0;i<cards.length;i++){ if(cards[i].dataset.nick===nick) return cards[i]; }
@@ -2006,8 +2049,6 @@ fin.innerHTML+=html+'</ul>'
   }
   function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function rand(a,b){ return a+Math.random()*(b-a); }
-  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  var EMOJI_IMGS={"🫶":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGREM1RCIgZD0iTTEzLjk5NiAyMy40OThhMTAuODY2IDEwLjg2NiAwIDAgMS01LjkwNS01LjMxNiA3LjI4OCA3LjI4OCAwIDAgMS0uNS01LjIyNSAyLjg0OSAyLjg0OSAwIDAgMSAxLjg0NC0xLjkzNiA0LjgzNSA0LjgzNSAwIDAgMSAzLjEyMS4wMjFsMS43NDEuNjA3Yy40NDkuMjI1Ljc5MS42MTkuOTUgMS4wOTZsLjQzNiAxLjMwN2MuMTkuNTY2LjcyLjk0OCAxLjMxNy45NDggMCAwIDEgMCAxLTF2LTIuMjJhMy44IDMuOCAwIDAgMC0xLjM2OC0yLjkybC0zLjgyLTMuMTgzYTIuMDAxIDIuMDAxIDAgMCAwLTEuODMtLjM4N0w1LjYxNCA2LjgyNWEyIDIgMCAwIDAtMS4wMTMuNjczTDAgMTJ2OC43N2wxLjI2NiAzLjE0MiAzLjE3OSAxLjQxOUM1LjEyOCAyNS4xMjcgNS44MzggMjUgNi41IDI1YzIuNjk0IDAgNi4wMjMuNjQyIDguOTA1IDIuODA0bC45MzcuNzAzYS45NDkuOTQ5IDAgMCAwIDEuMjM5LS4wODhMMTggMjh2LTJjMC0xLTQuMDA0LTIuNTAyLTQuMDA0LTIuNTAyeiIvPjxwYXRoIGZpbGw9IiNGRkRDNUQiIGQ9Ik0zMS4zOTkgNy40OThhMiAyIDAgMCAwLTEuMDEyLS42NzRMMjUuMDE4IDUuMjlhMiAyIDAgMCAwLTEuODMuMzg3bC0zLjgyIDMuMTgzQTMuOCAzLjggMCAwIDAgMTggMTEuNzhWMTRjMCAxIDEgMSAxIDEgLjU5NyAwIDEuMTI3LS4zODIgMS4zMTYtLjk0OWwuNDM2LTEuMzA3Yy4xNTktLjQ3Ny41MDEtLjg3MS45NS0xLjA5NmwxLjc0MS0uNjA3YTQuODM1IDQuODM1IDAgMCAxIDMuMTIxLS4wMjEgMi44NSAyLjg1IDAgMCAxIDEuODQ0IDEuOTM2IDcuMjg4IDcuMjg4IDAgMCAxLS41IDUuMjI1IDEwLjg3IDEwLjg3IDAgMCAxLTUuOTA1IDUuMzE2QzIyLjAwNCAyMy40OTggMTggMjUgMTggMjZ2MmwuNDE5LjQxOWEuOTQ5Ljk0OSAwIDAgMCAxLjIzOS4wODhsLjkzNy0uNzAzQzIzLjQ3NyAyNS42NDIgMjYuODA2IDI1IDI5LjUgMjVjLjY2MSAwIDEuMzcyLjEyOCAyLjA1NC4zMzJsMy4xOC0xLjQyTDM2IDIwLjc3VjEybC00LjYwMS00LjUwMnoiLz48cGF0aCBmaWxsPSIjRjlDQTU1IiBkPSJNNC40NDUgMjUuMzMxYy0xLjU3MS0xLjMtMi4xNzYtLjgzNi0zLjE3OS0yLjQxOS0uMDg1LS4xMy0xLjA2LTIuMDgzLTEuMjY2LTIuMTQyVjI4bDEuOTY3LTEuNDc1Yy42MzYtLjQ3NyAxLjUzMi0uOTEgMi40NzktMS4xOTNsLS4wMDEtLjAwMXptMzAuMjg5LTIuNDE5Yy0xLjAwMyAxLjU4My0xLjYwOCAxLjExOS0zLjE4IDIuNDIuOTQ4LjI4MyAxLjg0My43MTYgMi40NzkgMS4xOTNMMzYgMjh2LTcuMjNjLS4yMDYuMDU5LTEuMTgxIDIuMDEyLTEuMjY2IDIuMTQyeiIvPjwvc3ZnPg==","🫠":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTM1LjA3IDMyLjU1OGExLjkyIDEuOTIgMCAwIDAgLjgzNi0yLjI0MWMtLjI1OS0uODEtMS4wNy0xLjMxNy0xLjkyMS0xLjMxN0gzMmExIDEgMCAwIDEgMC0yaDEuNWExLjUgMS41IDAgMSAwLS4wNC0zYy0uOC4wMjEtMS40Ni0uNjIzLTEuNDYtMS40MjN2LS4wMDNjMC0uMjkzLjA2LS41NzguMTc2LS44NDdhMTUuMjk0IDE1LjI5NCAwIDAgMCAxLjI5NC03LjE5MUMzMi45NzggNi42NiAyNi40MTEuMjY5IDE4LjUyNC4wMDkgOS43MjQtLjI4MSAyLjUgNi43NjYgMi41IDE1LjVjMCAyLjM3MS41NDggNC42MDkgMS41IDYuNjE5djEuODhjMCAxLjA4Ni0uODY1IDIuMDIxLTEuOTUxIDJhMiAyIDAgMCAwLTIuMDM0IDIuMTY3Qy4xMDEgMjkuMjI1IDEuMDY5IDMwIDIuMTMzIDMwaDguMDM5QTEuMTcgMS4xNyAwIDAgMSAxMSAzMmwtMy4wMy43NTdhMS4yODEgMS4yODEgMCAwIDAgMCAyLjQ4NWMxLjkzMi40ODMgMy45MTQuNzM3IDUuOTA1Ljc1NmwyLjcxMi4wMjZjMS40MDYuMDE0IDIuODAzLS4zMSA0LjAyOS0xYTguMjg5IDguMjg5IDAgMCAxIDUuNjQyLS45MTNjMy4wMjguNTg4IDYuMTY3LjAzNCA4LjgxMi0xLjU1M3oiLz48cGF0aCBmaWxsPSIjNjU0NzFCIiBkPSJNMTguNzM2IDI0LjAwM2MtLjc1NCAwLTEuNTA0LS4wNzgtMi4yNDQtLjIzNC0yLjY5My0uNTcxLTUuMDAzLTIuMTE1LTYuMzM4LTQuMjM2YTEgMSAwIDAgMSAxLjY5Mi0xLjA2NmMxLjAzMyAxLjY0MiAyLjkyNSAyLjg5MiA1LjA2IDMuMzQ1IDEuNzY3LjM3NSA0LjUwNy4zOTMgNy41MzYtMS42NDJhMSAxIDAgMCAxIDEuMTE2IDEuNjZjLTIuMTI5IDEuNDMtNC40ODkgMi4xNzMtNi44MjIgMi4xNzN6Ii8+PGVsbGlwc2UgZmlsbD0iIzY1NDcxQiIgY3g9IjE0IiBjeT0iMTIiIHJ4PSIyIiByeT0iMyIvPjxlbGxpcHNlIGZpbGw9IiM2NTQ3MUIiIGN4PSIyMyIgY3k9IjE0IiByeD0iMiIgcnk9IjMiLz48L3N2Zz4="};
   function setWishText(el, text){
     var i=0, buf='';
     function flush(){ if(buf){ el.appendChild(document.createTextNode(buf)); buf=''; } }
@@ -2075,22 +2116,33 @@ fin.innerHTML+=html+'</ul>'
     });
   }
   function reshuffle(){ build(); reveal(); }
-  build();
-  if('IntersectionObserver' in window){
-    io=new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ reveal(); if(io){ io.disconnect(); io=null; } } });
-    }, {threshold:0.12});
-    io.observe(section);
-  } else {
-    reveal();
+  function onKey(e){ if(e.key==='Escape'){ e.preventDefault(); closeWishes(); } }
+  function openWishes(){
+    if(!modal) return;
+    lastFocus=document.activeElement;
+    modal.hidden=false;
+    document.body.classList.add('ny-wishes-open');
+    document.addEventListener('keydown', onKey);
+    if(scrollBox) scrollBox.scrollTop=0;
+    reshuffle();
+    try{ var c=modal.querySelector('.ny-wishes-close'); if(c) c.focus({preventScroll:true}); }catch(e){}
+  }
+  function closeWishes(){
+    if(!modal) return;
+    modal.hidden=true;
+    document.body.classList.remove('ny-wishes-open');
+    document.removeEventListener('keydown', onKey);
+    timers.forEach(clearTimeout); timers=[];
+    try{ if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); }catch(e){}
+  }
+  var openBanner=document.getElementById('wishes-open');
+  if(openBanner) openBanner.addEventListener('click', openWishes);
+  var pill=document.getElementById('ny-wishes-link');
+  if(pill) pill.addEventListener('click', function(e){ e.preventDefault(); openWishes(); });
+  if(modal){
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-wishes-close]'), function(el){ el.addEventListener('click', closeWishes); });
   }
   if(shuffleBtn) shuffleBtn.addEventListener('click', reshuffle);
-  var link=document.getElementById('ny-wishes-link');
-  if(link) link.addEventListener('click', function(e){
-    if(!section) return;
-    e.preventDefault(); section.scrollIntoView({behavior:'smooth',block:'start'});
-    try{ history.replaceState(null,'','#ny-wishes'); }catch(err){}
-  });
 })();
 </script>
 </body>
