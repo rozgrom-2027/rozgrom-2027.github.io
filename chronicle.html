@@ -347,6 +347,26 @@
     .chron-memoir__body{font-size:14.5px;padding:0 14px 10px}
     .chron-memoir__player{padding:0 14px 18px}
   }
+
+  /* ===== Воспоминание о сходке: тизер + раскрытие ===== */
+  .chron-memoir__teaser{position:relative;padding:0 24px 12px;color:#f3ead9;font-size:clamp(15px,1.8vw,18px);line-height:1.68;font-style:italic;text-wrap:pretty}
+  .chron-memoir__teaser-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 24px 6px}
+  .teaser-more{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,214,120,.42);background:rgba(255,214,120,.1);color:#ffe6a8;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+  .teaser-more:hover{background:rgba(255,214,120,.18);border-color:rgba(255,224,150,.82);transform:translateY(-1px)}
+  .teaser-more:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  .teaser-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,214,120,.34);background:rgba(10,24,48,.72);color:#ffd98a;font-size:11.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+  .teaser-pill:hover{background:rgba(255,214,120,.16);border-color:rgba(255,224,150,.8)}
+  .teaser-pill:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  .chron-memoir__full{display:none}
+  .chron-memoir__wrap.is-open .chron-memoir__full{display:block}
+  .chron-memoir.is-open .chron-memoir__cover{opacity:.95}
+  @media (max-width:640px){
+    .chron-memoir__teaser{font-size:15.5px;padding:0 14px 10px}
+    .chron-memoir__teaser-row{padding:0 14px 6px}
+    .teaser-more{padding:8px 14px;font-size:11.5px}
+    .teaser-pill{padding:6px 10px;font-size:10.5px}
+  }
+  @media (prefers-reduced-motion:reduce){ .teaser-more,.teaser-pill{transition:none} }
 </style>
 </head>
 <body>
@@ -486,36 +506,7 @@
     <div class="chron-head">
       <div class="chron-eyebrow" id="clip-eyebrow">Клип года · 2:34</div>
       <h2 class="chron-h2" id="clip-title">Хроника 2026 в движении</h2>
-      <p class="chron-lead">Все 87 кадров года в одном клипе: герои, игра, сходки и мемы под музыку. Нажми «Смотреть клип» — и проживи этот год ещё раз.</p>
-    </div>
-    <div class="clip" id="clip-player">
-      <div class="clip__stage" id="clip-stage">
-        <div class="clip__poster" id="clip-poster" style="background-image:url('chronicle/img/m28-t.webp')"></div>
-        <div class="clip__bg" id="clip-bg-a"></div>
-        <div class="clip__bg" id="clip-bg-b"></div>
-        <img class="clip__photo" id="clip-photo-a" alt="">
-        <img class="clip__photo" id="clip-photo-b" alt="">
-        <div class="clip__vignette"></div>
-        <div class="clip__card" id="clip-card" aria-live="polite"></div>
-        <div class="clip__caption" id="clip-caption">
-          <span class="clip__chapter" id="clip-chapter"></span>
-          <span class="clip__text" id="clip-text"></span>
-          <span class="clip__idx" id="clip-idx"></span>
-        </div>
-        <button type="button" class="clip__bigplay" id="clip-bigplay"><span class="tri" aria-hidden="true">▶</span><span id="clip-big-label">Смотреть клип</span></button>
-      </div>
-      <div class="clip__bar">
-        <button type="button" class="clip__btn clip__btn--play" id="clip-play" aria-label="Играть клип">▶</button>
-        <span class="clip__time" id="clip-time">0:00 / 0:00</span>
-        <div class="clip__progress" id="clip-progress" role="slider" tabindex="0" aria-label="Перемотка клипа" aria-valuemin="0" aria-valuemax="154" aria-valuenow="0"><i id="clip-bar"></i></div>
-        <button type="button" class="clip__btn" id="clip-mute" aria-label="Выключить звук">🔊</button>
-        <button type="button" class="clip__btn" id="clip-expand" aria-label="Во весь экран">⛶</button>
-      </div>
-      <audio id="clip-audio" src="chronicle/clip-music.m4a" loop preload="metadata"></audio>
-    </div>
-  </section>
-
-<section class="chron-section chron-memoir" id="memoir" aria-labelledby="memoir-title">
+      <p class="chron-lead">В<section class="chron-section chron-memoir" id="memoir" aria-labelledby="memoir-title">
   <div class="chron-head">
     <div class="chron-eyebrow">Воспоминание · голосовое · Сходка 2026</div>
     <h2 class="chron-h2" id="memoir-title">Сходка, которая стала семьёй</h2>
@@ -526,7 +517,13 @@
       <img src="chronicle/img/m28-f.webp" alt="Мы вместе: ночь, город и сходка" loading="lazy">
       <span class="chron-memoir__capt"><b>Мы вместе</b> — и это главное · фото из альбома сходки</span>
     </a>
-    <div class="chron-memoir__body">
+    <p class="chron-memoir__teaser">Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда.</p>
+    <div class="chron-memoir__teaser-row">
+      <button type="button" class="teaser-more" id="memoir-more" aria-expanded="false" aria-controls="memoir-full">Читать дальше <span aria-hidden="true">▾</span></button>
+      <button type="button" class="teaser-pill" id="memoir-play" aria-label="Слушать голосовое воспоминание">▶ Слушать голос</button>
+    </div>
+    <div class="chron-memoir__full" id="memoir-full">
+      <div class="chron-memoir__body">
 <p>Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда. Знаете, что я поняла? Эта игра — просто повод. А всё остальное — настоящее. Настоящие друзья, настоящие объятия, настоящие слёзы при расставании. Игра нас собрала, а мы сами сделали из этого семью.</p>
 <p>Я помню, как мы впервые увиделись с Максом в аэропорту. На фотографиях он был совсем другим, мы стеснялись, не знали, с чего начать… а потом — потом всё пошло совсем иначе, и именно это «потом» я вспоминаю с улыбкой. Помню, как мы первый раз встретились с ребятами на ВДНХ: был сильный дождь, но он ничего не испортил. Наоборот — момент встречи был таким тёплым, что дождь стал просто фоном. А как пришёл Олег (Рваное мясо) — человек, которого в чате почти не было, а на сходку он пришёл, да ещё и как важный человек. Это было здорово и так по-нашему.</p>
 <p>Как же это всё-таки удивительно: люди из разных городов сидят за одним столом, а объединяет их обычная игра. Кто бы мог подумать, что мы — обычные аватары из игры — вот так встретимся? Что за авами скрываются люди с эмоциями, такие добрые, тёплые и душевные. Ведь в игре мы просто никнеймы, просто строчки в чате. А тут — живые глаза, живые улыбки, живые голоса.</p>
@@ -536,6 +533,20 @@
 <p>Как мы повидались с Дашей (Дидилдой) и Надей (Адой), гуляли в Екатерининском парке, ходили в бар разведки играть в резервуар и кричали при победе так, что, наверное, было слышно на всю Москву! А потом поехали к Маше в Иваново. Она такая душевная, такая гостеприимная: встретила нас, девчонкам подарила цветы, привезла на дачу и накрыла шикарный стол. Было по-домашнему, тепло, и хотелось остаться, хотелось приехать ещё. И ты видишь, какие хорошие люди у нас вокруг. Просто рядом.</p>
 <p>Как мы ехали назад в Москву и решили: а может, поехать в Великий Новгород к Полли? Нам так хотелось увидеться. Петя поддержал нас с Добрым, сразу купил билеты, забронировал квартиру. Наши обратные билеты на самолёт сгорели, но это стоило того, чтобы устроить такое путешествие. Мы купили новые, а деньги — это вода. Главное — эмоции. Как мы тусили в Великом Новгороде, встретились с Полли, гуляли по историческим местам. Как Добрый спал в кальянной, а мы секретничали. И наши песни до утра. Мы успели ещё съездить в Питер, обошли все достопримечательности галопом. А как мы фоткались в фотобудке — мы еле туда влезли! И смеялись так, что, кажется, весь Питер слышал.</p>
 <p>А те, кто не смог приехать, всё равно нашёл способ быть рядом. Василиса записала нам видео — такое душевное, такое тёплое, что мы пересматривали его всей компанией и улыбались. И было ощущение, что она всё-таки с нами, за этим столом. А Олег (Рваное мясо) был с нами на сходке, а утром записал видео прямо из машины — это было шоком для всех! Мы не ожидали, и это так круто, так по-родному. Вот так, даже те, кто не смог приехать, всё равно нашли способ быть рядом. Потому что расстояние — не помеха, когда есть такое «мы».</p>
+<p>А помните, как мы стояли на вокзале и не могли отпустить друг друга? Обнимались так, будто виделись в последний раз. И кто-то из нас — не будем показывать пальцем — всё-таки пустил слезу. Я точно знаю, что не одна.</p>
+<p>После встречи чат стал другим. Теперь каждый ник — это не просто буквы. За каждым — лицо, голос, смех, объятия. И когда кто-то пишет «мои хорошие», я слышу это его голосом. И улыбаюсь.</p>
+<p>И ведь мы до сих пор общаемся. Мы стали родными, как настоящие друзья. Хочется встретиться ещё, повидаться со всеми, чтобы к нам присоединялось всё больше и больше союзников РОЗ. Хочется увидеть всех. Жаль, что мы все так далеко друг от друга. Но расстояние — это же не про километры. Это про то, как часто ты вспоминаешь.</p>
+<p>Знаете, люди из союза РОЗ стали для меня родными, как вторая семья. А я ведь просто скачивала игру. Я даже не думала, что тут будут люди. Я скачала игру, а нашла семью. Давайте в новом году встречаться чаще, забудем все обиды и будем держаться вместе. Потому что теперь я точно знаю: самое ценное в этой игре — это не победы и не ресурсы. Это вы. Люди, которые сидят с тобой за одним столом, когда вокруг ночь, и которым можно рассказать всё. Я вас всех очень люблю. И пусть у нас будет ещё много таких встреч, таких ночей и таких «моих хороших».</p>
+<p>И если вы сейчас читаете это и улыбаетесь — значит, вы тоже часть этого тепла. Спасибо, что вы есть. Спасибо, что мы есть. До новых встреч, мои хорошие. Я вас очень люблю.</p>
+      </div>
+      <div class="chron-memoir__player">
+        <div class="chron-memoir__meta"><span>🎙️ Голосовое воспоминание</span><span>Сходка союза · 2026</span></div>
+        <audio controls preload="metadata" src="chronicle/memoir.ogg" id="memoir-audio"></audio>
+      </div>
+    </div>
+  </div>
+</section>
+иехать, всё равно нашли способ быть рядом. Потому что расстояние — не помеха, когда есть такое «мы».</p>
 <p>А помните, как мы стояли на вокзале и не могли отпустить друг друга? Обнимались так, будто виделись в последний раз. И кто-то из нас — не будем показывать пальцем — всё-таки пустил слезу. Я точно знаю, что не одна.</p>
 <p>После встречи чат стал другим. Теперь каждый ник — это не просто буквы. За каждым — лицо, голос, смех, объятия. И когда кто-то пишет «мои хорошие», я слышу это его голосом. И улыбаюсь.</p>
 <p>И ведь мы до сих пор общаемся. Мы стали родными, как настоящие друзья. Хочется встретиться ещё, повидаться со всеми, чтобы к нам присоединялось всё больше и больше союзников РОЗ. Хочется увидеть всех. Жаль, что мы все так далеко друг от друга. Но расстояние — это же не про километры. Это про то, как часто ты вспоминаешь.</p>
@@ -999,6 +1010,25 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
       else copy();
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var root=document.querySelector('.chron-memoir__wrap'); if(!root) return;
+  var btn=document.getElementById('memoir-more'), pill=document.getElementById('memoir-play'), audio=document.getElementById('memoir-audio');
+  function openFull(){ root.classList.add('is-open'); btn.textContent='Свернуть '+(String.fromCharCode(0x25B2)); btn.setAttribute('aria-expanded','true'); }
+  function closeFull(){ root.classList.remove('is-open'); btn.textContent='Читать дальше '+(String.fromCharCode(0x25BE)); btn.setAttribute('aria-expanded','false'); }
+  function toggleFull(){ root.classList.contains('is-open')?closeFull():openFull(); }
+  btn.addEventListener('click', toggleFull);
+  btn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleFull(); } });
+  if(pill){
+    pill.addEventListener('click', function(e){
+      e.preventDefault();
+      if(!root.classList.contains('is-open')) openFull();
+      if(audio){ var pr; try{ pr=audio.play(); if(pr&&pr.then){ pr.then(function(){},function(){}); } }catch(err){} }
+    });
+  }
+  var hash=location.hash; if(hash==='#memoir'){ try{ document.getElementById('memoir').scrollIntoView({behavior:'smooth',block:'start'}); if(!root.classList.contains('is-open')) openFull(); }catch(err){} }
 })();
 </script>
 </body>
