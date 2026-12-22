@@ -1608,5 +1608,21 @@ window.__motion = {
 init();
 requestAnimationFrame(tick);
 </script>
+<script>
+(function(){
+  if(!window.__motion) return;
+  var sent=false;
+  function tick(){
+    try{
+      var st=window.__motion.state();
+      if(st && st.t!=null && st.dur && st.t>=st.dur-0.25 && !sent){ sent=true;
+        try{ if(window.parent && window.parent!==window) window.parent.postMessage({type:'motion:ended'}, '*'); }catch(e){}
+      }
+    }catch(e){}
+    setTimeout(tick, 400);
+  }
+  try{ tick(); }catch(e){}
+})();
+</script>
 </body>
 </html>
