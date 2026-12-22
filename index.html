@@ -902,6 +902,51 @@ body.ny-choosing .music-toggle{display:none!important}
   }
 
   body{display:block!important}
+  html,body{overflow-x:hidden}
+  #ny-finale,#ny-choosing{max-width:100%;overflow:hidden}
+
+  body.mse-open{overflow:hidden}
+  .mse-modal{position:fixed;inset:0;z-index:10006;display:flex;align-items:center;justify-content:center;padding:16px}
+  .mse-modal[hidden]{display:none!important}
+  .mse-modal__backdrop{position:absolute;inset:0;background:rgba(2,8,18,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .mse-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(760px,96vw);max-height:90vh;overflow:hidden;border-radius:22px;
+    background:radial-gradient(120% 90% at 50% 0%,rgba(48,110,132,.5),transparent 60%),linear-gradient(160deg,#0f2540 0%,#0a1d36 55%,#071528 100%);
+    border:1px solid rgba(255,214,120,.5);box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 60px rgba(255,190,80,.14);overflow:hidden}
+  .mse-bar{display:flex;align-items:center;gap:11px;padding:11px 16px;flex:none;background:linear-gradient(180deg,rgba(20,54,74,.94),rgba(10,24,48,.97));border-bottom:1px solid rgba(255,214,120,.24)}
+  .mse-bar .ic{font-size:22px;line-height:1;flex:none}
+  .mse-bar__txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .mse-bar h3{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(16px,1.9vw,20px);color:#fff;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 12px rgba(240,196,84,.3)}
+  .mse-bar__sub{font-size:11px;color:#ffd98a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mse-open,.mse-close{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,214,120,.38);background:rgba(255,255,255,.05);color:#ffe6a8;text-decoration:none;font-size:11.5px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s}
+  .mse-open:hover{background:rgba(255,214,120,.16);border-color:rgba(255,224,150,.8)}
+  .mse-open:focus-visible,.mse-close:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+  .mse-close:hover{background:rgba(255,214,120,.16)}
+  .mse-scroll{position:relative;overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;padding:8px 18px 22px;scrollbar-width:thin;scrollbar-color:rgba(255,214,120,.45) transparent}
+  .mse-scroll::-webkit-scrollbar{width:9px}
+  .mse-scroll::-webkit-scrollbar-thumb{background:rgba(255,214,120,.35);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+  .ny-memoir__cover{position:relative;margin:6px 0 14px;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid rgba(255,214,120,.34);box-shadow:0 10px 26px rgba(2,8,22,.42)}
+  .ny-memoir__cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .ny-memoir__cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,28,0) 45%,rgba(4,12,28,.8) 100%)}
+  .ny-memoir__capt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px 14px 9px;color:#fff8e8;font-size:12px;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .ny-memoir__capt b{color:#ffd98a}
+  .ny-memoir__teaser{font-style:italic;color:#f3ead9;font-size:clamp(14px,1.6vw,17px);line-height:1.62;text-wrap:pretty;padding:0 4px 8px}
+  .teaser-more{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,214,120,.42);background:rgba(255,214,120,.1);color:#ffe6a8;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;margin:4px 0 2px;white-space:nowrap;transition:background .15s,border-color .15s}
+  .teaser-more:hover{background:rgba(255,214,120,.18);border-color:rgba(255,224,150,.82)}
+  .ny-memoir__body[hidden]{display:none}
+  .ny-memoir__body p{margin:0 0 14px;color:#dfe7f2;font-size:clamp(14px,1.6vw,17px);line-height:1.7;text-wrap:pretty}
+  .ny-memoir__player{margin-top:14px;padding:6px 2px 2px}
+  .ny-memoir__meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#ffd98a;font-weight:700;opacity:.92;margin-bottom:6px}
+  .ny-memoir audio{width:100%;border-radius:12px;border:1px solid rgba(255,214,120,.3);background:rgba(10,24,48,.86)}
+  .mse-foot{position:relative;text-align:center;padding:10px 16px 14px;font-size:12px;color:rgba(215,226,241,.65);letter-spacing:.3px;border-top:1px solid rgba(255,214,120,.16)}
+  @media (max-width:640px){
+    .mse-modal{padding:8px}
+    .mse-dialog{width:100%;max-height:94vh;border-radius:16px}
+    .mse-bar{padding:8px 12px;gap:8px}
+    .mse-bar h3{font-size:15px}
+    .mse-scroll{padding:6px 10px 16px}
+    .mse-close{width:34px;height:34px}
+    .mse-open{display:none}
+  }
 </style>
 </head>
 <body class="ny-choosing">
@@ -1070,7 +1115,9 @@ body.ny-choosing .music-toggle{display:none!important}
   <p class="ny-finale__sub">Мы — одна семья. Больше, чем просто игра.</p>
   <p class="ny-finale__sign">Спасибо, что были рядом в этом году. Обнимите своих — и до встречи в новом году ✨</p>
   <div class="ny-share-row">
-    <button type="button" class="ny-share-btn" id="ny-share">🔗 Поделиться</button>
+    
+      <button type="button" class="chron-btn" id="memoir-open-trigger" style="cursor:pointer">🎙️ Воспоминание о сходке</button>
+<button type="button" class="ny-share-btn" id="ny-share">🔗 Поделиться</button>
     <a class="ny-share-btn ny-share-btn--alt" id="ny-postcard" href="postcard-2027.jpg" download="Союз ROZ[grom] — с Новым годом 2027.jpg">🖼 Скачать открытку</a>
     <button type="button" class="ny-share-btn ny-share-btn--alt" id="ny-salute"><span aria-hidden="true">🎆</span> Салют</button>
     <span class="ny-share-status" id="ny-share-status" role="status" aria-live="polite"></span>
@@ -1390,6 +1437,51 @@ fin.innerHTML+=html+'</ul>'
   </div>
 </div>
 
+<div class="mse-modal" id="mse-modal" hidden>
+  <div class="mse-modal__backdrop" data-memoir-close></div>
+  <div class="mse-dialog" role="dialog" aria-modal="true" aria-labelledby="mse-title">
+    <div class="mse-bar">
+      <span class="ic" aria-hidden="true">🎙️</span>
+      <div class="mse-bar__txt">
+        <h3 id="mse-title">Сходка, которая стала семьёй</h3>
+        <div class="mse-bar__sub">Воспоминание о Сходке-2026 · от Мав (летописца союза) · голосовое внутри</div>
+      </div>
+      <a class="mse-open" id="memoir-site-link" href="chronicle-3.html#memoir" target="_blank" rel="noopener">Открыть в хронике ↗</a>
+      <button type="button" class="mav-close mse-close" data-memoir-close aria-label="Закрыть воспоминание">✕</button>
+    </div>
+    <div class="mse-scroll">
+      <div class="ny-memoir">
+        <div class="ny-memoir__cover">
+          <img src="chronicle/img/m28-t.webp" alt="Мы вместе: ночь, город и сходка" loading="lazy">
+          <span class="ny-memoir__capt"><b>Мы вместе</b> — и это главное · фото из альбома сходки</span>
+        </div>
+        <p class="ny-memoir__teaser">Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда.</p>
+        <button type="button" class="teaser-more" id="memoir-more" aria-expanded="false" aria-controls="memoir-full">Читать дальше <span aria-hidden="true">▾</span></button>
+        <div class="ny-memoir__body" id="memoir-full" hidden>
+<p>Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда. Знаете, что я поняла? Эта игра — просто повод. А всё остальное — настоящее. Настоящие друзья, настоящие объятия, настоящие слёзы при расставании. Игра нас собрала, а мы сами сделали из этого семью.</p>
+<p>Я помню, как мы впервые увиделись с Максом в аэропорту. На фотографиях он был совсем другим, мы стеснялись, не знали, с чего начать… а потом — потом всё пошло совсем иначе, и именно это «потом» я вспоминаю с улыбкой. Помню, как мы первый раз встретились с ребятами на ВДНХ: был сильный дождь, но он ничего не испортил. Наоборот — момент встречи был таким тёплым, что дождь стал просто фоном. А как пришёл Олег (Рваное мясо) — человек, которого в чате почти не было, а на сходку он пришёл, да ещё и как важный человек. Это было здорово и так по-нашему.</p>
+<p>Как же это всё-таки удивительно: люди из разных городов сидят за одним столом, а объединяет их обычная игра. Кто бы мог подумать, что мы — обычные аватары из игры — вот так встретимся? Что за авами скрываются люди с эмоциями, такие добрые, тёплые и душевные. Ведь в игре мы просто никнеймы, просто строчки в чате. А тут — живые глаза, живые улыбки, живые голоса.</p>
+<p>А как мы гуляли по ВДНХ, как сидели у какой-то закрытой кафешки, когда вокруг уже ночь, и просто общались. И было классно. В эти моменты не было ни игры, ни чата — были только мы. Как теряли Доброго и находили его. Его «мои хорошие» — он так часто это говорит, но эти слова правда запали в душу, стали нашей общей мантрой, нашим теплом. А наши тусы до пяти утра… Как мы гуляли на мосту с Адой и Добрым, делали фотки, сколько баров обошли. Но лучшие моменты были после закрытия баров — когда мы оставались своей компанией, общались по душам, делились секретами, эмоциями, пили и говорили, говорили, говорили. И никто не хотел уходить. А утро после сходки? Когда мы, сонные, но счастливые, пили кофе и понимали, что вчера было не сном. И что теперь у нас есть общая история. Не игровая — настоящая.</p>
+<p>А как мы гуляли по зоопарку и прикалывались, сравнивая зверей с нашими аватарами: вот эта обезьянка — Лютик (Пух), вот эта зебра — Александр, а эта панда — Добрый, такой же ленивый и милый. Смеялись так, что, кажется, даже звери нам улыбались.</p>
+<p>Люди оказались не такими, как в игре. Кто-то совпал с ожиданиями, а кто-то неожиданно раскрылся — как очень душевный и открытый человек. Все были искренними. И это, наверное, самое ценное. Мы увидели друг друга настоящими. Помню, как увидела Аду и не сразу узнала — настолько она оказалась ярче и живее, чем на аватарке. А потом мы обнялись, и стало ясно: мы знакомы сто лет.</p>
+<p>Как мы повидались с Дашей (Дидилдой) и Надей (Адой), гуляли в Екатерининском парке, ходили в бар разведки играть в резервуар и кричали при победе так, что, наверное, было слышно на всю Москву! А потом поехали к Маше в Иваново. Она такая душевная, такая гостеприимная: встретила нас, девчонкам подарила цветы, привезла на дачу и накрыла шикарный стол. Было по-домашнему, тепло, и хотелось остаться, хотелось приехать ещё. И ты видишь, какие хорошие люди у нас вокруг. Просто рядом.</p>
+<p>Как мы ехали назад в Москву и решили: а может, поехать в Великий Новгород к Полли? Нам так хотелось увидеться. Петя поддержал нас с Добрым, сразу купил билеты, забронировал квартиру. Наши обратные билеты на самолёт сгорели, но это стоило того, чтобы устроить такое путешествие. Мы купили новые, а деньги — это вода. Главное — эмоции. Как мы тусили в Великом Новгороде, встретились с Полли, гуляли по историческим местам. Как Добрый спал в кальянной, а мы секретничали. И наши песни до утра. Мы успели ещё съездить в Питер, обошли все достопримечательности галопом. А как мы фоткались в фотобудке — мы еле туда влезли! И смеялись так, что, кажется, весь Питер слышал.</p>
+<p>А те, кто не смог приехать, всё равно нашёл способ быть рядом. Василиса записала нам видео — такое душевное, такое тёплое, что мы пересматривали его всей компанией и улыбались. И было ощущение, что она всё-таки с нами, за этим столом. А Олег (Рваное мясо) был с нами на сходке, а утром записал видео прямо из машины — это было шоком для всех! Мы не ожидали, и это так круто, так по-родному. Вот так, даже те, кто не смог приехать, всё равно нашли способ быть рядом. Потому что расстояние — не помеха, когда есть такое «мы».</p>
+<p>А помните, как мы стояли на вокзале и не могли отпустить друг друга? Обнимались так, будто виделись в последний раз. И кто-то из нас — не будем показывать пальцем — всё-таки пустил слезу. Я точно знаю, что не одна.</p>
+<p>После встречи чат стал другим. Теперь каждый ник — это не просто буквы. За каждым — лицо, голос, смех, объятия. И когда кто-то пишет «мои хорошие», я слышу это его голосом. И улыбаюсь.</p>
+<p>И ведь мы до сих пор общаемся. Мы стали родными, как настоящие друзья. Хочется встретиться ещё, повидаться со всеми, чтобы к нам присоединялось всё больше и больше союзников РОЗ. Хочется увидеть всех. Жаль, что мы все так далеко друг от друга. Но расстояние — это же не про километры. Это про то, как часто ты вспоминаешь.</p>
+<p>Знаете, люди из союза РОЗ стали для меня родными, как вторая семья. А я ведь просто скачивала игру. Я даже не думала, что тут будут люди. Я скачала игру, а нашла семью. Давайте в новом году встречаться чаще, забудем все обиды и будем держаться вместе. Потому что теперь я точно знаю: самое ценное в этой игре — это не победы и не ресурсы. Это вы. Люди, которые сидят с тобой за одним столом, когда вокруг ночь, и которым можно рассказать всё. Я вас всех очень люблю. И пусть у нас будет ещё много таких встреч, таких ночей и таких «моих хороших».</p>
+<p>И если вы сейчас читаете это и улыбаетесь — значит, вы тоже часть этого тепла. Спасибо, что вы есть. Спасибо, что мы есть. До новых встреч, мои хорошие. Я вас очень люблю.</p>
+          <div class="ny-memoir__player">
+            <div class="ny-memoir__meta"><span>🎙️ Голосовое воспоминание</span><span>Сходка союза · 2026</span></div>
+            <audio controls preload="metadata" src="chronicle/memoir.ogg" id="memoir-audio"></audio>
+          </div>
+        </div>
+        <div class="mse-foot">Спасибо за этот год каждому — заходите в раздел «Хроника года» за альбомами и клипом</div>
+      </div>
+    </div>
+  </div>
+</div>
 <button class="ny-up" id="ny-up" type="button" aria-label="Наверх" title="Наверх"><span aria-hidden="true">↑</span></button>
 <script>
 (function(){
@@ -2301,5 +2393,23 @@ fin.innerHTML+=html+'</ul>'
   try{ if(localStorage.getItem('rozmusic')==='on') siteMusicMuteClip(); }catch(e){}
 })();
 </script></script>
+<script>
+(function(){
+  var modal=document.getElementById('mse-modal'); if(!modal) return;
+  var trig=document.getElementById('memoir-open-trigger');
+  var lastFocus=null;
+  var bodyEl=document.getElementById('memoir-full'), more=document.getElementById('memoir-more');
+  function openMemoir(e){ if(e) e.preventDefault(); lastFocus=document.activeElement; modal.hidden=false; document.body.classList.add('mse-open');
+    try{ var c=modal.querySelector('.mav-close'); if(c) c.focus({preventScroll:true}); }catch(err){} }
+  function closeMemoir(){ modal.hidden=true; document.body.classList.remove('mse-open');
+    try{ var a=modal.querySelector('audio'); if(a) a.pause(); }catch(err){}
+    try{ if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true}); }catch(err){} }
+  function toggleMore(){ if(!bodyEl) return; if(bodyEl.hasAttribute('hidden')){ bodyEl.removeAttribute('hidden'); more.textContent='Свернуть '; more.setAttribute('aria-expanded','true'); } else { bodyEl.setAttribute('hidden',''); more.textContent='Читать дальше '; more.setAttribute('aria-expanded','false'); } }
+  if(trig) trig.addEventListener('click', openMemoir);
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-memoir-close]'), function(el){ el.addEventListener('click', closeMemoir); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&!modal.hidden){ e.preventDefault(); closeMemoir(); } });
+  if(more) more.addEventListener('click', toggleMore);
+})();
+</script>
 </body>
 </html>
