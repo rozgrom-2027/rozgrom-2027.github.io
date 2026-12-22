@@ -2234,7 +2234,7 @@ fin.innerHTML+=html+'</ul>'
     if(e) e.preventDefault();
     lastFocus=document.activeElement;
     modal.hidden=false; document.body.classList.add('ny-film-open');
-    try{ siteMusicMute('film', true); }catch(err){}
+
     document.addEventListener('keydown', onKey);
     try{ frame.src='motion.html'; }catch(err){}
     try{ var c=modal.querySelector('.ny-film-close'); if(c) c.focus({preventScroll:true}); }catch(err){}
@@ -2243,7 +2243,7 @@ fin.innerHTML+=html+'</ul>'
     modal.hidden=true; document.body.classList.remove('ny-film-open');
     document.removeEventListener('keydown', onKey);
     try{ frame.src='about:blank'; }catch(err){}
-    try{ siteMusicUnmute('film'); }catch(err){}
+
     try{ if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); }catch(err){}
   }
   if(cta) cta.addEventListener('click', function(e){
@@ -2252,64 +2252,54 @@ fin.innerHTML+=html+'</ul>'
   });
   Array.prototype.forEach.call(modal.querySelectorAll('[data-film-close]'), function(el){ el.addEventListener('click', closeFilm); });
 })();
-</script>
-<script>
+</script><script>
 (function(){
   var music=document.getElementById('newyear-music'), mt=document.querySelector('.music-toggle');
   window.__siteMusicCtrl=true;
-  function setUI(on){
-    try{ if(mt){ mt.classList.toggle('playing',!!on); mt.setAttribute('aria-pressed',on?'true':'false'); var l=mt.querySelector('.music-label'); if(l) l.textContent=on?'Пауза':'Включить музыку'; } }catch(e){}
+  function setUI(on){ try{ if(mt){ mt.classList.toggle('playing',!!on); mt.setAttribute('aria-pressed',on?'true':'false'); var l=mt.querySelector('.music-label'); if(l) l.textContent=on?'Пауза':'Включить музыку'; } }catch(e){} }
+  var fade={t:0};
+  function clearFade(){ if(fade.t){ clearInterval(fade.t); fade.t=0; } }
+  function rampVol(volTarget, durMs, onDone){
+    clearFade();
+    if(!music) { onDone&&onDone(); return; }
+    var from=music.volume||0, steps=Math.max(1,Math.round(durMs/30)), df=(volTarget-from)/steps, i=0;
+    fade.t=setInterval(function(){ i++;
+      music.volume=Math.max(0,Math.min(1,from+df*i));
+      if(i>=steps){ clearFade(); try{ music.volume=volTarget; }catch(e){} onDone&&onDone(); }
+    },30);
   }
-  window.siteMusicMute = function(by, fade){
-    if(!music) return false;
-    if(music.dataset.mutedBy){ return false; }
-    music.dataset.mutedBy=by||'film';
+  window.siteMusicMuteClip = function(){
+    if(!music || music.dataset.mutedBy==='clip') return false;
     music.dataset.wasPlaying=String(!music.paused);
-    music.dataset.prevVol=String(music.volume||1);
+    music.dataset.mutedBy='clip';
     setUI(false);
-    if(fade){
-      var from=music.volume||1, st=performance.now(), d=700, iv=30;
-      var t=setInterval(function(){
-        var k=Math.min(1,(performance.now()-st)/d);
-        music.volume=Math.max(0,Math.min(1,from*(1-k)));
-        if(k>=1){ clearInterval(t); try{ music.pause(); music.volume=parseFloat(music.dataset.prevVol)||1; }catch(e){}
-          if(music.dataset.wasPlaying==='true'){ try{ music.currentTime; }catch(e){} }
-        }
-      }, iv);
-    } else { try{ music.pause(); }catch(e){} }
+    if(music.paused){ try{ music.volume=0; }catch(e){} return true; }
+    rampVol(0,700, function(){ try{ music.pause(); music.volume=parseFloat(music.dataset.prevVol)||1; }catch(e){} });
     return true;
   };
-  window.siteMusicUnmute = function(by){
-    if(!music) return true;
-    if(music.dataset.mutedBy!==(by||'film')) return false;
+  window.siteMusicUnmuteClip = function(){
+    if(!music || music.dataset.mutedBy!=='clip') return false;
     var was=(music.dataset.wasPlaying==='true'), pv=parseFloat(music.dataset.prevVol)||1;
-    delete music.dataset.mutedBy; delete music.dataset.wasPlaying; delete music.dataset.prevVol;
+    delete music.dataset.mutedBy; delete music.dataset.wasPlaying; music.dataset.prevVol='';
     setUI(was);
     if(was){
-      try{ music.volume=0; music.play().then(function(){},function(){}); }catch(e){}
-      var st=performance.now(), d=700, iv=30, hold=music.volume;
-      var t=setInterval(function(){
-        var k=Math.min(1,(performance.now()-st)/d);
-        try{ music.volume=Math.max(0,Math.min(1,pv*k)); }catch(e){}
-        if(k>=1){ clearInterval(t); try{ music.volume=pv; }catch(e){} }
-      }, iv);
+      try{ music.volume=0; }catch(e){}
+      var pr=null; try{ pr=music.play(); }catch(e){}
+      rampVol(pv,700,function(){ try{ music.volume=pv; }catch(e){} });
+      if(pr&&pr.then){ pr.then(function(){},function(){ setUI(false); }); }
     } else { try{ music.volume=pv; }catch(e){} }
     return true;
   };
-  /* разрешение: конец фильма в iframe (postMessage от motion.html) */
-  window.addEventListener('message', function(ev){
-    try{ if(ev&&ev.data&&ev.data.type==='motion:ended') siteMusicUnmute('film'); }catch(e){}
+  window.addEventListener('storage', function(ev){
+    try{
+      if(!ev || ev.key!=='rozmusic') return;
+      if(ev.newValue==='on') siteMusicMuteClip();
+      else if(ev.newValue==='off' || ev.newValue===null || ev.newValue==='') siteMusicUnmuteClip();
+    }catch(e){}
   });
-  /* внешние переходы: открывая фильм/хронику в новой вкладке, гасим музыку на этой вкладке */
-  document.addEventListener('click', function(e){
-    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null; if(!a) return;
-    var h=a.getAttribute('href')||''; var ext=(h.indexOf('motion.html')>-1||h.indexOf('chronicle.html')>-1||h.indexOf('postcard-2027.jpg')>-1);
-    if(!ext) return;
-    if(a.getAttribute('target')==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey){
-      try{ music.volume=0; music.pause(); setUI(false); }catch(err){}
-    }
-  });
+  // точечная инициализация: если ключ уже стоит 'on' (клип включён до открытия этой вкладки)
+  try{ if(localStorage.getItem('rozmusic')==='on') siteMusicMuteClip(); }catch(e){}
 })();
-</script>
+</script></script>
 </body>
 </html>

@@ -835,12 +835,15 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
       var dt=Math.min(0.1,(ts-lastTs)/1000); lastTs=ts;
       ct+=dt;
       if(ct>=TOTAL){ ct=TOTAL; render(); finish(); return; }
+      if(playing&&audio){ try{ var dur=audio.duration; if(isFinite(dur)&&!audio.paused){ var at=Math.min(ct,dur), diff=Math.abs(audio.currentTime-at); if(diff>0.9&&!audio.seeking){ audio.currentTime=Math.max(0,at); } } }catch(e){} }
       render();
       raf=requestAnimationFrame(frame);
     }
     function audioPlay(){ try{ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
     function play(){
       if(playing) return;
+      if(audio){ try{ audio.muted=false; audio.volume=1; audio.play().then(function(){},function(){}); }catch(e){} }
+      try{ localStorage.setItem('rozmusic','on'); }catch(e){}
       if(ct>=TOTAL){ ct=0; segIdx=-1; }
       root.classList.remove('is-ended');
       root.classList.add('is-started');
@@ -854,11 +857,13 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
       if(!playing) return;
       playing=false; if(raf) cancelAnimationFrame(raf); raf=0; lastTs=0;
       try{ audio.pause(); }catch(e){}
+      try{ localStorage.setItem('rozmusic','off'); }catch(e){}
       btnPlay.textContent='▶'; btnPlay.setAttribute('aria-label','Играть клип');
     }
     function finish(){
       playing=false; if(raf) cancelAnimationFrame(raf); raf=0; lastTs=0;
       try{ audio.pause(); }catch(e){}
+      try{ localStorage.setItem('rozmusic','off'); }catch(e){}
       root.classList.add('is-ended');
       bigLbl.textContent='Смотреть ещё раз';
       btnPlay.textContent='▶'; btnPlay.setAttribute('aria-label','Играть клип');
