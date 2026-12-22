@@ -1034,7 +1034,7 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
       if(audio){ var pr; try{ pr=audio.play(); if(pr&&pr.then){ pr.then(function(){},function(){}); } }catch(err){} }
     });
   }
-  var hash=location.hash; if(hash==='#memoir'){ try{ document.getElementById('memoir').scrollIntoView({behavior:'smooth',block:'start'}); if(!root.classList.contains('is-open')) openFull(); }catch(err){} }
+  var hash=location.hash; if(hash==='#memoir'){ try{ document.getElementById('memoir').scrollIntoView({behavior:'smooth',block:'start'}); }catch(err){} }
 })();
 </script>
 </body>
