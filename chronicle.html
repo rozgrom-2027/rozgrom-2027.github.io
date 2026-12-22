@@ -528,7 +528,7 @@
       <button type="button" class="teaser-more" id="memoir-more" aria-expanded="false" aria-controls="memoir-full">Читать дальше <span aria-hidden="true">▾</span></button>
       <button type="button" class="teaser-pill" id="memoir-play" aria-label="Слушать голосовое воспоминание">▶ Слушать голос</button>
     </div>
-    <div class="chron-memoir__full" id="memoir-full">
+    <div class="chron-memoir__full" id="memoir-full" hidden>
       <div class="chron-memoir__body">
 <p>Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда. Знаете, что я поняла? Эта игра — просто повод. А всё остальное — настоящее. Настоящие друзья, настоящие объятия, настоящие слёзы при расставании. Игра нас собрала, а мы сами сделали из этого семью.</p>
 <p>Я помню, как мы впервые увиделись с Максом в аэропорту. На фотографиях он был совсем другим, мы стеснялись, не знали, с чего начать… а потом — потом всё пошло совсем иначе, и именно это «потом» я вспоминаю с улыбкой. Помню, как мы первый раз встретились с ребятами на ВДНХ: был сильный дождь, но он ничего не испортил. Наоборот — момент встречи был таким тёплым, что дождь стал просто фоном. А как пришёл Олег (Рваное мясо) — человек, которого в чате почти не было, а на сходку он пришёл, да ещё и как важный человек. Это было здорово и так по-нашему.</p>
@@ -1022,10 +1022,13 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
 (function(){
   var root=document.querySelector('.chron-memoir__wrap'); if(!root) return;
   var btn=document.getElementById('memoir-more'), pill=document.getElementById('memoir-play'), audio=document.getElementById('memoir-audio');
-  function openFull(){ root.classList.add('is-open'); btn.textContent='Свернуть '+(String.fromCharCode(0x25B2)); btn.setAttribute('aria-expanded','true'); }
-  function closeFull(){ root.classList.remove('is-open'); btn.textContent='Читать дальше '+(String.fromCharCode(0x25BE)); btn.setAttribute('aria-expanded','false'); }
+  function openFull(){ root.classList.add('is-open'); btn.textContent='Свернуть '+(String.fromCharCode(0x25B2)); btn.setAttribute('aria-expanded','true'); var f=document.getElementById('memoir-full'); if(f) f.removeAttribute('hidden'); }
+  function closeFull(){ root.classList.remove('is-open'); btn.textContent='Читать дальше '+(String.fromCharCode(0x25BE)); btn.setAttribute('aria-expanded','false'); var f=document.getElementById('memoir-full'); if(f) f.setAttribute('hidden',''); }
   function toggleFull(){ root.classList.contains('is-open')?closeFull():openFull(); }
   btn.addEventListener('click', toggleFull);
+  // failsafe: collapsed full block state matches DOM attribute (old CDN nodes too)
+  (function(){ var f=document.getElementById('memoir-full'); if(!f) return; if(root.classList.contains('is-open')){ if(f.hasAttribute('hidden')) f.removeAttribute('hidden'); } else { if(!f.hasAttribute('hidden')) f.setAttribute('hidden',''); } })();
+
   btn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleFull(); } });
   if(pill){
     pill.addEventListener('click', function(e){
