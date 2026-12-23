@@ -329,11 +329,10 @@
   .chron-memoir h2{margin:8px 0 12px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,4.2vw,44px);line-height:1.18;text-align:center;letter-spacing:.3px;
     background:linear-gradient(180deg,#fff8e6 0%,#ffe6a8 55%,#e8b95e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(255,196,84,.24));text-wrap:balance}
   .chron-memoir__by{text-align:center;font-size:12.5px;letter-spacing:.5px;color:#ffe6a8;font-weight:700;margin:0 0 16px;opacity:.95}
-  .chron-memoir__cover{position:relative;margin:0 auto 16px;width:min(540px,92%);aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(255,214,120,.34);box-shadow:0 12px 30px rgba(2,8,22,.46),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer}
+  .chron-memoir__cover{display:block;position:relative;margin:0;width:100%;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(255,214,120,.34);box-shadow:0 12px 30px rgba(2,8,22,.46),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer}
   .chron-memoir__cover:hover img{transform:scale(1.03)}
   .chron-memoir__cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
-  .chron-memoir__cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,28,0) 42%,rgba(4,12,28,.8) 100%)}
-  .chron-memoir__capt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 16px 11px;color:#fff8e8;font-size:12.5px;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .chron-memoir__capt{display:block;margin:10px 0 14px;padding:0 16px;text-align:center;color:#f1e7d6;font-size:12.5px;line-height:1.45;text-wrap:pretty}
   .chron-memoir__capt b{color:#ffd98a}
   .chron-memoir__body{padding:0 24px 12px;color:#dfe7f2;font-size:clamp(14px,1.7vw,17px);line-height:1.72;text-wrap:pretty}
   .chron-memoir__body p{margin:0 0 15px}
@@ -355,6 +354,7 @@
     .chron-memoir__cover{width:100%;aspect-ratio:16/10}
     .chron-memoir__body{font-size:14.5px;padding:0 14px 10px}
     .chron-memoir__player{padding:0 14px 18px}
+    .chron-memoir__capt{margin:8px 0 12px;padding:0 12px;font-size:12px}
     .chron-memoir__teaser{padding:0 14px 10px;font-size:15px}
     .chron-memoir__teaser-row{padding:0 14px 8px}
     .teaser-more{padding:8px 14px;font-size:11.5px}
@@ -536,8 +536,8 @@
   <div class="chron-memoir__wrap">
     <a class="chron-memoir__cover" href="#meet" aria-label="К альбому «Сходка союза»">
       <img src="chronicle/img/m28-f.webp" alt="Мы вместе: ночь, город и сходка" loading="lazy">
-      <span class="chron-memoir__capt"><b>Мы вместе</b> — и это главное · фото из альбома сходки</span>
     </a>
+    <p class="chron-memoir__capt"><b>Мы вместе</b> — и это главное · фото из альбома сходки</p>
     <p class="chron-memoir__teaser">Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда. Знаете, что я поняла?</p>
     <div class="chron-memoir__teaser-row">
       <button type="button" class="teaser-more" id="memoir-more" aria-expanded="false" aria-controls="memoir-full">Читать дальше <span aria-hidden="true">▾</span></button>
