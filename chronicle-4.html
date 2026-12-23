@@ -359,6 +359,14 @@
     .chron-memoir__teaser-row{padding:0 14px 8px}
     .teaser-more{padding:8px 14px;font-size:11.5px}
   }
+  /* ===== музыка сайта: продолжает играть из главной ===== */
+  .music-toggle{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:150;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:1px solid rgba(240,196,84,.5);border-radius:999px;background:rgba(20,32,55,.92);color:#ffe6a8;font-family:inherit;font-size:13px;font-weight:600;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+  .music-toggle:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.55);background:rgba(28,42,71,.98)}
+  .music-toggle:focus-visible{outline:2px solid #f0c454;outline-offset:2px}
+  .music-toggle .music-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f0c454;color:#1c2a47;font-size:17px;line-height:1;flex:none}
+  .music-toggle.playing .music-icon{animation:musicPulse 1.2s ease-in-out infinite}
+  @keyframes musicPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(240,196,84,.5)}50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(240,196,84,0)}}
+  @media (max-width:640px){.music-toggle{right:10px;bottom:10px;padding:7px;gap:0}.music-toggle .music-label{display:none}}
 </style>
 </head>
 <body>
@@ -923,6 +931,7 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
     function audioPlay(){ try{ var p=audio.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
     function play(){
       if(playing) return;
+      try{ if(window.__chronMusicDuck) window.__chronMusicDuck('clip'); }catch(e){}
       if(audio){ try{ audio.muted=false; audio.volume=1; audio.play().then(function(){},function(){}); }catch(e){} }
       try{ localStorage.setItem('rozmusic','on'); }catch(e){}
       if(ct>=TOTAL){ ct=0; segIdx=-1; }
@@ -936,12 +945,14 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
     }
     function pause(){
       if(!playing) return;
+      try{ if(window.__chronMusicUnduck) window.__chronMusicUnduck('clip'); }catch(e){}
       playing=false; if(raf) cancelAnimationFrame(raf); raf=0; lastTs=0;
       try{ audio.pause(); }catch(e){}
       try{ localStorage.setItem('rozmusic','off'); }catch(e){}
       btnPlay.textContent='▶'; btnPlay.setAttribute('aria-label','Играть клип');
     }
     function finish(){
+      try{ if(window.__chronMusicUnduck) window.__chronMusicUnduck('clip'); }catch(e){}
       playing=false; if(raf) cancelAnimationFrame(raf); raf=0; lastTs=0;
       try{ audio.pause(); }catch(e){}
       try{ localStorage.setItem('rozmusic','off'); }catch(e){}
@@ -1032,6 +1043,88 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
   btn.addEventListener('click', function(){ setOpen(full.hasAttribute('hidden')); });
   setOpen(wrap.classList.contains('is-open') && !full.hasAttribute('hidden'));
   if(location.hash==='#memoir'){ try{ document.getElementById('memoir').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+})();
+</script>
+<audio id="newyear-music" loop preload="auto" src="chronicle/clip-music.m4a"></audio>
+<button type="button" class="music-toggle" id="music-toggle" aria-label="Включить музыку" aria-pressed="false"><span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Музыка</span></button>
+<script>
+(function(){
+  var a=document.getElementById('newyear-music'); if(!a) return;
+  var btn=document.getElementById('music-toggle');
+  var ON='nyMusicOn', POS='nyMusicPos', unloading=false, baseVol=0.55;
+  function rd(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+  function wr(k,v){ try{ sessionStorage.setItem(k,String(v)); }catch(e){} }
+  a.volume=baseVol;
+  var ft=0;
+  function clearFade(){ if(ft){ clearInterval(ft); ft=0; } }
+  function fadeTo(target, dur, done){
+    clearFade();
+    var from=a.volume||0, steps=Math.max(1,Math.round(dur/30)), i=0;
+    ft=setInterval(function(){
+      i++; var v=from+(target-from)*(i/steps);
+      try{ a.volume=Math.max(0,Math.min(1,v)); }catch(e){}
+      if(i>=steps){ clearFade(); try{ a.volume=target; }catch(e){} if(done) done(); }
+    },30);
+  }
+  function ui(){
+    if(!btn) return;
+    var on=!a.paused && !a.ended;
+    btn.classList.toggle('playing', on);
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    btn.setAttribute('aria-label', on?'Поставить музыку на паузу':'Включить музыку');
+    var l=btn.querySelector('.music-label'); if(l) l.textContent=on?'Пауза':'Музыка';
+  }
+  var ducks={}, ducked=false, wasPlaying=false;
+  function need(){ for(var k in ducks){ if(ducks[k]) return true; } return false; }
+  function apply(){
+    var n=need();
+    if(n && !ducked){
+      ducked=true; wasPlaying=!a.paused && !a.ended;
+      if(wasPlaying){ fadeTo(0, 450, function(){ try{ a.pause(); }catch(e){} }); }
+    } else if(!n && ducked){
+      ducked=false;
+      if(wasPlaying){
+        wasPlaying=false;
+        try{ a.volume=0; }catch(e){}
+        var p=null; try{ p=a.play(); }catch(e){}
+        if(p&&p.catch) p.catch(function(){});
+        fadeTo(baseVol, 600);
+      }
+    }
+  }
+  window.__chronMusicDuck=function(src){ ducks[src||'x']=true; apply(); };
+  window.__chronMusicUnduck=function(src){ ducks[src||'x']=false; apply(); };
+  a.addEventListener('play', function(){ ui(); if(!ducked) wr(ON,'1'); });
+  a.addEventListener('pause', function(){ ui(); if(ducked||unloading||a.ended) return; wr(ON,'0'); });
+  a.addEventListener('ended', ui);
+  a.addEventListener('timeupdate', function(){ if(!a.paused) wr(POS, a.currentTime.toFixed(2)); });
+  window.addEventListener('pagehide', function(){ unloading=true; wr(POS, a.currentTime.toFixed(2)); });
+  if(btn){
+    btn.addEventListener('click', function(){
+      if(need()) return;
+      if(a.paused){
+        try{ if(a.volume<0.05) a.volume=baseVol; }catch(e){}
+        var p=null; try{ p=a.play(); }catch(e){}
+        if(p&&p.catch) p.catch(function(){});
+      } else { a.pause(); }
+    });
+  }
+  var mem=document.getElementById('memoir-audio');
+  if(mem){
+    mem.addEventListener('play', function(){ window.__chronMusicDuck('memoir'); });
+    mem.addEventListener('pause', function(){ window.__chronMusicUnduck('memoir'); });
+    mem.addEventListener('ended', function(){ window.__chronMusicUnduck('memoir'); });
+  }
+  ui();
+  if(rd(ON)==='1'){
+    var pos=parseFloat(rd(POS)); if(pos>0 && isFinite(pos)){ try{ a.currentTime=pos; }catch(e){} }
+    var pr=null; try{ pr=a.play(); }catch(e){}
+    if(pr&&pr.catch){ pr.catch(function(){
+      var fn=function(){ document.removeEventListener('pointerdown',fn,true); document.removeEventListener('keydown',fn,true); document.removeEventListener('touchstart',fn,true);
+        if(a.paused && rd(ON)==='1'){ try{ var p2=a.play(); if(p2&&p2.catch) p2.catch(function(){}); }catch(e){} } };
+      document.addEventListener('pointerdown',fn,true); document.addEventListener('keydown',fn,true); document.addEventListener('touchstart',fn,true);
+    }); }
+  }
 })();
 </script>
 </body>
