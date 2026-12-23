@@ -2278,14 +2278,15 @@ fin.innerHTML+=html+'</ul>'
     if(!music || music.dataset.mutedBy==='clip') return false;
     music.dataset.wasPlaying=String(!music.paused);
     music.dataset.mutedBy='clip';
+    if(!(parseFloat(music.dataset.prevVol)>0)) music.dataset.prevVol=String(music.volume||0.55);
     setUI(false);
     if(music.paused){ try{ music.volume=0; }catch(e){} return true; }
-    rampVol(0,700, function(){ try{ music.pause(); music.volume=parseFloat(music.dataset.prevVol)||1; }catch(e){} });
+    rampVol(0,700, function(){ try{ music.pause(); }catch(e){} });
     return true;
   };
   window.siteMusicUnmuteClip = function(){
     if(!music || music.dataset.mutedBy!=='clip') return false;
-    var was=(music.dataset.wasPlaying==='true'), pv=parseFloat(music.dataset.prevVol)||1;
+    var was=(music.dataset.wasPlaying==='true'), pv=parseFloat(music.dataset.prevVol); if(!(pv>0)) pv=0.55;
     delete music.dataset.mutedBy; delete music.dataset.wasPlaying; music.dataset.prevVol='';
     setUI(was);
     if(was){
@@ -2389,7 +2390,12 @@ fin.innerHTML+=html+'</ul>'
     var pl=el('div','mse-player'); mse.appendChild(pl);
     var meta=el('div','mse-meta');
     var m1=el('span',''); m1.textContent='🎙️ Голосовое воспоминание'; var m2=el('span',''); m2.textContent='Сходка союза · 2026'; meta.appendChild(m1); meta.appendChild(m2); pl.appendChild(meta);
-    var aud=el('audio',''); aud.id='mse-audio'; aud.controls=true; aud.preload='metadata'; aud.src='chronicle/memoir.ogg'; pl.appendChild(aud);
+    var aud=el('audio',''); aud.id='mse-audio'; aud.controls=true; aud.preload='metadata'; aud.src='chronicle/memoir-mix.m4a'; pl.appendChild(aud);
+    /* пока звучит воспоминание — приглушаем (пауза с фейдом) музыку сайта; на паузе/конце — возвращаем */
+    var siteDuck=false;
+    function duckSite(){ if(siteDuck) return; var ok=false; try{ ok=!!(window.siteMusicMuteClip&&window.siteMusicMuteClip()); }catch(e){} siteDuck=ok; }
+    function unduckSite(){ if(!siteDuck) return; siteDuck=false; try{ if(window.siteMusicUnmuteClip) window.siteMusicUnmuteClip(); }catch(e){} }
+    try{ aud.addEventListener('play', duckSite); aud.addEventListener('pause', unduckSite); aud.addEventListener('ended', unduckSite); }catch(e){}
     var foot=el('div','mse-foot'); foot.textContent='Спасибо за этот год каждому · заходите в «Хронику года» за альбомами и клипом'; mse.appendChild(foot);
     document.body.appendChild(modal);
     var trigger=el('button',''); trigger.type='button'; trigger.className='ny-share-btn'; trigger.id='mse-trigger'; trigger.style.cursor='pointer'; trigger.textContent='🎙️ Воспоминание о сходке';
