@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -329,9 +329,11 @@
   .chron-memoir h2{margin:8px 0 12px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(26px,4.2vw,44px);line-height:1.18;text-align:center;letter-spacing:.3px;
     background:linear-gradient(180deg,#fff8e6 0%,#ffe6a8 55%,#e8b95e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 16px rgba(255,196,84,.24));text-wrap:balance}
   .chron-memoir__by{text-align:center;font-size:12.5px;letter-spacing:.5px;color:#ffe6a8;font-weight:700;margin:0 0 16px;opacity:.95}
+  .chron-memoir__cover{position:relative;margin:0 auto 16px;width:min(540px,92%);aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(255,214,120,.34);box-shadow:0 12px 30px rgba(2,8,22,.46),inset 0 1px 0 rgba(255,255,255,.07);cursor:pointer}
   .chron-memoir__cover:hover img{transform:scale(1.03)}
   .chron-memoir__cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
   .chron-memoir__cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,12,28,0) 42%,rgba(4,12,28,.8) 100%)}
+  .chron-memoir__capt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 16px 11px;color:#fff8e8;font-size:12.5px;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.8)}
   .chron-memoir__capt b{color:#ffd98a}
   .chron-memoir__body{padding:0 24px 12px;color:#dfe7f2;font-size:clamp(14px,1.7vw,17px);line-height:1.72;text-wrap:pretty}
   .chron-memoir__body p{margin:0 0 15px}
@@ -339,42 +341,24 @@
   .chron-memoir__player{display:flex;flex-direction:column;gap:7px;align-items:stretch;padding:0 24px 24px}
   .chron-memoir__meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#ffd98a;font-weight:700;opacity:.92}
   .chron-memoir audio{width:100%;border-radius:14px;border:1px solid rgba(255,214,120,.3);background:rgba(10,24,48,.86);outline:none}
-  @media (max-width:640px){
-    .chron-memoir{padding:40px 0 6px;width:100%}
-    .chron-memoir__cover{width:100%;aspect-ratio:16/10;padding-bottom:22px}
-    .chron-memoir__player{padding:0 14px 18px}
-  }
-
-  /* ===== Воспоминание о сходке: тизер + раскрытие ===== */
-  .chron-memoir__teaser{position:relative;margin-top:30px;padding:4px 24px 10px 24px;color:#f3ead9;font-size:clamp(15px,1.8vw,18px);line-height:1.68;font-style:italic;text-wrap:pretty}
-  .chron-memoir__teaser-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 24px 6px}
-  .teaser-more{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,214,120,.42);background:rgba(255,214,120,.1);color:#ffe6a8;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+  .chron-memoir__teaser{position:relative;margin:4px 0 0;padding:0 24px 12px;color:#f3ead9;font-size:clamp(15px,1.8vw,18px);line-height:1.68;font-style:italic;text-wrap:pretty}
+  .chron-memoir__teaser-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 24px 10px}
+  .teaser-more{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,214,120,.42);background:rgba(255,214,120,.1);color:#ffe6a8;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
   .teaser-more:hover{background:rgba(255,214,120,.18);border-color:rgba(255,224,150,.82);transform:translateY(-1px)}
   .teaser-more:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
-  .teaser-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,214,120,.34);background:rgba(10,24,48,.72);color:#ffd98a;font-size:11.5px;font-weight:700;letter-spacing:.5px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
-  .teaser-pill:hover{background:rgba(255,214,120,.16);border-color:rgba(255,224,150,.8)}
-  .teaser-pill:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
-  .chron-memoir__full{display:none !important}
-  .chron-memoir__wrap.is-open .chron-memoir__full{display:block !important}
-  .chron-memoir.is-open .chron-memoir__cover{opacity:.95}
-  @media (max-width:640px){
-    .chron-memoir__teaser{font-size:15.5px;padding:0 14px 10px}
-    .chron-memoir__teaser-row{padding:0 14px 6px}
-    .teaser-more{padding:8px 14px;font-size:11.5px}
-    .teaser-pill{padding:6px 10px;font-size:10.5px}
-  }
-  @media (prefers-reduced-motion:reduce){ .teaser-more,.teaser-pill{transition:none} }
-
-  .chron-memoir__teaser::after{content:"…";display:block;margin-top:8px;color:#ffd98a;font-size:14px;letter-spacing:1.5px;opacity:.9;font-style:normal}
-  .chron-memoir__wrap:not(.is-open){padding-bottom:0}
-  .chron-memoir__wrap:not(.is-open)::after{content:"";display:block;height:2px;margin:16px 24px 0;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,214,120,.36),transparent);pointer-events:none}
-  .chron-memoir__wrap.is-open::after{display:none}
-  .chron-memoir__teaser-row{margin-bottom:6px}
+  .chron-memoir__full{display:none}
+  .chron-memoir__wrap.is-open .chron-memoir__full{display:block}
+  .chron-memoir__wrap:not(.is-open) .chron-memoir__body{display:none}
   .chron-memoir__player audio{width:100%;height:46px;margin-top:10px}
-
-  .chron-memoir__cover{position:relative;overflow:hidden;padding-bottom:34px}
-  .chron-memoir__capt{position:absolute;left:0;right:0;bottom:4px;z-index:2;padding:10px 16px 9px;font-size:12px;line-height:1.38;max-height:34px;overflow:hidden}
-  .chron-memoir__teaser{margin-top:34px}
+  @media (max-width:640px){
+    .chron-memoir{padding:40px 0 6px;width:100%}
+    .chron-memoir__cover{width:100%;aspect-ratio:16/10}
+    .chron-memoir__body{font-size:14.5px;padding:0 14px 10px}
+    .chron-memoir__player{padding:0 14px 18px}
+    .chron-memoir__teaser{padding:0 14px 10px;font-size:15px}
+    .chron-memoir__teaser-row{padding:0 14px 8px}
+    .teaser-more{padding:8px 14px;font-size:11.5px}
+  }
 </style>
 </head>
 <body>
@@ -514,7 +498,36 @@
     <div class="chron-head">
       <div class="chron-eyebrow" id="clip-eyebrow">Клип года · 2:34</div>
       <h2 class="chron-h2" id="clip-title">Хроника 2026 в движении</h2>
-      <p class="chron-lead">В<section class="chron-section chron-memoir" id="memoir" aria-labelledby="memoir-title">
+      <p class="chron-lead">Все 87 кадров года в одном клипе: герои, игра, сходки и мемы под музыку. Нажми «Смотреть клип» — и проживи этот год ещё раз.</p>
+    </div>
+    <div class="clip" id="clip-player">
+      <div class="clip__stage" id="clip-stage">
+        <div class="clip__poster" id="clip-poster" style="background-image:url('chronicle/img/m28-t.webp')"></div>
+        <div class="clip__bg" id="clip-bg-a"></div>
+        <div class="clip__bg" id="clip-bg-b"></div>
+        <img class="clip__photo" id="clip-photo-a" alt="">
+        <img class="clip__photo" id="clip-photo-b" alt="">
+        <div class="clip__vignette"></div>
+        <div class="clip__card" id="clip-card" aria-live="polite"></div>
+        <div class="clip__caption" id="clip-caption">
+          <span class="clip__chapter" id="clip-chapter"></span>
+          <span class="clip__text" id="clip-text"></span>
+          <span class="clip__idx" id="clip-idx"></span>
+        </div>
+        <button type="button" class="clip__bigplay" id="clip-bigplay"><span class="tri" aria-hidden="true">▶</span><span id="clip-big-label">Смотреть клип</span></button>
+      </div>
+      <div class="clip__bar">
+        <button type="button" class="clip__btn clip__btn--play" id="clip-play" aria-label="Играть клип">▶</button>
+        <span class="clip__time" id="clip-time">0:00 / 0:00</span>
+        <div class="clip__progress" id="clip-progress" role="slider" tabindex="0" aria-label="Перемотка клипа" aria-valuemin="0" aria-valuemax="154" aria-valuenow="0"><i id="clip-bar"></i></div>
+        <button type="button" class="clip__btn" id="clip-mute" aria-label="Выключить звук">🔊</button>
+        <button type="button" class="clip__btn" id="clip-expand" aria-label="Во весь экран">⛶</button>
+      </div>
+      <audio id="clip-audio" src="chronicle/clip-music.m4a" loop preload="metadata"></audio>
+    </div>
+  </section>
+
+<section class="chron-section chron-memoir" id="memoir" aria-labelledby="memoir-title">
   <div class="chron-head">
     <div class="chron-eyebrow">Воспоминание · голосовое · Сходка 2026</div>
     <h2 class="chron-h2" id="memoir-title">Сходка, которая стала семьёй</h2>
@@ -527,9 +540,9 @@
     </a>
     <p class="chron-memoir__teaser">Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда. Знаете, что я поняла?</p>
     <div class="chron-memoir__teaser-row">
-      <button type="button" class="teaser-more" id="memoir-more" aria-expanded="false" aria-controls="memoir-full">Читать дальше <span aria-hidden="true">▾</span></button>      <a class="chron-btn chron-btn--gold" href="https://rozgrom-2027.github.io/#mse-anchor" target="_blank" rel="noopener" style="text-decoration:none;white-space:nowrap">На главной ↗</a>
+      <button type="button" class="teaser-more" id="memoir-more" aria-expanded="false" aria-controls="memoir-full">Читать дальше <span aria-hidden="true">▾</span></button>
     </div>
-    <div class="chron-memoir__full" id="memoir-full" hidden style="display:none">
+    <div class="chron-memoir__full" id="memoir-full" hidden>
       <div class="chron-memoir__body">
 <p>Когда мы решили: «Сходке быть!» — это было самое лучшее решение в моей жизни. Тогда я ещё не знала, что за этими встречами будет не просто вечер, а что-то такое тёплое, что останется в сердце навсегда. Знаете, что я поняла? Эта игра — просто повод. А всё остальное — настоящее. Настоящие друзья, настоящие объятия, настоящие слёзы при расставании. Игра нас собрала, а мы сами сделали из этого семью.</p>
 <p>Я помню, как мы впервые увиделись с Максом в аэропорту. На фотографиях он был совсем другим, мы стеснялись, не знали, с чего начать… а потом — потом всё пошло совсем иначе, и именно это «потом» я вспоминаю с улыбкой. Помню, как мы первый раз встретились с ребятами на ВДНХ: был сильный дождь, но он ничего не испортил. Наоборот — момент встречи был таким тёплым, что дождь стал просто фоном. А как пришёл Олег (Рваное мясо) — человек, которого в чате почти не было, а на сходку он пришёл, да ещё и как важный человек. Это было здорово и так по-нашему.</p>
@@ -546,14 +559,24 @@
 <p>Знаете, люди из союза РОЗ стали для меня родными, как вторая семья. А я ведь просто скачивала игру. Я даже не думала, что тут будут люди. Я скачала игру, а нашла семью. Давайте в новом году встречаться чаще, забудем все обиды и будем держаться вместе. Потому что теперь я точно знаю: самое ценное в этой игре — это не победы и не ресурсы. Это вы. Люди, которые сидят с тобой за одним столом, когда вокруг ночь, и которым можно рассказать всё. Я вас всех очень люблю. И пусть у нас будет ещё много таких встреч, таких ночей и таких «моих хороших».</p>
 <p>И если вы сейчас читаете это и улыбаетесь — значит, вы тоже часть этого тепла. Спасибо, что вы есть. Спасибо, что мы есть. До новых встреч, мои хорошие. Я вас очень люблю.</p>
       </div>
-      <div class="chron-memoir__player">
-        <div class="chron-memoir__meta"><span>🎙️ Голосовое воспоминание</span><span>Сходка союза · 2026</span></div>
-        <audio controls preload="metadata" src="chronicle/memoir.ogg" id="memoir-audio"></audio>
-      </div>
+    </div>
+    <div class="chron-memoir__player">
+      <div class="chron-memoir__meta"><span>🎙️ Голосовое воспоминание</span><span>Сходка союза · 2026</span></div>
+      <audio controls preload="metadata" src="chronicle/memoir.ogg" id="memoir-audio"></audio>
     </div>
   </div>
 </section>
 
+  <div class="chron-divider" aria-hidden="true">✦ ✦ ✦</div>
+
+  <section class="chron-section" id="heroes" aria-labelledby="heroes-title">
+    <div class="chron-head">
+      <div class="chron-eyebrow">Глава I · 24 кадра</div>
+      <h2 class="chron-h2" id="heroes-title">Герои в жизни</h2>
+      <p class="chron-lead">За каждым ником — живой человек. Вот они: с улыбками, собаками, тюльпанами, велосипедами и заслуженным отдыхом от рестартов.</p>
+    </div>
+    <div class="chron-gallery" data-gallery="heroes"></div>
+  </section>
 
   <div class="chron-divider" aria-hidden="true">✦ ✦ ✦</div>
 
@@ -978,7 +1001,7 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
   /* ---------- поделиться ---------- */
   var shareBtn=document.getElementById('chron-share'), shareStatus=document.getElementById('chron-share-status');
   if(shareBtn){
-    var url=(location.protocol==='file:')?'https://rozgrom-2027.github.io/chronicle-3.html':location.href.split('#')[0];
+    var url=(location.protocol==='file:')?'https://rozgrom-2027.github.io/chronicle-5.html':location.href.split('#')[0];
     var msg=function(m){ if(shareStatus) shareStatus.textContent=m; setTimeout(function(){ if(shareStatus) shareStatus.textContent=''; }, 3200); };
     shareBtn.addEventListener('click', function(){
       var text='Хроника 2026 союза ROZ[grom] — 87 кадров, сходки, победы и мемы года';
@@ -998,24 +1021,17 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
 </script>
 <script>
 (function(){
-  var root=document.querySelector('.chron-memoir__wrap'); if(!root) return;
-  var btn=document.getElementById('memoir-more'), pill=document.getElementById('memoir-play'), audio=document.getElementById('memoir-audio');
-  function openFull(){ root.classList.add('is-open'); btn.textContent='Свернуть '+(String.fromCharCode(0x25B2)); btn.setAttribute('aria-expanded','true'); var f=document.getElementById('memoir-full'); if(f) f.removeAttribute('hidden'); }
-  function closeFull(){ root.classList.remove('is-open'); btn.textContent='Читать дальше '+(String.fromCharCode(0x25BE)); btn.setAttribute('aria-expanded','false'); var f=document.getElementById('memoir-full'); if(f) f.setAttribute('hidden',''); }
-  function toggleFull(){ root.classList.contains('is-open')?closeFull():openFull(); }
-  btn.addEventListener('click', toggleFull);
-  // failsafe: collapsed full block state matches DOM attribute (old CDN nodes too)
-  (function(){ var f=document.getElementById('memoir-full'); if(!f) return; if(root.classList.contains('is-open')){ if(f.hasAttribute('hidden')) f.removeAttribute('hidden'); } else { if(!f.hasAttribute('hidden')) f.setAttribute('hidden',''); } })();
-
-  btn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleFull(); } });
-  if(pill){
-    pill.addEventListener('click', function(e){
-      e.preventDefault();
-      if(!root.classList.contains('is-open')) openFull();
-      if(audio){ var pr; try{ pr=audio.play(); if(pr&&pr.then){ pr.then(function(){},function(){}); } }catch(err){} }
-    });
+  var wrap=document.querySelector('.chron-memoir__wrap'), btn=document.getElementById('memoir-more'), full=document.getElementById('memoir-full');
+  if(!wrap||!btn||!full) return;
+  function setOpen(open){
+    wrap.classList.toggle('is-open', open);
+    if(open){ full.removeAttribute('hidden'); } else { full.setAttribute('hidden',''); }
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.innerHTML=(open?'Свернуть':'Читать дальше')+' <span aria-hidden="true">'+(open?'▴':'▾')+'</span>';
   }
-  var hash=location.hash; if(hash==='#memoir'){ try{ document.getElementById('memoir').scrollIntoView({behavior:'smooth',block:'start'}); }catch(err){} }
+  btn.addEventListener('click', function(){ setOpen(full.hasAttribute('hidden')); });
+  setOpen(wrap.classList.contains('is-open') && !full.hasAttribute('hidden'));
+  if(location.hash==='#memoir'){ try{ document.getElementById('memoir').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
 })();
 </script>
 </body>
