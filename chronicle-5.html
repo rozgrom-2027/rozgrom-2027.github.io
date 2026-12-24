@@ -374,7 +374,7 @@
   @media (max-width:640px){.music-toggle{right:10px;bottom:10px;padding:7px;gap:0}.music-toggle .music-label{display:none}}
   /* ===== география сходок ===== */
   .chron-map-wrap{position:relative;margin:10px 0 18px}
-  .chron-map{width:100%;height:auto;display:block;border-radius:16px;background:linear-gradient(160deg,rgba(10,24,44,.6),rgba(5,14,30,.78));border:1px solid rgba(255,214,120,.28);overflow:hidden;touch-action:manipulation}
+  .chron-map-svg{width:100%;height:auto;display:block;border-radius:16px;background:linear-gradient(160deg,rgba(10,24,44,.6),rgba(5,14,30,.78));border:1px solid rgba(255,214,120,.28);overflow:hidden;touch-action:manipulation}
   .chron-map__dot{cursor:pointer}
   .chron-map__dot:hover circle{filter:brightness(1.12)}
   .chron-map__dot:focus-visible circle{outline:2px solid #ffd98a;outline-offset:3px}
@@ -625,14 +625,14 @@
 
   <div class="chron-divider" aria-hidden="true">✦ ✦ ✦</div>
 
-  <section class="chron-section chron-map" id="chron-map" aria-labelledby="chron-map-title">
+  <section class="chron-section chron-geography" id="chron-map" aria-labelledby="chron-map-title">
   <div class="chron-head">
     <div class="chron-eyebrow" data-t="map-eyebrow">География года</div>
     <h2 class="chron-h2" id="chron-map-title">Три города и одна семья</h2>
     <p class="chron-lead">Москва, Иваново и Великий Новгород — точки, где мы вживую обнялись. Тап по точке — кратко.</p>
   </div>
   <div class="chron-map-wrap">
-    <svg class="chron-map" viewBox="0 0 760 300" role="img" aria-label="Карта сходок: Москва, Иваново, Великий Новгород, Санкт-Петербург" preserveAspectRatio="xMidYMid meet">
+    <svg class="chron-map-svg" viewBox="0 0 760 300" role="img" aria-label="Карта сходок: Москва, Иваново, Великий Новгород, Санкт-Петербург" preserveAspectRatio="xMidYMid meet">
       <polyline class="chron-map__route" points="112,158 286,176 346,112 448,134" fill="none" stroke="rgba(255,214,120,.30)" stroke-width="3" stroke-dasharray="8 7"/>
       <g class="chron-map__dot" data-city="Москва" data-sub="ВДНХ · зоопарк · Екатерининский парк" tabindex="0" role="button" aria-label="Москва: первая сходка на винном фестивале">
         <circle cx="112" cy="158" r="9" fill="#ffd98a" stroke="#fff4d6" stroke-width="2"/>
