@@ -1206,5 +1206,31 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
 })();
 
 })();
+
+<script>
+/* ===== карта сходок: попап (наведение/тап) ===== */
+(function(){
+  var wrap=document.querySelector('.chron-map-wrap');
+  var pop=document.getElementById('chron-map-pop');
+  if(!wrap||!pop) return;
+  var dots=[].slice.call(wrap.querySelectorAll('.chron-map__dot'));
+  function show(c){
+    pop.innerHTML='<b>'+c.getAttribute('data-city')+'</b> — '+(c.getAttribute('data-sub')||'');
+    pop.hidden=false; void pop.offsetWidth; pop.classList.add('show');
+    wrap.dataset.mapOpen=c.getAttribute('data-city');
+  }
+  function hide(){ pop.classList.remove('show'); delete wrap.dataset.mapOpen; setTimeout(function(){ pop.hidden=true; pop.innerHTML=''; },260); }
+  dots.forEach(function(d){
+    d.addEventListener('mouseenter',function(){ show(d); });
+    d.addEventListener('mouseleave',function(){ if(!wrap.matches(':hover')) hide(); });
+    d.addEventListener('click',function(e){ e.stopPropagation(); if(wrap.dataset.mapOpen===d.getAttribute('data-city')){ hide(); } else { show(d); } });
+    d.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(d); } });
+  });
+  document.addEventListener('click',function(e){ if(!pop.hidden&&!e.target.closest('.chron-map__pop')&&!e.target.closest('.chron-map__dot')) hide(); });
+  pop.addEventListener('click',function(e){ if(e.target.closest('.ch-map__cls')){ e.stopPropagation(); hide(); } });
+  window.__chronMap={open:show,close:hide};
+})();
+</script>
+
 </script>
 </body>
