@@ -2766,5 +2766,11 @@ const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.
 })();
 </script>
 
+
+<script>
+// MusicKeep: cross-page resume v1
+try{(function(){try{var a=document.getElementById('newyear-music');if(!a)return;if(window.__MusicKeepDone)return;window.__MusicKeepDone=1;var store=window.sessionStorage||{setItem:function(){},getItem:function(){return null;}};var K='nyMusicOn',KP='nyMusicPos';function playing(){try{return !(a.paused||a.ended);}catch(e){return false;}}function savePos(){try{store.setItem(K,playing()?'1':'0');if(!isNaN(a.currentTime))store.setItem(KP,String(a.currentTime));}catch(e){}}function resume(){try{if(store.getItem(K)!=='1')return;var p=parseFloat(store.getItem(KP)||'0');if(isNaN(p)||p<0)p=0;if(a.readyState>=1&&p>0&&p!==a.currentTime){try{a.currentTime=p;}catch(e2){}}if(a.paused){var pl=a.play();if(pl&&typeof pl.then==='function'){pl.then(function(){try{var b=document.getElementById('music-toggle');if(b)b.setAttribute('aria-label','Поставить музыку на паузу');}catch(e3){};}).catch(function(){});}}}catch(e){}}function kick(){try{if(store.getItem(K)!=='1')return;if(a.paused){var p=parseFloat(store.getItem(KP)||'0');if(!isNaN(p)&&p>0&&a.readyState>=1){try{a.currentTime=p;}catch(e){}}a.play().catch(function(){});}}catch(e){}}if(document.addEventListener){document.addEventListener('pointerdown',kick,{once:true,passive:true});document.addEventListener('keydown',kick,{once:true,passive:true});document.addEventListener('visibilitychange',function(){try{if(document.hidden){savePos();return;}if(a&&a.volume<0.55&&(!a.dataset||a.dataset.mutedBy!=='clip')){try{a.volume=0.55;}catch(e){}}resume();}catch(e){}});window.addEventListener('pageshow',resume);window.addEventListener('pagehide',savePos);}try{a.addEventListener('timeupdate',function(){try{if(!a.paused){store.setItem(KP,String(a.currentTime));if(playing())store.setItem(K,'1');}}catch(e){}},{passive:true});}catch(e){}setTimeout(function(){try{resume();}catch(e){}},1200);}catch(e){}})();
+}catch(e){}
+</script>
 </body>
 </html>
