@@ -2495,11 +2495,26 @@ fin.innerHTML+=html+'</ul>'
   }
   var tgs=document.querySelectorAll('[data-ny="snowman"],[data-ny="tree"]');
   if(!tgs.length) return;
-  tgs.forEach(function(el){ el.style.cursor='pointer'; el.addEventListener('click', function(e){
+  tgs.forEach(function(el){ el.style.cursor='pointer'; });
+  // клик по снеговику/ёлке работает даже если клик ловит прозрачный контейнер над декором:
+  // попадание считаем по координатам pointerdown (геометрия галиции), а не по event.target
+  document.addEventListener('pointerdown', function(e){
+    var x=e.clientX, y=e.clientY, hit=false;
+    tgs.forEach(function(el){ var r=el.getBoundingClientRect();
+      if(x>=r.left-6&&x<=r.right+6&&y>=r.top-6&&y<=r.bottom+6) hit=true; });
+    if(!hit) return;
     var phrase=say[Math.floor(Math.random()*say.length)];
     tip(phrase);
     try{ if(window.launchSalut) window.launchSalut(); }catch(err){}
-    try{ if(e.stopPropagation) e.stopPropagation(); }catch(e2){}
+    try{ e.preventDefault(); e.stopPropagation(); }catch(e2){}
+  }, {capture:true});
+  // на случай прямого клика по самому элементу
+  tgs.forEach(function(el){ el.addEventListener('click', function(e){
+    if(e.defaultPrevented) return;
+    var phrase=say[Math.floor(Math.random()*say.length)];
+    tip(phrase);
+    try{ if(window.launchSalut) window.launchSalut(); }catch(err){}
+    try{ e.stopPropagation(); }catch(e2){}
   }); });
 })();
 </script>
