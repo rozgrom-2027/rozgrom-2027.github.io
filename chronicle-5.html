@@ -372,6 +372,19 @@
   .music-toggle.playing .music-icon{animation:musicPulse 1.2s ease-in-out infinite}
   @keyframes musicPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(240,196,84,.5)}50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(240,196,84,0)}}
   @media (max-width:640px){.music-toggle{right:10px;bottom:10px;padding:7px;gap:0}.music-toggle .music-label{display:none}}
+  /* ===== география сходок ===== */
+  .chron-map-wrap{position:relative;margin:10px 0 18px}
+  .chron-map{width:100%;height:auto;display:block;border-radius:16px;background:linear-gradient(160deg,rgba(10,24,44,.6),rgba(5,14,30,.78));border:1px solid rgba(255,214,120,.28);overflow:hidden;touch-action:manipulation}
+  .chron-map__dot{cursor:pointer}
+  .chron-map__dot:hover circle{filter:brightness(1.12)}
+  .chron-map__dot:focus-visible circle{outline:2px solid #ffd98a;outline-offset:3px}
+  .chron-map__pop{position:absolute;top:10px;left:10px;max-width:min(260px,80%);padding:9px 14px;border-radius:14px;background:rgba(8,20,40,.94);border:1px solid rgba(255,214,120,.45);color:#f3ead9;font-size:12.5px;line-height:1.46;box-shadow:0 12px 30px rgba(0,0,0,.55);z-index:6;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s;white-space:normal}
+  .chron-map__pop.show{opacity:1;transform:translateY(0);pointer-events:auto}
+  .chron-map__pop b{color:#ffd98a}
+  .chron-map__pop .ch-map__cls{display:inline-block;margin-left:8px;cursor:pointer;color:#ffe08a;font-size:14px}
+  .chron-map__note{color:rgba(243,234,217,.72);font-size:12.5px;line-height:1.5;margin:8px 6px 2px;text-wrap:pretty}
+  @media (max-width:640px){.chron-map-wrap{margin:6px 0 14px}.chron-map__pop{left:6px;right:6px;max-width:calc(100vw - 24px);font-size:12px}.chron-map__note{font-size:12px}}
+  .chron-map__pop b{color:#ffd98a}
 </style>
 </head>
 <body>
@@ -473,7 +486,7 @@
           <span class="chron-tl__when">Москва</span>
           <h3>Вторая большая сходка</h3>
           <p>ВДНХ и фонтаны, прогулки до ночи, фотобудка, чёртово колесо и большие столы, за которыми не хотелось расходиться. Москва, мы приехали!</p>
-          <div class="chron-tl__links"><a class="chron-chip" href="#meet">52 кадра сходки →</a><a class="chron-chip" href="#memoir">🎙️ Воспоминание →</a></div>
+          <div class="chron-tl__links"><a class="chron-chip" href="#meet" data-t="meet">52 кадра сходки →</a><a class="chron-chip" href="#memoir">🎙️ Воспоминание →</a></div>
         </div>
       </li>
       <li class="chron-tl__item">
@@ -584,7 +597,7 @@
 
   <section class="chron-section" id="heroes" aria-labelledby="heroes-title">
     <div class="chron-head">
-      <div class="chron-eyebrow">Глава I · 24 кадра</div>
+      <div class="chron-eyebrow">Глава I · <span data-t="heroes">24</span> кадра</div>
       <h2 class="chron-h2" id="heroes-title">Герои в жизни</h2>
       <p class="chron-lead">За каждым ником — живой человек. Вот они: с улыбками, собаками, тюльпанами, велосипедами и заслуженным отдыхом от рестартов.</p>
     </div>
@@ -595,7 +608,7 @@
 
   <section class="chron-section" id="game" aria-labelledby="game-title">
     <div class="chron-head">
-      <div class="chron-eyebrow">Глава II · 10 кадров</div>
+      <div class="chron-eyebrow">Глава II · <span data-t="game">10</span> кадров</div>
       <h2 class="chron-h2" id="game-title">Будни союза: рестарты, победы и мемы</h2>
       <p class="chron-lead">Клады с утра, арена, резервуар, «креееп/сбивай» и вечное «ну почти получилось». Скрины, которые лучше любого дневника напомнят, как это было.</p>
       <div class="chron-quotes" aria-label="Фразы года">
@@ -612,9 +625,39 @@
 
   <div class="chron-divider" aria-hidden="true">✦ ✦ ✦</div>
 
-  <section class="chron-section" id="meet" aria-labelledby="meet-title">
+  <section class="chron-section chron-map" id="chron-map" aria-labelledby="chron-map-title">
+  <div class="chron-head">
+    <div class="chron-eyebrow" data-t="map-eyebrow">География года</div>
+    <h2 class="chron-h2" id="chron-map-title">Три города и одна семья</h2>
+    <p class="chron-lead">Москва, Иваново и Великий Новгород — точки, где мы вживую обнялись. Тап по точке — кратко.</p>
+  </div>
+  <div class="chron-map-wrap">
+    <svg class="chron-map" viewBox="0 0 760 300" role="img" aria-label="Карта сходок: Москва, Иваново, Великий Новгород, Санкт-Петербург" preserveAspectRatio="xMidYMid meet">
+      <polyline class="chron-map__route" points="112,158 286,176 346,112 448,134" fill="none" stroke="rgba(255,214,120,.30)" stroke-width="3" stroke-dasharray="8 7"/>
+      <g class="chron-map__dot" data-city="Москва" data-sub="ВДНХ · зоопарк · Екатерининский парк" tabindex="0" role="button" aria-label="Москва: первая сходка на винном фестивале">
+        <circle cx="112" cy="158" r="9" fill="#ffd98a" stroke="#fff4d6" stroke-width="2"/>
+        <text x="112" y="158" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#1d1406">М</text>
+      </g>
+      <g class="chron-map__dot" data-city="Иваново" data-sub="дача Маши · шашлыки · «дачный стайл»" tabindex="0" role="button" aria-label="Иваново: в гостях у Маши">
+        <circle cx="286" cy="176" r="9" fill="#7fe3ff" stroke="#bee6ff" stroke-width="2"/>
+        <text x="286" y="176" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#12334f">И</text>
+      </g>
+      <g class="chron-map__dot" data-city="Великий Новгород" data-sub="Пете на вокзал · «билеты сгорели, и что?»" tabindex="0" role="button" aria-label="Великий Новгород: поездка к Полли">
+        <circle cx="346" cy="112" r="9" fill="#b6a4ff" stroke="#e3d9ff" stroke-width="2"/>
+        <text x="346" y="112" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#24154d">В</text>
+      </g>
+      <g class="chron-map__dot" data-city="Санкт-Петербург" data-sub="фотобудка · на полчаса «по пути» · вся Питер слышал" tabindex="0" role="button" aria-label="Санкт-Петербург: фотобудка">
+        <circle cx="448" cy="134" r="9" fill="#9ff0c4" stroke="#d9f2e2" stroke-width="2"/>
+        <text x="448" y="134" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="700" fill="#123b26">П</text>
+      </g>
+    </svg>
+    <div class="chron-map__pop" id="chron-map-pop" role="status" aria-live="polite" hidden></div>
+  </div>
+  <p class="chron-map__note">Как в письме Мав: «поездки в Иваново и Великий Новгород — уже история. И это только начало».</p>
+</section>
+<section class="chron-section" id="meet" aria-labelledby="meet-title">
     <div class="chron-head">
-      <div class="chron-eyebrow">Глава III · 52 кадра</div>
+      <div class="chron-eyebrow">Глава III · <span data-t="meet">52</span> кадра</div>
       <h2 class="chron-h2" id="meet-title">Сходка союза: как мы встретились</h2>
       <p class="chron-lead">Первая сходка на винном фестивале — легенда. Вторая большая — в Москве. Поездки в Иваново и Великий Новгород. Всё это — про нас.</p>
     </div>
@@ -676,6 +719,8 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
     game: {list: PHOTOS.game, title: 'Будни союза'},
     meet: {list: PHOTOS.meet, title: 'Сходка союза'}
   };
+  var TOTALS={heroes:GROUPS.heroes.list.length,game:GROUPS.game.list.length,meet:GROUPS.meet.list.length,all:GROUPS.heroes.list.length+GROUPS.game.list.length+GROUPS.meet.list.length};
+
   var reduced=false; try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
 
   /* ---------- снег ---------- */
@@ -789,6 +834,8 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
   /* свайпы */
   var tsx=0, tsy=0;
   lb.addEventListener('touchstart', function(e){ if(e.touches.length===1){ tsx=e.touches[0].clientX; tsy=e.touches[0].clientY; } }, {passive:true});
+  lb.addEventListener('pointerdown', function(e){ if(e.pointerType==='mouse'){ tsx=e.clientX; tsy=e.clientY; } }, {passive:true});
+  lb.addEventListener('pointerup', function(e){ if(e.pointerType!=='mouse') return; if(!lb.hidden){ var dx=e.clientX-tsx; var adx=Math.abs(dx); var dy=Math.abs(e.clientY-tsy); if(adx>50 && dy<adx){ e.preventDefault(); stepLb(dx>0?-1:1); } } }, {passive:false});
   lb.addEventListener('touchend', function(e){
     if(!e.changedTouches || !e.changedTouches.length) return;
     var dx=e.changedTouches[0].clientX-tsx, dy=e.changedTouches[0].clientY-tsy;
@@ -867,7 +914,7 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
     photoSegs('heroes', 1.55);
     cardSeg(2.6,'Глава II · 10 кадров','Игра и мемы','Рестарты, победы и «так и было задумано»');
     photoSegs('game', 1.75);
-    cardSeg(2.6,'Глава III · 52 кадра','Сходка союза','Как мы встретились');
+    cardSeg(2.6,'Глава III · '+TOTALS.meet+' кадра','Сходка союза','Как мы встретились');
     photoSegs('meet', 1.55);
     cardSeg(6.0,'С Новым 2027 годом!','РОЗ, мы — семья','Спасибо за этот год каждому из нас');
     var TOTAL=t;
@@ -1130,7 +1177,34 @@ const PHOTOS = {"heroes":[{"id":"h01","w":398,"h":605,"fw":398,"fh":605,"cap":"I
       document.addEventListener('pointerdown',fn,true); document.addEventListener('keydown',fn,true); document.addEventListener('touchstart',fn,true);
     }); }
   }
+
+
+/* ===== один источник чисел (TOTALS) ===== */
+(function(){
+  var T=(typeof TOTALS==='object'&&TOTALS)?TOTALS:null; if(!T) return;
+  function setNum(sel, fn){ var el=document.querySelector(sel); if(!el) return; try{ var v=fn(T); if(v!=null){ var b=el.querySelector('b'); if(b) b.textContent=String(v); else el.innerHTML=el.innerHTML.replace(/\d+(?=\s*кадра?)/, String(v)); } }catch(e){} }
+  setNum('button[data-t="all"]', function(t){ return t.all; });
+  var mk=document.querySelector('a.chron-chip[data-t="meet"]'); if(mk){ mk.childNodes[0].nodeValue = T.meet+' кадра сходки →'; }
+  var eb=document.querySelector('.chron-section.chron-map'); var ey=document.querySelector('.chron-eyebrow[data-t="map-eyebrow"]'); if(ey) void 0;
+  var me=document.querySelector('#meet .chron-eyebrow'); if(me){ var n=me.querySelector('[data-t="meet"]'); if(n) n.textContent=T.meet; else me.innerHTML=me.innerHTML.replace(/\d+/, String(T.meet)); }
+  var mhg=document.querySelector('#heroes .chron-eyebrow'); if(mhg){ var n2=mhg.querySelector('[data-t="heroes"]'); if(n2) n2.textContent=T.heroes; else mhg.innerHTML=mhg.innerHTML.replace(/\d+/, String(T.heroes)); }
+  var mg=document.querySelector('#game .chron-eyebrow'); if(mg){ var n3=mg.querySelector('[data-t="game"]'); if(n3) n3.textContent=T.game; else mg.innerHTML=mg.innerHTML.replace(/\d+/, String(T.game)); }
+})();
+
+
+
+/* ===== один источник чисел (TOTALS) ===== */
+(function(){
+  var T=(typeof TOTALS==='object'&&TOTALS)?TOTALS:null; if(!T) return;
+  function setNum(sel, fn){ var el=document.querySelector(sel); if(!el) return; try{ var v=fn(T); if(v!=null){ var b=el.querySelector('b'); if(b) b.textContent=String(v); else el.innerHTML=el.innerHTML.replace(/\d+(?=\s*кадра?)/, String(v)); } }catch(e){} }
+  setNum('button[data-t="all"]', function(t){ return t.all; });
+  var mk=document.querySelector('a.chron-chip[data-t="meet"]'); if(mk){ mk.childNodes[0].nodeValue = T.meet+' кадра сходки →'; }
+  var eb=document.querySelector('.chron-section.chron-map'); var ey=document.querySelector('.chron-eyebrow[data-t="map-eyebrow"]'); if(ey) void 0;
+  var me=document.querySelector('#meet .chron-eyebrow'); if(me){ var n=me.querySelector('[data-t="meet"]'); if(n) n.textContent=T.meet; else me.innerHTML=me.innerHTML.replace(/\d+/, String(T.meet)); }
+  var mhg=document.querySelector('#heroes .chron-eyebrow'); if(mhg){ var n2=mhg.querySelector('[data-t="heroes"]'); if(n2) n2.textContent=T.heroes; else mhg.innerHTML=mhg.innerHTML.replace(/\d+/, String(T.heroes)); }
+  var mg=document.querySelector('#game .chron-eyebrow'); if(mg){ var n3=mg.querySelector('[data-t="game"]'); if(n3) n3.textContent=T.game; else mg.innerHTML=mg.innerHTML.replace(/\d+/, String(T.game)); }
+})();
+
 })();
 </script>
 </body>
-</html>
