@@ -279,7 +279,7 @@ body.ny-choosing{overflow:hidden}
 body.ny-choosing #brand,
 body.ny-choosing .ny-page,
 body.ny-choosing .ny-modebar{display:none!important}
-  body.ny-choosing .music-toggle{display:flex!important;right:14px;bottom:auto;top:12px;z-index:9999}
+  body.ny-choosing .music-toggle{display:flex!important;right:max(14px,env(safe-area-inset-right));bottom:auto;top:12px;z-index:50}
 .ny-choose{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;
   padding:22px 16px;overflow-y:auto;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#eef3fb}
 .ny-choose[hidden]{display:none!important}
@@ -569,6 +569,34 @@ body.ny-choosing .ny-modebar{display:none!important}
   .ny-stat{display:inline-flex;align-items:baseline;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,214,120,.28);background:linear-gradient(180deg,rgba(16,44,66,.72),rgba(10,26,54,.78));color:#e8eef8;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 6px 18px rgba(2,8,22,.28),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .ny-stats__label{flex-basis:100%;text-align:center;font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;font-weight:700;color:rgba(255,217,138,.82);margin:0 0 2px;text-shadow:0 1px 8px rgba(2,8,22,.5)}
   .ny-stat b{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;color:#ffd98a;text-shadow:0 0 12px rgba(255,196,84,.35)}
+
+  /* Хроника в цифрах — узкая строка перед баннером хроники */
+  .ny-nums-bar{display:flex;align-items:center;gap:10px;width:calc(100% - 20px);max-width:960px;margin:0 auto 14px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,214,120,.28);background:linear-gradient(180deg,rgba(16,44,66,.72),rgba(10,26,54,.78));color:#e8eef8;font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;position:relative;z-index:4}
+  .ny-nums-bar::-webkit-scrollbar{height:6px}
+  .ny-nums-bar::-webkit-scrollbar-thumb{background:rgba(255,214,120,.42);border-radius:999px}
+  .ny-nums-bar__label{flex:0 0 auto;color:rgba(255,217,138,.82);font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;white-space:nowrap;text-shadow:0 1px 8px rgba(2,8,22,.5)}
+  .ny-nums-bar__row{display:inline-flex;align-items:baseline;gap:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ny-nums-bar__row b{font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:700;color:#ffd98a;text-shadow:0 0 12px rgba(255,196,84,.35)}
+  @media (max-width:640px){.ny-nums-bar{font-size:12px;gap:8px;padding:8px 12px}.ny-nums-bar__row b{font-size:14px}}
+/* География союза: карта-нить золота, точки-города, чипы */
+.ny-geo{position:relative;width:calc(100% - 20px);max-width:960px;margin:0 auto 14px;padding:16px 12px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--bg1),var(--card));border:1px solid rgba(255,214,120,.3);box-shadow:0 10px 30px rgba(2,8,22,.45),inset 0 1px 0 rgba(255,255,255,.06);z-index:4}
+.ny-geo__title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(19px,2.4vw,25px);color:#fff;line-height:1.15;text-shadow:0 2px 12px rgba(240,196,84,.35);white-space:nowrap}
+.ny-geo__title::after{content:"";display:block;width:46px;height:2px;margin-top:7px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(240,196,84,.55)}
+.ny-geo-sub{margin:8px 0 12px;font-size:12px;font-weight:600;letter-spacing:.4px;color:rgba(168,236,212,.82)}
+.ny-geo-map{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(10,28,52,.7),rgba(6,18,38,.86));border:1px solid rgba(255,214,120,.22)}
+.ny-geo-map__svg{display:block;width:100%;height:auto}
+.geo-tip{position:absolute;left:0;top:0;min-width:96px;max-width:176px;padding:5px 9px;border-radius:8px;font-size:12px;line-height:1.3;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(2,8,22,.6);background:linear-gradient(160deg,rgba(255,214,120,.92),rgba(240,196,84,.78));border:1px solid rgba(255,214,120,.5);box-shadow:0 4px 14px rgba(2,8,22,.4);pointer-events:none;opacity:0;transform:translate(10px,-50%);transition:opacity .18s ease;z-index:6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geo-tip.is-on{opacity:1}
+.ny-geo-picked{min-height:18px;margin:8px 0 10px;font-size:12px;font-weight:600;color:rgba(168,236,212,.9);letter-spacing:.3px}
+.ny-geo-list{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:6px 0 4px;padding:0}
+.ny-geo-chip{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;font-size:13px;line-height:1.3;font-weight:600;color:var(--fur);background:rgba(28,42,71,.55);border:1px solid rgba(255,214,120,.24);cursor:pointer;transition:transform .18s ease,text-shadow .18s ease,box-shadow .18s ease}
+.ny-geo-chip::before{content:"";flex:0 0 auto;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(240,196,84,.55)}
+.ny-geo-chip.geo-hot{text-decoration:underline;text-decoration-color:rgba(240,196,84,.6);text-shadow:0 0 9px var(--gold);box-shadow:0 0 0 1px rgba(240,196,84,.45),inset 0 0 8px rgba(240,196,84,.18);transform:scale(1.06)}
+.geo-dot{transition:transform .22s ease,opacity .22s ease,filter .22s ease;cursor:pointer;animation:geo-pulse 3.6s ease-in-out infinite}
+.geo-dot.geo-hot{transform:scale(1.35);filter:drop-shadow(0 0 4px var(--gold)) drop-shadow(0 0 9px rgba(240,196,84,.55));opacity:1}
+@keyframes geo-pulse{0%,100%{opacity:1}50%{opacity:.42}}
+@media (prefers-reduced-motion:reduce){.geo-dot{animation:none}.ny-geo-chip,.geo-dot{transition:none}}
+@media (max-width:640px){.ny-geo{padding:14px 10px;margin-bottom:12px}.ny-geo-sub{font-size:11px;margin-bottom:10px}.ny-geo-map{border-radius:10px}.ny-geo-list{gap:6px}.ny-geo-chip{padding:5px 9px;font-size:12px}.geo-tip{max-width:140px;font-size:11px}}
   /* Поиск «Найди себя» */
   .ny-search{display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:700px;margin:0 auto 16px;padding:8px 12px;border-radius:999px;position:relative;z-index:5;
     background:linear-gradient(180deg,rgba(10,28,52,.86),rgba(7,20,40,.9));border:1px solid rgba(255,214,120,.38);
@@ -812,6 +840,7 @@ body.ny-choosing .ny-modebar{display:none!important}
   .ny-wish__sticker{position:absolute;left:-8px;top:-10px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;font-size:14px;line-height:1;pointer-events:none;z-index:2;
     background:radial-gradient(circle at 35% 30%,#16345a,#0a1a33);border:1px solid rgba(255,214,120,.55);box-shadow:0 4px 10px rgba(0,0,0,.35);transform:rotate(var(--sticker-rot,-8deg))}
   .ny-wish__text{position:relative;margin:0;font-family:'Segoe UI',system-ui,-apple-system,'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;font-size:15px;line-height:1.58;color:#f3ead9;white-space:pre-line;overflow-wrap:break-word;text-wrap:pretty}
+  .wish-note{white-space:pre-line}
   .ny-wish--long .ny-wish__text{font-size:14.5px;line-height:1.6}
   .ny-wish__emoji{display:inline-block;width:1.18em;height:1.18em;vertical-align:-0.2em;margin:0 1px;pointer-events:none}
   .ny-wish__author{position:relative;display:flex;align-items:center;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,214,120,.16)}
@@ -926,6 +955,16 @@ body.ny-choosing .ny-modebar{display:none!important}
 </head>
 <body class="ny-choosing">
 
+<!-- МУЗЫКА -->
+<button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Включить музыку">
+  <span class="music-icon" aria-hidden="true">♪</span>
+  <span class="music-label">Включить музыку</span>
+</button>
+
+<audio id="newyear-music" loop preload="auto">
+  <source src="chronicle/clip-music.m4a" type="audio/mp4">
+</audio>
+
 <div class="ny-stage" aria-hidden="true">
 <svg class="ny-aurora" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><filter id="nyAurBlur" x="-15%" y="-30%" width="130%" height="160%"><feGaussianBlur stdDeviation="36"/></filter></defs><g class="ny-aurora__g" filter="url(#nyAurBlur)" fill="none" stroke-linecap="round"><path d="M-120,250 C160,110 360,300 660,190 C920,100 1160,240 1560,110" stroke="#2fe3a4" stroke-width="86" opacity=".34"/><path d="M-80,390 C220,250 500,410 800,290 C1080,185 1260,320 1560,210" stroke="#3d7bf0" stroke-width="92" opacity=".28"/><path d="M120,150 C340,60 520,200 760,120 C940,60 1100,150 1320,80" stroke="#8b5cf6" stroke-width="54" opacity=".22"/><path d="M280,440 C480,380 640,470 880,400" stroke="#ffd27a" stroke-width="40" opacity=".14"/></g></svg>
 <svg class="ny-stars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" focusable="false"><g class="ny-tw-a"><circle cx="877.09" cy="324.02" r="0.8" fill="#fff4d6" opacity="0.95"/><circle cx="1411.21" cy="287.46" r="1.1" fill="#ffffff" opacity="0.45"/><circle cx="69.39" cy="107.26" r="0.7" fill="#fff4d6" opacity="0.51"/><circle cx="159.41" cy="190.02" r="1.0" fill="#ffe9b0" opacity="0.94"/><circle cx="240.72" cy="125.29" r="0.7" fill="#fff4d6" opacity="0.36"/><circle cx="1420.49" cy="265.34" r="2.0" fill="#cfe0ff" opacity="0.91"/><circle cx="665.39" cy="50.38" r="1.2" fill="#ffffff" opacity="0.43"/><circle cx="691.76" cy="172.63" r="1.2" fill="#fff4d6" opacity="0.93"/><circle cx="885.94" cy="354.42" r="1.2" fill="#d9e6ff" opacity="0.41"/><circle cx="425.96" cy="321" r="1.0" fill="#ffffff" opacity="0.47"/><circle cx="1050.72" cy="366.42" r="1.1" fill="#ffffff" opacity="0.79"/><circle cx="89" cy="133.94" r="1.7" fill="#cfe0ff" opacity="0.42"/><circle cx="372.94" cy="339.65" r="0.7" fill="#ffffff" opacity="0.94"/><circle cx="686.07" cy="51.47" r="1.7" fill="#ffffff" opacity="0.74"/><circle cx="445.77" cy="357.6" r="1.2" fill="#d9e6ff" opacity="0.43"/><circle cx="1160.53" cy="309.88" r="1.7" fill="#ffffff" opacity="0.53"/><circle cx="429.46" cy="39.77" r="1.2" fill="#ffe9b0" opacity="0.51"/><circle cx="218.06" cy="221.45" r="0.7" fill="#ffffff" opacity="0.75"/><circle cx="482.87" cy="466.27" r="1.1" fill="#ffe9b0" opacity="0.90"/><circle cx="747.82" cy="62.46" r="1.1" fill="#cfe0ff" opacity="0.41"/><circle cx="280" cy="165.67" r="1.2" fill="#ffffff" opacity="0.78"/><circle cx="1098.76" cy="194.81" r="2.0" fill="#d9e6ff" opacity="0.42"/><circle cx="950.38" cy="334.84" r="1.2" fill="#ffe9b0" opacity="0.94"/><circle cx="1042.19" cy="310.07" r="1.7" fill="#ffffff" opacity="0.73"/><circle cx="908.7" cy="312.61" r="0.7" fill="#fff4d6" opacity="0.83"/><circle cx="817.87" cy="312.19" r="1.0" fill="#fff4d6" opacity="0.47"/><circle cx="1069.93" cy="281.79" r="0.9" fill="#ffffff" opacity="0.84"/><circle cx="925.51" cy="452.92" r="1.0" fill="#ffffff" opacity="0.42"/><circle cx="665.7" cy="236.14" r="1.0" fill="#d9e6ff" opacity="0.44"/><circle cx="431.34" cy="16.41" r="1.0" fill="#ffffff" opacity="0.88"/><circle cx="725" cy="186.17" r="1.2" fill="#d9e6ff" opacity="0.83"/><circle cx="530.16" cy="587.27" r="2.0" fill="#ffe9b0" opacity="0.67"/><circle cx="708.78" cy="129.21" r="1.7" fill="#ffe9b0" opacity="0.37"/><circle cx="1380.55" cy="312.04" r="2.0" fill="#ffe9b0" opacity="0.38"/><circle cx="380.94" cy="189.53" r="1.7" fill="#ffffff" opacity="0.93"/><circle cx="17.97" cy="507.13" r="1.0" fill="#ffffff" opacity="0.67"/><circle cx="151.98" cy="472.41" r="1.2" fill="#ffffff" opacity="0.54"/><circle cx="803.18" cy="163.35" r="1.4" fill="#ffffff" opacity="0.72"/><circle cx="1055.89" cy="251.65" r="1.2" fill="#d9e6ff" opacity="0.67"/><circle cx="1305.52" cy="169.14" r="1.4" fill="#ffffff" opacity="0.80"/><circle cx="1420.51" cy="367.81" r="1.0" fill="#fff4d6" opacity="0.46"/><circle cx="1416.1" cy="569.03" r="1.0" fill="#fff4d6" opacity="0.70"/><circle cx="987.31" cy="181.46" r="1.7" fill="#ffffff" opacity="0.44"/></g><g class="ny-tw-b"><circle cx="802.57" cy="140.49" r="1.2" fill="#d9e6ff" opacity="0.89"/><circle cx="96.87" cy="79.7" r="2.0" fill="#ffffff" opacity="0.49"/><circle cx="461.7" cy="281.31" r="0.7" fill="#d9e6ff" opacity="0.68"/><circle cx="759.34" cy="520.11" r="0.9" fill="#fff4d6" opacity="0.41"/><circle cx="1321.71" cy="62.12" r="0.9" fill="#cfe0ff" opacity="0.81"/><circle cx="991.49" cy="418.85" r="1.7" fill="#fff4d6" opacity="0.38"/><circle cx="1068.5" cy="120.37" r="0.7" fill="#cfe0ff" opacity="0.39"/><circle cx="429.47" cy="178.79" r="1.4" fill="#ffffff" opacity="0.49"/><circle cx="174.85" cy="375.6" r="0.8" fill="#d9e6ff" opacity="0.71"/><circle cx="995.04" cy="54.25" r="1.1" fill="#fff4d6" opacity="0.36"/><circle cx="167.66" cy="233.99" r="0.8" fill="#d9e6ff" opacity="0.49"/><circle cx="1107.28" cy="111.38" r="1.1" fill="#d9e6ff" opacity="0.91"/><circle cx="699.63" cy="420.91" r="0.8" fill="#d9e6ff" opacity="0.49"/><circle cx="812.32" cy="78.87" r="1.2" fill="#d9e6ff" opacity="0.56"/><circle cx="1389.45" cy="122.06" r="1.0" fill="#cfe0ff" opacity="0.76"/><circle cx="722.13" cy="428.01" r="0.7" fill="#cfe0ff" opacity="0.87"/><circle cx="149.42" cy="207.3" r="0.8" fill="#cfe0ff" opacity="0.88"/><circle cx="1072.97" cy="374.88" r="1.4" fill="#cfe0ff" opacity="0.36"/><circle cx="905.27" cy="222.57" r="1.1" fill="#ffe9b0" opacity="0.37"/><circle cx="663.25" cy="189.92" r="1.2" fill="#cfe0ff" opacity="0.72"/><circle cx="860.71" cy="266.06" r="0.7" fill="#ffffff" opacity="0.81"/><circle cx="1132.05" cy="176.69" r="2.0" fill="#ffffff" opacity="0.62"/><circle cx="1030.36" cy="398.41" r="0.8" fill="#ffe9b0" opacity="0.76"/><circle cx="1117.75" cy="175.62" r="1.0" fill="#cfe0ff" opacity="0.58"/><circle cx="1024.87" cy="351.44" r="0.9" fill="#fff4d6" opacity="0.63"/><circle cx="1414.84" cy="54.86" r="1.1" fill="#ffe9b0" opacity="0.65"/><circle cx="1313.57" cy="296.55" r="0.8" fill="#d9e6ff" opacity="0.55"/><circle cx="84.72" cy="364.34" r="0.8" fill="#ffffff" opacity="0.94"/><circle cx="110.87" cy="41.66" r="1.1" fill="#d9e6ff" opacity="0.92"/><circle cx="612.21" cy="40.22" r="0.9" fill="#d9e6ff" opacity="0.42"/><circle cx="624.9" cy="92.71" r="1.1" fill="#fff4d6" opacity="0.72"/><circle cx="1449.74" cy="15.66" r="0.9" fill="#ffffff" opacity="0.84"/><circle cx="1148.94" cy="116.71" r="0.8" fill="#ffffff" opacity="0.51"/><circle cx="236.17" cy="597.76" r="1.2" fill="#cfe0ff" opacity="0.79"/><circle cx="69.41" cy="263.54" r="1.2" fill="#ffffff" opacity="0.39"/><circle cx="1211.47" cy="385.25" r="2.0" fill="#cfe0ff" opacity="0.57"/><circle cx="1384.58" cy="397.18" r="2.0" fill="#d9e6ff" opacity="0.77"/><circle cx="1242.2" cy="12.66" r="1.1" fill="#ffe9b0" opacity="0.81"/><circle cx="838.61" cy="298.99" r="1.7" fill="#fff4d6" opacity="0.44"/><circle cx="1407.83" cy="236.76" r="1.1" fill="#ffe9b0" opacity="0.65"/><circle cx="336.66" cy="247.15" r="0.8" fill="#d9e6ff" opacity="0.50"/><circle cx="668.08" cy="512.79" r="1.4" fill="#ffffff" opacity="0.37"/><circle cx="295.97" cy="54.1" r="1.4" fill="#ffffff" opacity="0.38"/></g><g class="ny-tw-c"><circle cx="870.41" cy="328.09" r="1.1" fill="#ffffff" opacity="0.46"/><circle cx="1151.73" cy="21.66" r="1.1" fill="#ffe9b0" opacity="0.39"/><circle cx="1050.12" cy="467.43" r="0.8" fill="#ffffff" opacity="0.53"/><circle cx="1277" cy="216.6" r="0.9" fill="#ffffff" opacity="0.78"/><circle cx="437.13" cy="100.32" r="1.1" fill="#cfe0ff" opacity="0.89"/><circle cx="685.03" cy="35.7" r="0.9" fill="#ffffff" opacity="0.77"/><circle cx="303.85" cy="154.97" r="1.0" fill="#cfe0ff" opacity="0.81"/><circle cx="1347.37" cy="499.64" r="0.8" fill="#d9e6ff" opacity="0.64"/><circle cx="455.76" cy="306.55" r="1.0" fill="#ffffff" opacity="0.40"/><circle cx="1200.54" cy="16.35" r="0.8" fill="#fff4d6" opacity="0.63"/><circle cx="867.57" cy="400.27" r="1.0" fill="#ffffff" opacity="0.47"/><circle cx="779.41" cy="186.52" r="1.7" fill="#ffe9b0" opacity="0.46"/><circle cx="1122.92" cy="285.81" r="1.4" fill="#ffffff" opacity="0.84"/><circle cx="1078.03" cy="318.87" r="0.9" fill="#ffe9b0" opacity="0.48"/><circle cx="1194.83" cy="330.49" r="1.1" fill="#ffffff" opacity="0.86"/><circle cx="286.96" cy="214.18" r="1.7" fill="#ffffff" opacity="0.59"/><circle cx="237.45" cy="383.83" r="0.8" fill="#ffe9b0" opacity="0.41"/><circle cx="224.28" cy="208.72" r="1.2" fill="#ffffff" opacity="0.87"/><circle cx="368.28" cy="541.2" r="1.2" fill="#ffffff" opacity="0.48"/><circle cx="946.63" cy="192.29" r="0.7" fill="#d9e6ff" opacity="0.49"/><circle cx="360.98" cy="87.34" r="0.9" fill="#cfe0ff" opacity="0.46"/><circle cx="195.93" cy="89.3" r="0.8" fill="#ffffff" opacity="0.81"/><circle cx="1342.18" cy="61.91" r="0.9" fill="#d9e6ff" opacity="0.38"/><circle cx="518.58" cy="205.46" r="2.0" fill="#cfe0ff" opacity="0.87"/><circle cx="359" cy="350.07" r="0.7" fill="#cfe0ff" opacity="0.93"/><circle cx="1378.98" cy="164.16" r="0.9" fill="#fff4d6" opacity="0.45"/><circle cx="5.14" cy="53.76" r="0.9" fill="#ffffff" opacity="0.46"/><circle cx="37.92" cy="141.03" r="0.9" fill="#cfe0ff" opacity="0.64"/><circle cx="979.04" cy="7.51" r="1.7" fill="#ffffff" opacity="0.40"/><circle cx="846.07" cy="491.03" r="0.7" fill="#d9e6ff" opacity="0.91"/><circle cx="424.63" cy="520.46" r="0.9" fill="#ffe9b0" opacity="0.52"/><circle cx="1106.38" cy="214.9" r="2.0" fill="#ffffff" opacity="0.60"/><circle cx="181.43" cy="184.11" r="0.7" fill="#cfe0ff" opacity="0.56"/><circle cx="857.91" cy="97.78" r="1.1" fill="#ffffff" opacity="0.60"/><circle cx="610.91" cy="312.77" r="2.0" fill="#ffffff" opacity="0.84"/><circle cx="999.09" cy="474.09" r="1.4" fill="#cfe0ff" opacity="0.73"/><circle cx="1279.18" cy="455.9" r="1.4" fill="#fff4d6" opacity="0.55"/><circle cx="298.59" cy="8.8" r="1.0" fill="#ffe9b0" opacity="0.38"/><circle cx="736.69" cy="167.5" r="2.0" fill="#fff4d6" opacity="0.49"/><circle cx="11.17" cy="44.89" r="0.8" fill="#ffffff" opacity="0.65"/><circle cx="1396.78" cy="588.16" r="0.7" fill="#ffffff" opacity="0.91"/><circle cx="376.53" cy="296.03" r="1.0" fill="#fff4d6" opacity="0.40"/></g><g transform="translate(236,250)"><path class="ny-spark-star" style="animation-delay:-0.2s" d="M0,-9 L1.44,-1.44 L9,0 L1.44,1.44 L0,9 L-1.44,1.44 L-9,0 L-1.44,-1.44 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(470,64)"><path class="ny-spark-star" style="animation-delay:-0.2s" d="M0,-7.2 L1.15,-1.15 L7.2,0 L1.15,1.15 L0,7.2 L-1.15,1.15 L-7.2,0 L-1.15,-1.15 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(760,150)"><path class="ny-spark-star" style="animation-delay:-1.0s" d="M0,-9.9 L1.58,-1.58 L9.9,0 L1.58,1.58 L0,9.9 L-1.58,1.58 L-9.9,0 L-1.58,-1.58 Z" fill="#ffe9b0" opacity="0.9"/></g><g transform="translate(1050,74)"><path class="ny-spark-star" style="animation-delay:-1.2s" d="M0,-8.1 L1.3,-1.3 L8.1,0 L1.3,1.3 L0,8.1 L-1.3,1.3 L-8.1,0 L-1.3,-1.3 Z" fill="#ffe9b0" opacity="0.9"/></g><g transform="translate(1250,178)"><path class="ny-spark-star" style="animation-delay:-0.4s" d="M0,-9 L1.44,-1.44 L9,0 L1.44,1.44 L0,9 L-1.44,1.44 L-9,0 L-1.44,-1.44 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(1340,88)"><path class="ny-spark-star" style="animation-delay:-0.4s" d="M0,-6.3 L1.01,-1.01 L6.3,0 L1.01,1.01 L0,6.3 L-1.01,1.01 L-6.3,0 L-1.01,-1.01 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(640,236)"><path class="ny-spark-star" style="animation-delay:-2.8s" d="M0,-6.3 L1.01,-1.01 L6.3,0 L1.01,1.01 L0,6.3 L-1.01,1.01 L-6.3,0 L-1.01,-1.01 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(130,330)"><path class="ny-spark-star" style="animation-delay:-2.0s" d="M0,-7.2 L1.15,-1.15 L7.2,0 L1.15,1.15 L0,7.2 L-1.15,1.15 L-7.2,0 L-1.15,-1.15 Z" fill="#ffe9b0" opacity="0.9"/></g><g transform="translate(1120,330)"><path class="ny-spark-star" style="animation-delay:-3.0s" d="M0,-8.1 L1.3,-1.3 L8.1,0 L1.3,1.3 L0,8.1 L-1.3,1.3 L-8.1,0 L-1.3,-1.3 Z" fill="#ffe9b0" opacity="0.9"/></g><g transform="translate(860,40)"><path class="ny-spark-star" style="animation-delay:-2.0s" d="M0,-6.75 L1.08,-1.08 L6.75,0 L1.08,1.08 L0,6.75 L-1.08,1.08 L-6.75,0 L-1.08,-1.08 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(318,196)"><path class="ny-spark-star" style="animation-delay:-1.4s" d="M0,-5.4 L0.86,-0.86 L5.4,0 L0.86,0.86 L0,5.4 L-0.86,0.86 L-5.4,0 L-0.86,-0.86 Z" fill="#ffe9b0" opacity="0.9"/></g><g transform="translate(1392,330)"><path class="ny-spark-star" style="animation-delay:-1.4s" d="M0,-7.65 L1.22,-1.22 L7.65,0 L1.22,1.22 L0,7.65 L-1.22,1.22 L-7.65,0 L-1.22,-1.22 Z" fill="#ffffff" opacity="0.9"/></g><g transform="translate(540,330)"><path class="ny-spark-star" style="animation-delay:-1.0s" d="M0,-6.3 L1.01,-1.01 L6.3,0 L1.01,1.01 L0,6.3 L-1.01,1.01 L-6.3,0 L-1.01,-1.01 Z" fill="#ffffff" opacity="0.9"/></g></svg>
@@ -988,16 +1027,33 @@ body.ny-choosing .ny-modebar{display:none!important}
 </div>
 <div class="ny-stats" role="list" aria-label="Итоги года в цифрах">
   <span class="ny-stats__label" aria-hidden="true">Итоги года в цифрах</span>
-  <span class="ny-stat" role="listitem"><b>42</b> героя</span>
+  <span class="ny-stat" role="listitem"><b data-ny-num="heroes">42</b> героя</span>
   <span class="ny-stat" role="listitem"><b>6</b> званий</span>
-  <span class="ny-stat" role="listitem"><b>47</b> участников в составе</span>
+  <span class="ny-stat" role="listitem"><b data-ny-num="roster">47</b> участников в составе</span>
   <span class="ny-stat" role="listitem"><b>8</b> минут письма Мав</span>
   <span class="ny-stat" role="listitem"><b>1</b> новогодний фильм</span>
 </div>
+<div class="ny-nums-bar" id="ny-nums-bar">
+  <span class="ny-nums-bar__label" aria-hidden="true">Хроника в цифрах</span>
+  <span class="ny-nums-bar__row" id="ny-nums-row"></span>
+</div>
+<section class="ny-geo" id="ny-geo">
+  <h2 class="ny-geo__title">География союза</h2>
+  <p class="ny-geo-sub" id="geo-sub"></p>
+  <div class="ny-geo-map" id="ny-geo-map">
+    <svg class="ny-geo-map__svg" viewBox="0 0 100 62" role="img" aria-label="Города союза на силуэте России" xmlns="http://www.w3.org/2000/svg">
+      <path class="geo-land" d="M13.2,16.4 Q15,13.6 20.4,13.2 L27,12.6 Q33,12.2 38,13.2 L46.6,12.4 Q54,11.8 60.4,13.4 Q66,14.6 70.6,13.2 L78.4,14.2 Q84.6,15.2 89.6,18.6 L92.4,24.4 Q93.2,29.6 90.6,33.4 L85.4,37.6 Q82.6,41.4 83.6,45.2 L87.4,48.6 Q89.2,51.6 86.6,53 L82.4,51.6 Q78.6,50.2 73.4,50.6 L64.6,51.2 Q58.4,51.6 52.6,50.4 L45.6,49.2 Q40.6,48.4 36.2,49.6 L33.4,52.2 Q31.6,54 28.6,52.6 L24.6,49.4 Q22.2,47.4 20.4,49.2 L16.6,52.4 Q14.6,54.2 12.8,52 L11.6,47.4 Q10.8,44.2 11.6,40.4 L12.4,34.6 Q13,30.4 12.6,26.4 L12.9,21.6 Q13.1,18.8 13.2,16.4 Z M3.6,15.2 Q4.4,14 5.6,14.4 L6.6,15.8 Q7.2,17 6.4,18 L5.2,18.4 Q4.2,18.6 3.6,17.6 Z" fill="var(--bg2)" stroke="var(--gold)" stroke-width="1.2" stroke-linejoin="round"/>
+      <g id="geo-dots"></g>
+    </svg>
+    <div class="geo-tip" id="geo-tip" role="status" aria-live="polite" aria-hidden="true"></div>
+  </div>
+  <p class="ny-geo-picked" id="geo-picked" role="status" aria-live="polite"></p>
+  <ul class="ny-geo-list" id="geo-list"></ul>
+</section>
 <a class="film-cta" id="film-cta" href="motion.html" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="ny-film-modal">
   <span class="film-cta__icon" aria-hidden="true">🎬</span>
   <span class="film-cta__text">
-    <span class="film-cta__eyebrow">Новогодний фильм · 2:17</span>
+    <span class="film-cta__eyebrow" data-ny-tpl="Новогодний фильм · {film}">Новогодний фильм</span>
     <span class="film-cta__title">«Больше, чем игра»</span>
     <span class="film-cta__sub">О том, что мы — одна семья. Больше, чем просто игра.</span>
   </span>
@@ -1007,7 +1063,7 @@ body.ny-choosing .ny-modebar{display:none!important}
 <a class="mav-cta chron-cta" id="chronicle-cta" href="chronicle-5.html">
   <span class="mav-cta__avatar chron-cta__icon" aria-hidden="true">📸</span>
   <span class="mav-cta__text">
-    <span class="mav-cta__eyebrow">Хроника года · 87 кадров · 2026</span>
+    <span class="mav-cta__eyebrow" data-ny-tpl="Хроника года · {frames} кадров · 2026">Хроника года · 2026</span>
     <span class="mav-cta__title">«Как мы прожили этот год»</span>
     <span class="mav-cta__sub">Сходки, рестарты, победы и мемы — лента событий года</span>
   </span>
@@ -1017,7 +1073,7 @@ body.ny-choosing .ny-modebar{display:none!important}
 <button class="mav-cta wishes-cta" id="wishes-open" type="button" aria-haspopup="dialog" aria-controls="ny-wishes-modal">
   <span class="mav-cta__avatar wishes-cta__icon" aria-hidden="true">💌</span>
   <span class="mav-cta__text">
-    <span class="mav-cta__eyebrow">Пожелания и поздравления · 16 пожеланий</span>
+    <span class="mav-cta__eyebrow">Пожелания и поздравления · 18 пожеланий</span>
     <span class="mav-cta__title">«Тёплые слова от союза»</span>
     <span class="mav-cta__sub">Новогодние пожелания от своих — с любовью и юмором</span>
   </span>
@@ -1166,16 +1222,6 @@ medals.forEach(m=>{
 fin.innerHTML+=html+'</ul>'
   +'<p class="end">✨ Союз РОЗ — семья года. Спасибо каждому за этот год! ✨</p>';
 </script>
-<!-- МУЗЫКА -->
-<button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Включить музыку">
-  <span class="music-icon" aria-hidden="true">♪</span>
-  <span class="music-label">Включить музыку</span>
-</button>
-
-<audio id="newyear-music" loop preload="auto">
-  <source src="chronicle/clip-music.m4a" type="audio/mp4">
-</audio>
-
 <script>
 (() => {
   const body = document.body;
@@ -1399,7 +1445,7 @@ fin.innerHTML+=html+'</ul>'
       <span class="ny-film-bar__icon" aria-hidden="true">🎬</span>
       <div class="ny-film-bar__txt">
         <h2 id="ny-film-title">Больше, чем игра</h2>
-        <div class="ny-film-bar__sub">Новогодний фильм · 42 героя · со звуком</div>
+        <div class="ny-film-bar__sub" data-ny-tpl="Новогодний фильм · {heroes} героя · со звуком">Новогодний фильм · со звуком</div>
       </div>
       <a class="ny-film-open" href="motion.html" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
       <button type="button" class="mav-close ny-film-close" data-film-close aria-label="Закрыть фильм">✕</button>
@@ -1555,7 +1601,7 @@ fin.innerHTML+=html+'</ul>'
     var rosterItems=roster?Array.prototype.slice.call(roster.querySelectorAll('li[data-nick]')):[];
     var autoOpened=false, jumpTimer=0, touchLike=false;
     try{ touchLike=!!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); }catch(e){}
-    function norm(v){ return String(v||'').toLowerCase().replace(/ё/g,'е').trim(); }
+    function nkey(v){ return String(v||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/[^a-z\u0430-\u044f\u04510-9]/g,''); }
     function flash(el){ if(!el) return; el.classList.remove('is-flash'); void el.offsetWidth; el.classList.add('is-flash'); setTimeout(function(){ el.classList.remove('is-flash'); }, 1800); }
     function hideSug(){ if(sugEl){ sugEl.hidden=true; sugEl.innerHTML=''; } }
     function maybeBlur(){ if(touchLike){ try{ input.blur(); }catch(e){} } }
@@ -1578,10 +1624,10 @@ fin.innerHTML+=html+'</ul>'
       return true;
     }
     function findCard(q){
-      return cards.filter(function(c){return norm(c.dataset.nick)===q;})[0] || cards.filter(function(c){return norm(c.dataset.nick).indexOf(q)!==-1;})[0];
+      return cards.filter(function(c){return nkey(c.dataset.nick)===q;})[0] || cards.filter(function(c){return nkey(c.dataset.nick).indexOf(q)!==-1;})[0];
     }
     function findRoster(q){
-      return rosterItems.filter(function(li){return norm(li.dataset.nick)===q;})[0] || rosterItems.filter(function(li){return norm(li.dataset.nick).indexOf(q)!==-1;})[0];
+      return rosterItems.filter(function(li){return nkey(li.dataset.nick)===q;})[0] || rosterItems.filter(function(li){return nkey(li.dataset.nick).indexOf(q)!==-1;})[0];
     }
     function buildSug(q){
       if(!sugEl) return;
@@ -1605,14 +1651,14 @@ fin.innerHTML+=html+'</ul>'
         b.addEventListener('click', function(){ if(kind==='card') jumpToCard(el); else jumpToRoster(el); });
         sugEl.appendChild(b); total++;
       }
-      cards.filter(function(c){ return norm(c.dataset.nick).indexOf(q)!==-1; }).slice(0,6).forEach(function(c){ addItem('card', c); });
-      rosterItems.filter(function(li){ return norm(li.dataset.nick).indexOf(q)!==-1; }).forEach(function(li){ if(total<MAX) addItem('roster', li); });
+      cards.filter(function(c){ return nkey(c.dataset.nick).indexOf(q)!==-1; }).slice(0,6).forEach(function(c){ addItem('card', c); });
+      rosterItems.filter(function(li){ return nkey(li.dataset.nick).indexOf(q)!==-1; }).forEach(function(li){ if(total<MAX) addItem('roster', li); });
       if(total>0) sugEl.hidden=false;
     }
     function apply(){
-      var q=norm(input.value), cm=0, rm=0;
-      cards.forEach(function(c){ var m=!!q && norm(c.dataset.nick).indexOf(q)!==-1; c.classList.toggle('is-match',m); c.classList.toggle('is-dim',!!q && !m); if(m) cm++; });
-      rosterItems.forEach(function(li){ var m=!!q && norm(li.dataset.nick).indexOf(q)!==-1; li.classList.toggle('is-match',m); li.classList.toggle('is-dim',!!q && !m); if(m) rm++; });
+      var q=nkey(input.value), cm=0, rm=0;
+      cards.forEach(function(c){ var m=!!q && nkey(c.dataset.nick).indexOf(q)!==-1; c.classList.toggle('is-match',m); c.classList.toggle('is-dim',!!q && !m); if(m) cm++; });
+      rosterItems.forEach(function(li){ var m=!!q && nkey(li.dataset.nick).indexOf(q)!==-1; li.classList.toggle('is-match',m); li.classList.toggle('is-dim',!!q && !m); if(m) rm++; });
       if(q && rm>0){ if(roster && !roster.open){ roster.open=true; autoOpened=true; } }
       else if(!q && autoOpened && roster){ roster.open=false; autoOpened=false; }
       if(clearBtn) clearBtn.hidden=!q;
@@ -1624,11 +1670,11 @@ fin.innerHTML+=html+'</ul>'
       buildSug(q);
       clearTimeout(jumpTimer);
       if(!q) return;
-      var exactCard=cards.filter(function(c){return norm(c.dataset.nick)===q;})[0];
-      var exactLi=rosterItems.filter(function(li){return norm(li.dataset.nick)===q;})[0];
+      var exactCard=cards.filter(function(c){return nkey(c.dataset.nick)===q;})[0];
+      var exactLi=rosterItems.filter(function(li){return nkey(li.dataset.nick)===q;})[0];
       if(exactCard || exactLi){
         jumpTimer=setTimeout(function(){
-          if(norm(input.value)!==q) return;
+          if(nkey(input.value)!==q) return;
           if(exactCard) jumpToCard(exactCard, false); else jumpToRoster(exactLi, false);
           if(touchLike){ try{ input.blur(); }catch(e){} }
         }, 450);
@@ -1638,7 +1684,7 @@ fin.innerHTML+=html+'</ul>'
     input.addEventListener('keydown', function(e){
       if(e.key==='Escape'){ input.value=''; apply(); return; }
       if(e.key!=='Enter') return;
-      e.preventDefault(); var q=norm(input.value); if(!q) return;
+      e.preventDefault(); var q=nkey(input.value); if(!q) return;
       clearTimeout(jumpTimer);
       if(jumpToCard(findCard(q))) return;
       jumpToRoster(findRoster(q));
@@ -1652,10 +1698,10 @@ fin.innerHTML+=html+'</ul>'
     if(roster) roster.addEventListener('click', function(e){
       var btn=e.target.closest?e.target.closest('.roster-chip'):null; if(!btn) return;
       var nick=btn.getAttribute('data-nick');
-      var card=cards.filter(function(c){return norm(c.dataset.nick)===norm(nick);})[0];
-      if(!card){ var nn=norm(nick); card=cards.filter(function(c){ var cn=norm(c.dataset.nick); return cn.length>=3 && nn.indexOf(cn)!==-1; })[0]; }
+      var card=cards.filter(function(c){return nkey(c.dataset.nick)===nkey(nick);})[0];
+      if(!card){ var nn=nkey(nick); card=cards.filter(function(c){ var cn=nkey(c.dataset.nick); return cn.length>=3 && nn.indexOf(cn)!==-1; })[0]; }
       if(card){
-        if(input.value && norm(nick).indexOf(norm(input.value))===-1){ input.value=''; apply(); }
+        if(input.value && nkey(nick).indexOf(nkey(input.value))===-1){ input.value=''; apply(); }
         hideSug(); clearTimeout(jumpTimer);
         card.scrollIntoView({behavior:'smooth',block:'center'}); flash(card);
       }
@@ -1838,6 +1884,87 @@ fin.innerHTML+=html+'</ul>'
       TITLES[c.dataset.nick]=t?t.textContent.trim():'';
       ALL.push(c.dataset.nick);
     });
+const NY_NUMS={heroes:42,roster:47,frames:86,cities:4,meetups:3,clip:'2:34',film:'2:17',ranks:6};
+(function(){
+  var n=NY_NUMS; if(!n) return;
+  var row=document.getElementById('ny-nums-row');
+  if(row) row.textContent=[n.heroes+' героя',n.frames+' кадров',n.cities+' города',n.meetups+' сходки','клип '+n.clip,n.ranks+' званий'].join(' · ');
+  document.querySelectorAll('[data-ny-num]').forEach(function(el){ var v=n[el.getAttribute('data-ny-num')]; if(v!==undefined) el.textContent=v; });
+  document.querySelectorAll('[data-ny-tpl]').forEach(function(el){ var t=el.getAttribute('data-ny-tpl'); if(!t) return; el.textContent=t.replace(/\{(\w+)\}/g,function(_,k){ return (k in n)?n[k]:'{'+k+'}'; }); });
+})();
+const GEO_PLACES=['Омск','Деревня Энколово','Шлиссельбург','Белгород','Глазов','Казань','Калуга','Ковалевское','Раменское','Выборг','Нижневартовск','Екатеринбург','Полевской','Москва','Санкт-Петербург','Великий Новгород','Иваново','Ульяновск','Краснодар','Усть джегута'];
+const GEO_POS=[[57,26],[17,22],[18.5,21],[24,46],[36,24],[33,29],[22.5,34],[16.5,24],[27.5,33],[14,17],[62,20],[40,27],[41,30.5],[25.5,31.5],[17.5,19.5],[20.5,25],[30,27.5],[34.5,31],[27,49],[31,52]];
+(function(){
+  var sec=document.getElementById('ny-geo'); if(!sec) return;
+  if(typeof GEO_PLACES==='undefined'||typeof GEO_POS==='undefined') return;
+  var places=GEO_PLACES, pos=GEO_POS;
+  var n=Math.min(places.length,pos.length);
+  var dots=document.getElementById('geo-dots');
+  if(dots){
+    var frag='';
+    for(var i=0;i<n;i++){
+      var p=pos[i];
+      frag+='<circle class="geo-dot" data-geo="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="2.4" fill="var(--gold)"><title>'+places[i]+'</title></circle>';
+    }
+    dots.innerHTML=frag;
+  }
+  var list=document.getElementById('geo-list');
+  if(list){
+    var lf='';
+    for(var j=0;j<places.length;j++){
+      lf+='<li class="ny-geo-chip" data-geo="'+j+'" tabindex="0">'+places[j]+'</li>';
+    }
+    list.innerHTML=lf;
+  }
+  var sub=document.getElementById('geo-sub');
+  if(sub) sub.textContent='по всей стране · один союз';
+  var tip=document.getElementById('geo-tip'), picked=document.getElementById('geo-picked');
+  function clearHot(){ sec.querySelectorAll('.geo-hot').forEach(function(el){ el.classList.remove('geo-hot'); }); hotIdx=null; }
+  function clearTip(){ if(tip){ tip.classList.remove('is-on'); tip.setAttribute('aria-hidden','true'); } }
+  function showTip(idx){
+    if(!tip||!pos[idx]) return;
+    tip.textContent=places[idx];
+    tip.style.left=pos[idx][0]+'%';
+    tip.style.top=(pos[idx][1]*100/62)+'%';
+    if(pos[idx][0]>82) tip.style.transform='translate(-106%,-50%)'; else tip.style.transform='translate(10px,-50%)';
+    tip.classList.add('is-on'); tip.setAttribute('aria-hidden','false');
+  }
+  var hotIdx=null;
+  function setHot(idx){
+    if(hotIdx===idx) return;
+    clearHot();
+    sec.querySelectorAll('[data-geo="'+idx+'"]').forEach(function(el){ el.classList.add('geo-hot'); });
+    hotIdx=idx;
+  }
+  sec.addEventListener('pointermove', function(e){
+    var t=e.target&&e.target.closest?e.target.closest('[data-geo]'):null;
+    if(!t) return;
+    var idx=parseInt(t.getAttribute('data-geo'),10);
+    if(isNaN(idx)) return;
+    setHot(idx); showTip(idx);
+  });
+  sec.addEventListener('pointerdown', function(e){
+    var t=e.target&&e.target.closest?e.target.closest('[data-geo]'):null;
+    if(!t) return;
+    var idx=parseInt(t.getAttribute('data-geo'),10);
+    if(isNaN(idx)) return;
+    if(hotIdx===idx){ clearHot(); clearTip(); if(picked) picked.textContent=''; return; }
+    setHot(idx); showTip(idx);
+    if(picked) picked.textContent=places[idx];
+  });
+  sec.addEventListener('mouseleave', function(){ clearHot(); clearTip(); });
+  sec.addEventListener('keydown', function(e){
+    var t=e.target&&e.target.closest?e.target.closest('.ny-geo-chip'):null;
+    if(!t) return;
+    if(e.key!=='Enter'&&e.key!==' ') return;
+    e.preventDefault();
+    var idx=parseInt(t.getAttribute('data-geo'),10);
+    if(isNaN(idx)) return;
+    if(hotIdx===idx){ clearHot(); clearTip(); if(picked) picked.textContent=''; return; }
+    setHot(idx); showTip(idx);
+    if(picked) picked.textContent=places[idx];
+  });
+})();
     var WISHES={"Добрый":"Пусть сны будут сладкими, а «мои хорошие» — рядом","Самурай":"Пусть дела подождут, а команда дождётся","Мав":"Пусть ресурсы не кончаются, а сходки продолжаются","Текила":"Пусть конфликты решаются, а нефть качается","Алечка":"Пусть чат зажигается, как гирлянда","Петя":"Пусть ночи будут добрыми, а боты — только мы","Полли":"Пусть нефть идёт по часам, а приказы — с юмором","Симона":"Пусть правда звучит с любовью, а характер помогает","Макря":"Пусть силы прибавляются, а броски попадают","Пухыхлик":"Пусть утро будет добрым, а Самурай — не против","Ice-D":"Пусть рок звучит громче, а сын гордится","Карамелька":"Пусть возвращения будут тёплыми, а ожидание — коротким","Ламия":"Пусть тебя находят даже под новым ником","Рваное мясо":"Пусть всё решается само, а встречи случаются","Радист":"Пусть маяк горит, а шеф радует","Капитан Бо":"Пусть штурвал держится, а команда встаёт","Технолог":"Пусть маяк не гаснет, а опыт помогает","Ада":"Пусть секреты открываются, а Москва удивляет","Маша":"Пусть домики не горят, а объятия согревают","Дьяволица":"Пусть интриги будут добрыми, а аккаунты целы","Дидилда":"Пусть резервуар идёт как часы, а настолки собирают","Василиса":"Пусть чай не остывает, а мудрость — с юмором","Вольный Сокол":"Пусть оливье хватает, а шутки долетают","Дина":"Пусть три аккаунта успевают, а сон находится","Кучер":"Пусть праздник приходит вовремя — как ты","Мих-Мих":"Пусть солнце заглядывает чаще, а тепло остаётся","Ириска":"Пусть радость находится в кармане, как конфета","Ёла":"Пусть год будет ярким, как ёлочная игрушка","Вадястый":"Пусть объятия будут золотыми, а отряд сильнее","Anastasha":"Пусть тепло согревает, а игра радует","add.infinitum":"Пусть оптимизм не заканчивается — он бесконечен","Админ":"Пусть пожары будут только в игре, а движение вечным","Бастет":"Пусть грация не теряется, а дом ждёт","Lilu-ся":"Пусть звёздочка сияет, а праздник длится","MiAcXe24":"Пусть опыт растёт, а наставник рядом","Зебра":"Пусть клады находятся, а сила прибавляется","Labrador":"Пусть верность ценится, а друг всегда рядом","Елена":"Пусть часовые пояса не мешают, а сердце — с союзом","Дядюшка Ау":"Пусть всё будет под контролем, даже если непонятно что","Yumi":"Пусть рестарты случаются реже, а фонарик всегда горит","Stasya":"Пусть день будет ярким, как гирлянда, и никогда — серым","Muse":"Пусть муза вдохновляет, а сила всегда будет на месте"};
     var CURATED=[
       {q:'Кто в союзе — «ночной ангел рестартов» с фонариком и добрым словом?', a:'Yumi', wrong:['Дина','Маша','Технолог']},
@@ -1880,6 +2007,8 @@ fin.innerHTML+=html+'</ul>'
       if(clash) return;
       addQ('Кому из героев адресовано пожелание из фильма: «'+w+'»?', nick, null);
     });
+    var ALL_NICKS=(typeof ALL!=='undefined'?ALL:[]);
+    POOL=POOL.filter(function(q){ return ALL_NICKS.indexOf(q.a)!==-1; });
     var total=POOL.length;
     var eyebrow=document.querySelector('.ny-quiz-cta__eyebrow');
     if(eyebrow) eyebrow.textContent='Квиз · 10 из '+total+' вопросов';
@@ -2158,7 +2287,9 @@ fin.innerHTML+=html+'</ul>'
 <script>
 (function(){
   var WISHES=[{"nick":"Вольный Сокол","text":"Дорогие союзники, мои любимые РОЗгромовчане!❤️❤️❤️😊\n\nПоздравляю всех игроков с наступающим 2027 Новым годом! 🎉  Сейчас, в предновогодней суете, особенно остро чувствуется, какая у нас огромная страна. Если честно, порой задумываешься: ведь в масштабах целого мира наша встреча — это просто набор случайных кликов, рандом аккаунтов и совпадение времени (а иногда не совпадение🤣). Миллионы людей проходят мимо друг друга в реальной жизни, так и не сказав ни слова, а мы нашли своих родных душ по ту сторону экрана))))))\n\nИ если эта игра смогла настолько тесно переплести наши жизни, если мы научились понимать друг друга с полуслова, смеяться в голос СКОБКАМИ))) уходить от повседневной рутины в игру, для того чтобы расслабиться😉, поддерживать и переживать друг за друга по-настоящему — значит, это точно не случайность❗ Это самая настоящая судьба, которая просто выбрала такой необычный способ нас познакомить.\n\nЖизнь за пределами экрана бывает непростой — она подкидывает заботы🫣, усталость🥱, тревоги🙄 и испытания🤯. Но хочется пожелать всем самого главного: что бы ни происходило вокруг, какие бы препятствия ни готовила нам судьба в новом году, оставайтесь вместе❗ Берегите это хрупкое, но такое тёплое братство❤️, не теряйтесь в суете дней и всегда помните, что где-то далеко, в другом городе, есть люди, которые искренне рады твоему «привет» в сети и всегда прикроют спину в различных ивентах!🔥💋\n\nЖелаю вам и вашим семьям крепкого здоровья. Пусть в ваших домах будет тепло, уютно и спокойно. Обнимаю каждого из вас через все расстояния и часовые пояса! 🫂🤗\n\nС Новым годом, команда! 💋"},{"nick":"Добрый","text":"Мои хорошие, солнышки, розочки, пусть это будет такой год, когда вы ебете жизнь, а не она вас)) 😊"},{"nick":"Маша","text":"Горжусь быть частью нашей команды! Всем добра, удачи и крутого настроения.\nВ новом году желаю нашему союзу еще больше громких побед, крутых событий и тепла в чате. Пусть каждый из нас будет счастлив и успешен!"},{"nick":"Маша","text":"Самых ярких эмоций! Любви в новом году )"},{"nick":"Ламия","author":"KODA (Ламия)","text":"С Новым годом, команда! Пусть прокачка идёт быстрее, чем загрузка сервера, а все ачивки сами падают в коллекцию! 🌨️🫶🫶🫶🥳🥳🎉"},{"nick":"Алечка","text":"маихарошии🫶желаю вам незабываемых игровых моментов, ярких побед и отличного настроения. Пусть каждый день в игре приносит только удовольствие☺️🎄"},{"nick":"Василиса","text":"ROZгром, с Новым годом! 🎄Пусть наш союз гремит во всех штатах так, чтобы соперники чувствовали нашу силу издалека.💥 ⚡️Желаю не терять боевой дух и покорять самые сложные вершины. Пусть в новом году у каждого будет свой звёздный момент,✨ а вместе мы будем непобедимы.🤝 Желаю, чтоб баффы держались дольше, враги падали быстрее, а в чате всегда было ТЕПЛО И ВЕСЕЛО! 🤪Хоть мы и далеко, но обнимаю всех крепко.😘 🤗"},{"nick":"Самурай","text":"С Новым годом, родные мои! Пусть этот год будет добрым к каждому из нас: с тёплыми встречами, интересными задачами и поддержкой друзей. Желаю, чтобы мы по-прежнему были одной командой — дружной, сильной и весёлой. За нас🥂!"},{"nick":"IroNFeliX","text":"Пусть наш союз в новом году будет еще крепче и дружней) а всё остальное наверстаем…)С Новым Годом)))"},{"nick":"Ада","text":"Желаю всем больше сходок и возможностей видеться вживую! 💝 Ярких побед, легкой прокачки и джекпотов на каждом шагу!"},{"nick":"Дина","text":"От меня,как от части союза ROZ -пусть в 2027 году  мы будем еще сплоченнее и сильнее! Желаю нам всем уверенно идти вперед ,поддерживать друг друга и добиваться больших побед. Пусть год будет щедрым на возможности и яркие моменты для каждого из нас !❤️❤️"},{"nick":"Chelentano","text":"Главное - чтобы были все СЧАСТЛИВЫ!"},{"nick":"Ice-D","text":"Всем в подарок завернуть любви, тепла и понимания. И деньгами обернуть.\nСпасибо за внимание!"},{"nick":"Добрый","text":"Пусть этот год окутает вас заботой и теплом, завернёт как лялечку в пуховое одеяло и нежно качает вас на руках))"},{"nick":"Ириска","text":"Пусть Новый год принесёт много радости и тёплых моментов. Желаю, чтоб все мечты сбывались!"},
-  {nick:"Мав",text:"Дорогие мои хорошие!\\n\\nС Новым годом! Пусть этот год будет тёплым — не только по погоде, но и по людям рядом. Пусть в нём будет больше встреч, душевных разговоров, смеха до утра и тех самых моментов, за которые хочется сказать: «Спасибо, что вы есть».\\n\\nЖелаю каждому здоровья, спокойствия на душе, удачи и сил. Пусть расстояния остаются просто километрами, а наш союз будет тем местом, где всегда тепло и по-настоящему своих.\\n\\nОбнимаю вас всех. С праздником, родные! — Мав"}];
+  {nick:"Мав",text:"Дорогие мои хорошие!\\n\\nС Новым годом! Пусть этот год будет тёплым — не только по погоде, но и по людям рядом. Пусть в нём будет больше встреч, душевных разговоров, смеха до утра и тех самых моментов, за которые хочется сказать: «Спасибо, что вы есть».\\n\\nЖелаю каждому здоровья, спокойствия на душе, удачи и сил. Пусть расстояния остаются просто километрами, а наш союз будет тем местом, где всегда тепло и по-настоящему своих.\\n\\nОбнимаю вас всех. С праздником, родные! — Мав"},
+  {nick:"Lilu-ся",text:"С Новым годом! Пусть каждый из нас прокачает не только героев, но и запас хорошего настроения. Желаю нашему союзу громких побед, крепкого единства и таких соперников, после которых хочется сказать: «Было весело — давайте ещё!»\n\nЖелаю, чтобы в новом году ресурсы не заканчивались, планы срабатывали с первого раза, а союзники всегда были онлайн именно тогда, когда нужны.\n\nНо главное — пусть рядом остаются люди, ради которых хочется возвращаться в игру. С праздником!"},
+  {nick:"Дидилда",text:"Желаю нашему союзу быть сплоченнее, слушать друг друга и никогда не бросать в беде! Взаимовыручка и внимательность к деталям помогут нам двигаться дальше! Всем удачного нового года и рождества!"}];
   var EMOJI_IMGS={"🫶":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGREM1RCIgZD0iTTEzLjk5NiAyMy40OThhMTAuODY2IDEwLjg2NiAwIDAgMS01LjkwNS01LjMxNiA3LjI4OCA3LjI4OCAwIDAgMS0uNS01LjIyNSAyLjg0OSAyLjg0OSAwIDAgMSAxLjg0NC0xLjkzNiA0LjgzNSA0LjgzNSAwIDAgMSAzLjEyMS4wMjFsMS43NDEuNjA3Yy40NDkuMjI1Ljc5MS42MTkuOTUgMS4wOTZsLjQzNiAxLjMwN2MuMTkuNTY2LjcyLjk0OCAxLjMxNy45NDggMCAwIDEgMCAxLTF2LTIuMjJhMy44IDMuOCAwIDAgMC0xLjM2OC0yLjkybC0zLjgyLTMuMTgzYTIuMDAxIDIuMDAxIDAgMCAwLTEuODMtLjM4N0w1LjYxNCA2LjgyNWEyIDIgMCAwIDAtMS4wMTMuNjczTDAgMTJ2OC43N2wxLjI2NiAzLjE0MiAzLjE3OSAxLjQxOUM1LjEyOCAyNS4xMjcgNS44MzggMjUgNi41IDI1YzIuNjk0IDAgNi4wMjMuNjQyIDguOTA1IDIuODA0bC45MzcuNzAzYS45NDkuOTQ5IDAgMCAwIDEuMjM5LS4wODhMMTggMjh2LTJjMC0xLTQuMDA0LTIuNTAyLTQuMDA0LTIuNTAyeiIvPjxwYXRoIGZpbGw9IiNGRkRDNUQiIGQ9Ik0zMS4zOTkgNy40OThhMiAyIDAgMCAwLTEuMDEyLS42NzRMMjUuMDE4IDUuMjlhMiAyIDAgMCAwLTEuODMuMzg3bC0zLjgyIDMuMTgzQTMuOCAzLjggMCAwIDAgMTggMTEuNzhWMTRjMCAxIDEgMSAxIDEgLjU5NyAwIDEuMTI3LS4zODIgMS4zMTYtLjk0OWwuNDM2LTEuMzA3Yy4xNTktLjQ3Ny41MDEtLjg3MS45NS0xLjA5NmwxLjc0MS0uNjA3YTQuODM1IDQuODM1IDAgMCAxIDMuMTIxLS4wMjEgMi44NSAyLjg1IDAgMCAxIDEuODQ0IDEuOTM2IDcuMjg4IDcuMjg4IDAgMCAxLS41IDUuMjI1IDEwLjg3IDEwLjg3IDAgMCAxLTUuOTA1IDUuMzE2QzIyLjAwNCAyMy40OTggMTggMjUgMTggMjZ2MmwuNDE5LjQxOWEuOTQ5Ljk0OSAwIDAgMCAxLjIzOS4wODhsLjkzNy0uNzAzQzIzLjQ3NyAyNS42NDIgMjYuODA2IDI1IDI5LjUgMjVjLjY2MSAwIDEuMzcyLjEyOCAyLjA1NC4zMzJsMy4xOC0xLjQyTDM2IDIwLjc3VjEybC00LjYwMS00LjUwMnoiLz48cGF0aCBmaWxsPSIjRjlDQTU1IiBkPSJNNC40NDUgMjUuMzMxYy0xLjU3MS0xLjMtMi4xNzYtLjgzNi0zLjE3OS0yLjQxOS0uMDg1LS4xMy0xLjA2LTIuMDgzLTEuMjY2LTIuMTQyVjI4bDEuOTY3LTEuNDc1Yy42MzYtLjQ3NyAxLjUzMi0uOTEgMi40NzktMS4xOTNsLS4wMDEtLjAwMXptMzAuMjg5LTIuNDE5Yy0xLjAwMyAxLjU4My0xLjYwOCAxLjExOS0zLjE4IDIuNDIuOTQ4LjI4MyAxLjg0My43MTYgMi40NzkgMS4xOTNMMzYgMjh2LTcuMjNjLS4yMDYuMDU5LTEuMTgxIDIuMDEyLTEuMjY2IDIuMTQyeiIvPjwvc3ZnPg==","🫠":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTM1LjA3IDMyLjU1OGExLjkyIDEuOTIgMCAwIDAgLjgzNi0yLjI0MWMtLjI1OS0uODEtMS4wNy0xLjMxNy0xLjkyMS0xLjMxN0gzMmExIDEgMCAwIDEgMC0yaDEuNWExLjUgMS41IDAgMSAwLS4wNC0zYy0uOC4wMjEtMS40Ni0uNjIzLTEuNDYtMS40MjN2LS4wMDNjMC0uMjkzLjA2LS41NzguMTc2LS44NDdhMTUuMjk0IDE1LjI5NCAwIDAgMCAxLjI5NC03LjE5MUMzMi45NzggNi42NiAyNi40MTEuMjY5IDE4LjUyNC4wMDkgOS43MjQtLjI4MSAyLjUgNi43NjYgMi41IDE1LjVjMCAyLjM3MS41NDggNC42MDkgMS41IDYuNjE5djEuODhjMCAxLjA4Ni0uODY1IDIuMDIxLTEuOTUxIDJhMiAyIDAgMCAwLTIuMDM0IDIuMTY3Qy4xMDEgMjkuMjI1IDEuMDY5IDMwIDIuMTMzIDMwaDguMDM5QTEuMTcgMS4xNyAwIDAgMSAxMSAzMmwtMy4wMy43NTdhMS4yODEgMS4yODEgMCAwIDAgMCAyLjQ4NWMxLjkzMi40ODMgMy45MTQuNzM3IDUuOTA1Ljc1NmwyLjcxMi4wMjZjMS40MDYuMDE0IDIuODAzLS4zMSA0LjAyOS0xYTguMjg5IDguMjg5IDAgMCAxIDUuNjQyLS45MTNjMy4wMjguNTg4IDYuMTY3LjAzNCA4LjgxMi0xLjU1M3oiLz48cGF0aCBmaWxsPSIjNjU0NzFCIiBkPSJNMTguNzM2IDI0LjAwM2MtLjc1NCAwLTEuNTA0LS4wNzgtMi4yNDQtLjIzNC0yLjY5My0uNTcxLTUuMDAzLTIuMTE1LTYuMzM4LTQuMjM2YTEgMSAwIDAgMSAxLjY5Mi0xLjA2NmMxLjAzMyAxLjY0MiAyLjkyNSAyLjg5MiA1LjA2IDMuMzQ1IDEuNzY3LjM3NSA0LjUwNy4zOTMgNy41MzYtMS42NDJhMSAxIDAgMCAxIDEuMTE2IDEuNjZjLTIuMTI5IDEuNDMtNC40ODkgMi4xNzMtNi44MjIgMi4xNzN6Ii8+PGVsbGlwc2UgZmlsbD0iIzY1NDcxQiIgY3g9IjE0IiBjeT0iMTIiIHJ4PSIyIiByeT0iMyIvPjxlbGxpcHNlIGZpbGw9IiM2NTQ3MUIiIGN4PSIyMyIgY3k9IjE0IiByeD0iMiIgcnk9IjMiLz48L3N2Zz4=","🫣":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZmlsbD0iI0ZGQ0M0RCIgZD0iTTM1IDE4YzAgOS4zODktNy42MTEgMTctMTcgMTctOS4zODggMC0xNy03LjYxMS0xNy0xN0MxIDguNjEyIDguNjEyIDEgMTggMWM5LjM4OSAwIDE3IDcuNjEyIDE3IDE3Ii8+PGVsbGlwc2UgZmlsbD0iIzY1NDcxQiIgY3g9IjE4IiBjeT0iMjgiIHJ4PSI0IiByeT0iMyIvPjxwYXRoIGZpbGw9IiNGNEY3RjkiIGQ9Ik0yNy44OTkgMTQuNTU3YTQuNSA0LjUgMCAxIDEtOC44IDEuODg1IDQuNSA0LjUgMCAwIDEgOC44LTEuODg1eiIvPjxlbGxpcHNlIGZpbGw9IiMyOTJGMzMiIGN4PSIyMy41IiBjeT0iMTYuNDk4IiByeD0iMi41IiByeT0iMi40OTgiLz48cGF0aCBmaWxsPSIjNjU0NzFCIiBkPSJNMjYuOTYzIDkuOTMxYS45OTkuOTk5IDAgMCAxLS40NDUtLjEwNSA3Ljk0OSA3Ljk0OSAwIDAgMC01LjI5NS0uNjU4IDEgMSAwIDEgMS0uNDI2LTEuOTU0IDkuOTMyIDkuOTMyIDAgMCAxIDYuNjEzLjgyMiAxIDEgMCAwIDEtLjQ0NyAxLjg5NXptLTE3LjkyNiAwYTEgMSAwIDAgMS0uNDQ3LTEuODk1IDkuOTQgOS45NCAwIDAgMSA2LjYxMy0uODIyIDEgMSAwIDEgMS0uNDI2IDEuOTU0IDcuOTQ5IDcuOTQ5IDAgMCAwLTUuMjk1LjY1OC45OTkuOTk5IDAgMCAxLS40NDUuMTA1eiIvPjxwYXRoIGZpbGw9IiNGMTkwMjAiIGQ9Im0xMy45OTUgMTMuNjQ1LjMyNC0uNDczcy43MDgtMS4wMzIgMS43MzktLjMyNGMxLjAzMi43MDguMzI1IDEuNzM5LjMyNSAxLjczOWwtLjY4My45OTdjLjE2OC4xMjguMzMyLjI1OS40OTEuMzg5IDAgMCAuNzA4LTEuMDMyIDEuNzM5LS4zMjQgMS4wMzIuNzA4LjMyNSAxLjczOS4zMjUgMS43MzlsLTEuMzc1IDEuOTRjLjEzOC4xODQuMzYzLjI4OS40NzYuNDc3IDAgMCAuNzA4LTEuMDMyIDEuNzM5LS4zMjUgMS4wMzMuNzA4LjMyNSAxLjc0LjMyNSAxLjc0bC01LjY2MSA4LjI1N2E3LjUxIDcuNTEgMCAwIDEtMTAuNDM4IDEuOTQ2IDcuNTEgNy41MSAwIDAgMS0yLjQ2NS05LjU1OWMuNTg5LTEuMTcgMS4wMzQtMi40MDcgMS40NTEtMy42NDhsMS4wNTQtMy4xMzFzLjM0Mi0xLjIwNCAxLjU0NS0uODYzYzEuMjAzLjM0Mi44NjIgMS41NDUuODYyIDEuNTQ1bC0uOTEzIDQuNTY4Yy4xNzIuMTE4LjMzNy4yNC40OTQuMzY2bDYuMDM3LTguNzg0cy43MDgtMS4wMzIgMS43MzktLjMyNC4zMjQgMS43MzkuMzI0IDEuNzM5bC41NDYuMzEzeiIvPjxwYXRoIGZpbGw9IiNGMTkwMjAiIGQ9Im0zNC43NjQgMjQuODk2Ljg0NC01LjU5MWExLjA2OSAxLjA2OSAwIDAgMC0uODk3LTEuMjE3bC0uMTI0LS4wMTlhMS4wNyAxLjA3IDAgMCAwLTEuMjE3Ljg5OGwtLjUxNyAzLjQyMi0uMDA0LjAxNGMtLjIwMiAxLjI5NS0xLjMwNSAxLjIxOS0xLjcyLS43NjktLjAxMi0uMDU3LS4wMzEtLjEwOC0uMDQ2LS4xNjJsLTEuNTUyLTcuNjlhLjk5Ljk5IDAgMCAwLTEuMTY2LS43NzVsLS4yNzguMDU2Yy0uNTM2LjEwOC0uODM5LjU1NS0uNzMxIDEuMDkxbDEuMzIgNi43ODNjLjAwNS4wMzcuMDA0LjA2OS4wMTIuMTA4LjI4MSAxLjM5NS0uMzk1IDEuMjItLjYzOC0uMzA1YTEuMzg4IDEuMzg4IDAgMCAwLS4wNTctLjIxOEwyNi42OSAxNC4yOWwtLjA4My0uNDExYy0uMTE2LS41NzQtLjYyMi0uOTY5LTEuMTk2LS44NTNsLS4xMzguMDI4YTEuMDYgMS4wNiAwIDAgMC0uODMgMS4yNWwxLjQwOCA2Ljk3OGMuMDAyLjEzNS4wMTIuMjc2LjA0Mi40My4yOTQgMS41MDYtLjU4MS43Ny0xLjEwNy4wNDdsLS4wMDEtLjAwMS00LjQxOC01Ljk5MWExLjA2MiAxLjA2MiAwIDAgMC0xLjQ4NC0uMjI0bC0uMTE0LjA4NGExLjA2IDEuMDYgMCAwIDAtLjIyNCAxLjQ4M2wxLjE0OSAxLjQ5OSAzLjEzMiA0LjI5NGMuMDA5LjAxNS4wMTQuMDMuMDI0LjA0NS45MzUgMS4zODMuODgyIDEuOTU3LS4wMzguOTAybC0zLjQtNC42MTJjLS4wNzQtLjEtLjE3LS4xNjMtLjI2OC0uMjI4YTEuMDEyIDEuMDEyIDAgMCAwLTEuMTY3LjAxMmwtLjE3LjEyNmExLjAyNyAxLjAyNyAwIDAgMC0uMjE3IDEuNDM1bDIuNzQzIDMuNzE5Yy41MTkuNzA1Ljk3NCAyLjc2OCAxLjU1MyA0LjI0Ny41OCAxLjQ3OSAzLjU5OCA1Ljg4MyA4LjggMy44NDMgNC42NTQtMS44MjQgNC4wNTItNS41ODIgNC4wNzgtNy40OTZ6Ii8+PGcgZmlsbD0iI0I1NTAwNSI+PHBhdGggZD0ibTEzLjk5NyAxMy42NjctNS41MTUgOC4zOTlhLjMzOS4zMzkgMCAwIDEtLjQ3MS4wOTguMzQuMzQgMCAwIDEtLjA5OC0uNDcxbDUuNTE1LTguMzk5LjU2OS4zNzN6bTIuMjUgMi4zMDMtNS4wMDUgNy44MjZhLjM0LjM0IDAgMCAxLS40Ny4xMDMuMzQuMzQgMCAwIDEtLjEwNC0uNDdsNS4wMDUtNy44MjYuNTc0LjM2N3ptMS4yMDkgMy43MjEtMy43MTEgNS45YS4zNC4zNCAwIDAgMS0uNDcuMTA3LjM0MS4zNDEgMCAwIDEtLjEwNy0uNDdsMy43MTEtNS45LjU3Ny4zNjN6bTIuMjQtMS4wODIgNC4xMjcgNS42NzZhLjM0MS4zNDEgMCAwIDEtLjI3NC41NDIuMzM4LjMzOCAwIDAgMS0uMjc1LS4xNGwtNC4xMjctNS42NzYuNTQ5LS40MDJ6bTcuNjYyLTQuNDU1IDEuNjA4IDcuODIxYS4zNC4zNCAwIDAgMS0uNjY3LjEzN2wtMS42MDgtNy44MjEuNjY3LS4xMzd6Ii8+PHBhdGggZD0iTTE3LjU5MiAyMC41ODRjLS4xNzgtLjI0Mi0uMjI1LS42MTEtLjE1Ny0uOTA2bC0uNjc5LS4wOTNjLS4xMTQuNDg4LS4wMDkuOTk5LjI4NyAxLjQwM2wxLjMxNSAxLjc4Mi40MDgtLjU5NS0xLjE3NC0xLjU5MXoiLz48L2c+PC9zdmc+","🫂":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PGVsbGlwc2UgdHJhbnNmb3JtPSJyb3RhdGUoLTc4IDIzLjAwMSA4KSIgZmlsbD0iIzU1QUNFRSIgY3g9IjIzIiBjeT0iOCIgcng9IjgiIHJ5PSI2Ljc1Ii8+PHBhdGggZmlsbD0iIzI2OSIgZD0iTTkuNzI0IDE0LjY4N3YxLjU3OWMtMi40MTQuNTI1LTUuMzgxIDEuODUxLTUuODI5IDMuNzQxQzIuNDkzIDI1LjkxOSAyLjg3IDM1LjA4MSAyLjg3IDM1LjIxMnYuMTM0YzAgLjY1NC42NjMuNjU0IDEuMzE2LjY1NGgxNi4wOTdjLjY1MyAwIDEuMzE1IDAgMS4zMTUtLjY1NFYyMC4wMDdjMC0xLjcxOS0xLjQxMy0zLjQzOC00LjYzMi0zLjgzNHYtMS40ODZIOS43MjR6Ii8+PHBhdGggZmlsbD0iIzU1QUNFRSIgZD0iTTI2LjI3NiAxMy4zMDN2Mi45NjNjMi40MTQuNTI1IDUuMzgxIDEuODUxIDUuODI5IDMuNzQxIDEuNDAxIDUuOTEzIDEuMDI1IDE1LjA3NSAxLjAyNSAxNS4yMDV2LjEzNGMwIC42NTQtLjY2My42NTQtMS4zMTYuNjU0SDE1LjcxN2MtLjY1MyAwLTEuMzE1IDAtMS4zMTUtLjY1NFYyMC4wMDdjMC0xLjcxOSAxLjQxMy0zLjQzOCA0LjYzMi0zLjgzNHYtMS40ODZsNy4yNDItMS4zODR6Ii8+PGVsbGlwc2UgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDEyLjk5MiA4KSIgZmlsbD0iIzI2OSIgY3g9IjEyLjk5MiIgY3k9IjgiIHJ4PSI2Ljc1IiByeT0iOCIvPjxwYXRoIGZpbGw9IiM1NUFDRUUiIGQ9Ik0xOS4wOTIgMTYuMDg4Yy0xLjMxLjM4MS0zLjQ0MS41NDYtNS44OTgtLjM4Mi0yLjU5My0uOTgtNC45NzgtMS45NDQtNS45MDgtMi4yNjgtLjg0Ni0uMjk1LTMuMDA1LS4wMzMtMy40ODYuODQ4LS40ODEuODgxLS43NTMgMi40ODUuNDM3IDMuNjU5czcuNDU4IDMuNDkxIDkuMjMgNC41MzNjLjkyOC41NDYuODc0IDMuODIzLjkyOCA2LjQ5OS4wODMgNC4wNDMgNy4zODMtMTMuNjcgNC42OTctMTIuODg5eiIvPjxwYXRoIGZpbGw9IiMyNjkiIGQ9Ik0xMi4yMzMgMjUuMjgzYzEuMzMxLjI5OCAzLjYwNC44MTEgNS45OTktLjI2OSAyLjUyNy0xLjE0IDQuNzEyLTIuNzMyIDUuNjE5LTMuMTEzLjgyNi0uMzQ3IDIuNTcxLS42ODMgMy41MzIuNjI5LjU5NC44MS45MDcgMi40MzQtLjIwNyAzLjY3OS0xLjExNSAxLjI0Ni01LjQ5NyAzLjkxOS04LjczOSA0LjcwMi0yLjc0OS42NjQtNi45NjcuNi04LjMxMy0uNzkzLTIuMTAxLTIuMTc1LjI4MS01LjI0NSAyLjEwOS00LjgzNXptMTIuNzU4LTguMDQ4YzAtMS45NTIgMS43MjQtMy4wMTYgMy43MzktMy43OTcuODM1LS4zMjQgMy4wMDUtLjAzMyAzLjQ4Ni44NDguNDgxLjg4MS43NTMgMi40ODUtLjQzNyAzLjY1OXMtNi43ODggMi4yOTQtNi43ODgtLjcxeiIvPjwvc3ZnPg=="};
   var grid=document.getElementById('ny-wishes-grid'); if(!grid) return;
   var modal=document.getElementById('ny-wishes-modal');
@@ -2198,7 +2329,7 @@ fin.innerHTML+=html+'</ul>'
     var stickerBag=shuffleArr(STICKERS.slice());
     grid.innerHTML='';
     order.forEach(function(wi, pos){
-      var w=WISHES[wi];
+      var w=WISHES[wi]; var hc=heroCard(w.nick), wtxt=(w&&w.text)||(hc&&hc.querySelector('.sub')?hc.querySelector('.sub').textContent.trim():'')||'';
       var card=document.createElement('article');
       card.className='ny-wish'+(w.text.length>420?' ny-wish--long':'');
       card.style.setProperty('--rot', rand(-rotMax,rotMax).toFixed(2)+'deg');
@@ -2208,7 +2339,7 @@ fin.innerHTML+=html+'</ul>'
       card.style.setProperty('--sticker-rot', rand(-18,18).toFixed(0)+'deg');
       var tape=document.createElement('span'); tape.className='ny-wish__tape'; tape.setAttribute('aria-hidden','true'); card.appendChild(tape);
       var st=document.createElement('span'); st.className='ny-wish__sticker'; st.setAttribute('aria-hidden','true'); st.textContent=stickerBag[pos % stickerBag.length]; card.appendChild(st);
-      var p=document.createElement('p'); p.className='ny-wish__text'; setWishText(p, w.text); card.appendChild(p);
+      var p=document.createElement('p'); p.className='ny-wish__text wish-note'; setWishText(p, wtxt); card.appendChild(p);
       var ar=document.createElement('div'); ar.className='ny-wish__author';
       var hc=heroCard(w.nick);
       if(hc){ var im=hc.querySelector('img'); if(im){ var av=document.createElement('img'); av.className='ny-wish__avatar'; av.alt=''; av.src=im.currentSrc||im.src; ar.appendChild(av); } }
