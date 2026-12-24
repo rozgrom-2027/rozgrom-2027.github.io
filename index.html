@@ -588,7 +588,8 @@ body.ny-choosing .ny-modebar{display:none!important}
 .ny-geo-emblem__line{flex:1 1 auto;max-width:96px;height:1px;min-width:14px;position:relative;background:linear-gradient(90deg,transparent,rgba(240,196,84,.8))}
 .ny-geo-emblem__line:last-child{transform:scaleX(-1)}
 .ny-geo-emblem__line::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#f2d18b;box-shadow:0 0 8px rgba(240,196,84,.75)}
-@media (max-width:640px){.ny-geo-emblem{gap:8px;margin-top:8px}.ny-geo-emblem__name{font-size:19px;letter-spacing:.06em}.ny-geo-emblem__line{max-width:44px}}
+@media (max-width:640px){.ny-geo-emblem{gap:8px;margin-top:8px.ny-geo-legend{font-size:11px;padding:6px 10px}}.ny-geo-emblem__name{font-size:19px;letter-spacing:.06em}.ny-geo-emblem__line{max-width:44px}}
+  .ny-geo-legend{margin:10px 2px 4px;padding:7px 12px;font-size:12px;font-weight:600;letter-spacing:.3px;color:rgba(168,236,212,.8);text-align:center;background:linear-gradient(180deg,rgba(255,214,120,.12),rgba(255,214,120,.03));border:1px solid rgba(255,214,120,.28);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 
 
 
@@ -1050,18 +1051,6 @@ body.ny-choosing .ny-modebar{display:none!important}
   <button type="button" class="ny-salute-pill" id="ny-salute-top" aria-label="Запустить салют"><span aria-hidden="true">🎆</span> Салют</button>
   <a class="ny-wish-pill" id="ny-wishes-link" href="#ny-wishes"><span aria-hidden="true">💌</span> Пожелания</a>
 </div>
-<div class="ny-stats" role="list" aria-label="Итоги года в цифрах">
-  <span class="ny-stats__label" aria-hidden="true">Итоги года в цифрах</span>
-  <span class="ny-stat" role="listitem"><b data-ny-num="heroes">42</b> героя</span>
-  <span class="ny-stat" role="listitem"><b>6</b> званий</span>
-  <span class="ny-stat" role="listitem"><b data-ny-num="roster">47</b> участников в составе</span>
-  <span class="ny-stat" role="listitem"><b>8</b> минут письма Мав</span>
-  <span class="ny-stat" role="listitem"><b>1</b> новогодний фильм</span>
-</div>
-<div class="ny-nums-bar" id="ny-nums-bar">
-  <span class="ny-nums-bar__label" aria-hidden="true">Хроника в цифрах</span>
-  <span class="ny-nums-bar__row" id="ny-nums-row"></span>
-</div>
 <section class="ny-geo" id="ny-geo">
   <h2 class="ny-geo__title">География союза</h2>
   <div class="ny-geo-emblem">
@@ -1121,9 +1110,24 @@ body.ny-choosing .ny-modebar{display:none!important}
     </svg>
     <div class="geo-tip" id="geo-tip" role="status" aria-live="polite" aria-hidden="true"></div>
   </div>
+    <p class="ny-geo-legend" id="geo-legend">✦ Каждый город союза · луч ведёт к общей точке · наведи на город — имя · тап по городу — имя в строке ниже</p>
+    
   <p class="ny-geo-picked" id="geo-picked" role="status" aria-live="polite"></p>
   <ul class="ny-geo-list" id="geo-list"></ul>
 </section>
+<div class="ny-stats" role="list" aria-label="Итоги года в цифрах">
+  <span class="ny-stats__label" aria-hidden="true">Итоги года в цифрах</span>
+  <span class="ny-stat" role="listitem"><b data-ny-num="heroes">42</b> героя</span>
+  <span class="ny-stat" role="listitem"><b>6</b> званий</span>
+  <span class="ny-stat" role="listitem"><b data-ny-num="roster">47</b> участников в составе</span>
+  <span class="ny-stat" role="listitem"><b>8</b> минут письма Мав</span>
+  <span class="ny-stat" role="listitem"><b>1</b> новогодний фильм</span>
+</div>
+<div class="ny-nums-bar" id="ny-nums-bar">
+  <span class="ny-nums-bar__label" aria-hidden="true">Хроника в цифрах</span>
+  <span class="ny-nums-bar__row" id="ny-nums-row"></span>
+</div>
+
 <a class="film-cta" id="film-cta" href="motion.html" target="_blank" rel="noopener" aria-haspopup="dialog" aria-controls="ny-film-modal">
   <span class="film-cta__icon" aria-hidden="true">🎬</span>
   <span class="film-cta__text">
