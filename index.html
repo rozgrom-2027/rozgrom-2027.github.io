@@ -917,10 +917,10 @@ body.ny-choosing .music-toggle{display:none!important}
 
   /* ===== пасхалки: клик по снеговику/ёлке ===== */
   [data-ny="snowman"],[data-ny="tree"]{cursor:pointer}
-  .ny-egg{position:fixed;left:50%;bottom:44px;transform:translateX(-50%) translateY(18px);z-index:9950;max-width:min(340px,88vw);padding:11px 18px;border-radius:999px;background:rgba(18,40,69,.94);border:1px solid rgba(255,214,120,.5);box-shadow:0 14px 38px rgba(0,0,0,.6);color:#ffe6a8;font:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;text-align:center;opacity:0;pointer-events:none;transition:opacity .32s,transform .32s;white-space:normal;line-height:1.4}
+  .ny-egg{position:fixed;left:50%;top:15vh;transform:translateX(-50%) translateY(16px);z-index:9980;max-width:min(340px,86vw);padding:11px 18px;border-radius:999px;background:rgba(18,40,69,.96);border:1px solid rgba(255,214,120,.5);box-shadow:0 14px 38px rgba(0,0,0,.62);color:#ffe6a8;font:inherit;font-size:14px;font-weight:600;letter-spacing:.3px;text-align:center;opacity:0;pointer-events:none;transition:opacity .32s,transform .32s;white-space:normal;line-height:1.4}
   .ny-egg.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .ny-egg>b{color:#ffd98a}
-  @media (max-width:640px){.ny-egg{bottom:54px;max-width:min(300px,90vw);font-size:13px;padding:9px 14px}}
+  @media (max-width:640px){.ny-egg{top:calc(14vh + env(safe-area-inset-top));left:12px;right:12px;max-width:calc(100vw - 24px);font-size:13px;padding:9px 14px;transform:translateY(14px)}.ny-egg.show{transform:translateY(0)}}
 
 </style>
 </head>
@@ -1467,8 +1467,15 @@ fin.innerHTML+=html+'</ul>'
   audio.addEventListener('play', setPlay); audio.addEventListener('pause', setPlay); audio.addEventListener('ended', setPlay);
   audio.addEventListener('loadedmetadata', upd); audio.addEventListener('durationchange', upd); audio.addEventListener('timeupdate', upd);
   seek.addEventListener('input', function(){ if(audio.duration){ try{ audio.currentTime = audio.duration * (seek.value/1000); }catch(e){} upd(); } });
-  var speeds=[1,1.25,1.5,2], si=0;
-  speedBtn.addEventListener('click', function(){ si=(si+1)%speeds.length; audio.playbackRate=speeds[si]; speedBtn.textContent=speeds[si]+'×'; });
+  var speeds=[1,1.25,1.5,2];
+  document.addEventListener('click', function(e){
+    var t=e.target && (e.target.closest ? e.target.closest('#mav-speed, .mav-speed') : null); if(!t) return;
+    var si=parseInt(t.getAttribute('data-si')||'0',10)+1; if(si>=speeds.length) si=0;
+    t.setAttribute('data-si', String(si));
+    var a=document.getElementById('mav-audio'); try{ if(a) a.playbackRate=speeds[si]; }catch(e){}
+    t.textContent=speeds[si]+'×';
+  });
+
   var dialog=modal.querySelector('.mav-dialog');
   var fsDown=document.getElementById('mav-fs-down'), fsUp=document.getElementById('mav-fs-up');
   var themeBtn=document.getElementById('mav-theme'), themeIco=document.getElementById('mav-theme-ico'), themeLbl=document.getElementById('mav-theme-lbl');
@@ -2515,6 +2522,34 @@ fin.innerHTML+=html+'</ul>'
     try{ if(window.launchSalut) window.launchSalut(); }catch(err){}
     try{ e.stopPropagation(); }catch(e2){}
   }); });
+})();
+</script>
+<script>
+/* ===== фильм: сайт-музыка гасится на время просмотра и возвращается после ===== */
+(function(){
+  var fm=document.getElementById('ny-film-modal'); if(!fm) return;
+  var a=document.getElementById('newyear-music'); if(!a) return;
+  var fmOpenDuck=false;
+  function filmDuck(){
+    if(fmOpenDuck) return; var ok=false;
+    try{ if(window.siteMusicMuteClip) ok=!!window.siteMusicMuteClip(); }catch(e){}
+    fmOpenDuck=ok;
+  }
+  function filmUnduck(){
+    if(!fmOpenDuck) return; fmOpenDuck=false;
+    try{ if(window.siteMusicUnmuteClip) window.siteMusicUnmuteClip(); }catch(e){}
+    var was=false; try{ was=a.dataset.wasPlaying==='true'; }catch(e){}
+    if(was||a.paused){ try{ var p=a.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
+  }
+  var obs=new MutationObserver(function(list){
+    for(var i=0;i<list.length;i++){
+      if(list[i].attributeName!=='hidden') continue;
+      if(fm.hidden){ filmUnduck(); } else { filmDuck(); }
+    }
+  });
+  obs.observe(fm,{attributes:true,attributeFilter:['hidden']});
+  if(!fm.hidden){ filmDuck(); }
+  window.addEventListener('pagehide', function(){ try{ fmOpenDuck=false; }catch(e){} });
 })();
 </script>
 
