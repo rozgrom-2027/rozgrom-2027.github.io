@@ -1701,42 +1701,48 @@ fin.innerHTML+=html+'</ul>'
   var fw={cv:null,ctx:null,dpr:1,W:0,H:0,parts:[],bursts:[],raf:0,endAt:0,timer:0};
   function fwResize(){
     if(!fw.cv||!fw.ctx) return;
-    fw.dpr=Math.min(2, window.devicePixelRatio||1);
-    fw.W=window.innerWidth||document.documentElement.clientWidth||1200;
-    fw.H=window.innerHeight||document.documentElement.clientHeight||800;
+    var base=(window.devicePixelRatio||1);
+    fw.dpr=Math.min(1.4, base);
+    if(window.innerWidth<640) fw.dpr=Math.min(1.25, base);
+    fw.W=Math.max(240, window.innerWidth||document.documentElement.clientWidth||1200);
+    fw.H=Math.max(160, window.innerHeight||document.documentElement.clientHeight||800);
     fw.cv.width=Math.round(fw.W*fw.dpr); fw.cv.height=Math.round(fw.H*fw.dpr);
     fw.ctx.setTransform(fw.dpr,0,0,fw.dpr,0,0);
+    fw.cv.style.width=fw.W+'px'; fw.cv.style.height=fw.H+'px';
   }
   function fwSpawn(b){
-    var count=58+Math.floor(Math.random()*22), k;
-    var unit=fw.H/720;
-    fw.parts.push({flash:true,x:b.x,y:b.y,life:0,max:16,r:12});
+    var count=26+Math.floor(Math.random()*12), k;
+    var unit=Math.max(fw.H, fw.W)/720;
+    if(fw.parts.length>640) fw.parts.splice(500, fw.parts.length-500);
+    fw.parts.push({flash:true,x:b.x,y:b.y,life:0,max:14,r:10});
     for(k=0;k<count;k++){
-      var a=Math.random()*Math.PI*2, sp=(0.35+Math.random()*0.65)*b.power*unit*(1+Math.random()*0.15);
-      fw.parts.push({x:b.x,y:b.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.35*unit,life:0,max:52+Math.random()*40,col:b.pal[k%b.pal.length],r:(1.1+Math.random()*1.9)*unit,tw:Math.random()*6.28});
+      var a=Math.random()*Math.PI*2, sp=(0.3+Math.random()*0.5)*b.power*unit*(1+Math.random()*0.12);
+      fw.parts.push({x:b.x,y:b.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.3*unit,life:0,max:42+Math.random()*26,col:b.pal[k%b.pal.length],r:(1.0+Math.random()*1.6)*unit,tw:Math.random()*6.28});
     }
   }
   function fwFrame(now){
     var ctx=fw.ctx; if(!ctx){ fw.raf=0; return; }
     fw.raf=0;
+    if(fw.lastF && now-fw.lastF<26){ fw.raf=requestAnimationFrame(fwFrame); return; }
+    fw.lastF=now;
+    if(fw.parts.length>700) fw.parts.splice(560, fw.parts.length-560);
     var i;
     for(i=0;i<fw.bursts.length;i++){ var b=fw.bursts[i]; if(!b.done && now>=b.t){ b.done=true; fwSpawn(b); } }
     ctx.globalCompositeOperation='destination-out';
-    ctx.fillStyle='rgba(0,0,0,0.24)';
+    ctx.fillStyle='rgba(0,0,0,0.26)';
     ctx.fillRect(0,0,fw.W,fw.H);
     ctx.globalCompositeOperation='lighter';
-    var unit=fw.H/720;
+    var unit=Math.max(fw.H, fw.W)/720;
     for(i=fw.parts.length-1;i>=0;i--){
       var p=fw.parts[i];
       if(p.flash){
         p.life++;
         var fa=1-p.life/p.max;
         if(fa<=0){ fw.parts.splice(i,1); continue; }
-        var rad=p.r+p.life*14;
-        var fg=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);
-        fg.addColorStop(0,'rgba(255,247,220,'+(0.8*fa).toFixed(3)+')');
-        fg.addColorStop(1,'rgba(255,247,220,0)');
-        ctx.globalAlpha=1; ctx.fillStyle=fg; ctx.beginPath(); ctx.arc(p.x,p.y,rad,0,6.2832); ctx.fill();
+        var rad=p.r+p.life*11;
+        ctx.globalAlpha=0.85*fa;
+        ctx.fillStyle='rgba(255,247,220,'+(0.85*fa).toFixed(3)+')';
+        ctx.beginPath(); ctx.arc(p.x,p.y,rad,0,6.2832); ctx.fill();
         continue;
       }
       p.life++;
@@ -1756,6 +1762,7 @@ fin.innerHTML+=html+'</ul>'
       ctx.clearRect(0,0,fw.W,fw.H); fw.parts=[]; fw.bursts=[];
       if(fw.cv) fw.cv.classList.remove('is-on');
     }
+    if(window.__fwInspect){ window.__fwInspect.frames=(window.__fwInspect.frames||0)+1; window.__fwInspect.last=now; }
   }
   function launchSalute(){
     document.body.classList.add('ny-salute-on');
@@ -1769,17 +1776,29 @@ fin.innerHTML+=html+'</ul>'
     var now=performance.now();
     fw.endAt=now+5600;
     var pals=[['#ffd98a','#ffb347','#fff4d6','#ff8f5e'],['#7fe3ff','#9ad0ff','#ffffff','#72cdb8'],['#ff8fa3','#ffd1dc','#ffe6a8','#ffffff'],['#b6a4ff','#ff9ff3','#ffe6a8','#ffffff'],['#9ff0c4','#ffd98a','#ffffff','#72cdb8']];
+    if(fw.raf && now<fw.endAt-500) return;
+    if(document.hidden){ if(fw.raf) cancelAnimationFrame(fw.raf); fw.raf=0; fw.parts=[]; fw.bursts=[]; return; }
     var n=7, i;
     for(i=0;i<n;i++){
-      fw.bursts.push({t:now+60+i*250+Math.random()*110, x:(0.10+0.80*Math.random())*fw.W, y:(0.10+0.42*Math.random())*fw.H, pal:pals[i%pals.length], power:3.3+Math.random()*1.9, done:false});
+      fw.bursts.push({t:now+60+i*240+Math.random()*100, x:(0.10+0.80*Math.random())*fw.W, y:(0.10+0.42*Math.random())*fw.H, pal:pals[i%pals.length], power:2.9+Math.random()*1.4, done:false});
     }
-    fw.bursts.push({t:now+60+n*250+90, x:0.5*fw.W, y:0.22*fw.H, pal:pals[0], power:5.6, done:false});
-    if(!fw.raf) fw.raf=requestAnimationFrame(fwFrame);
+    fw.bursts.push({t:now+60+n*240+70, x:0.5*fw.W, y:0.22*fw.H, pal:pals[0], power:3.9, done:false});
+    if(fw.raf) cancelAnimationFrame(fw.raf);
+    fw.raf=requestAnimationFrame(fwFrame);
   }
   (function(){
     ['ny-salute-top','ny-salute'].forEach(function(id){ var b=document.getElementById(id); if(b) b.addEventListener('click', launchSalute); });
     Array.prototype.forEach.call(document.querySelectorAll('.ny-side'), function(el){ el.addEventListener('click', launchSalute); });
     window.addEventListener('resize', function(){ if(fw.raf) fwResize(); }, {passive:true});
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){
+        clearTimeout(fw.timer); fw.timer=0;
+        try{ if(fw.raf){ cancelAnimationFrame(fw.raf); fw.raf=0; } fw.parts=[]; fw.bursts=[]; if(fw.cv&&fw.ctx){ fw.ctx.clearRect(0,0,fw.W,fw.H); fw.cv.classList.remove('is-on'); } }catch(e){}
+        document.body.classList.remove('ny-salute-on');
+      }
+    });
+    window.addEventListener('pagehide', function(){ try{ if(fw.raf){ cancelAnimationFrame(fw.raf); fw.raf=0; } fw.parts=[]; fw.bursts=[]; }catch(e){} });
+    window.__fwStatus=function(){ return {running:!!fw.raf, parts:fw.parts.length, burstsPending:fw.bursts.filter(function(b){return !b.done;}).length, dpr:fw.dpr, w:fw.W, h:fw.H}; };
   })();
 
   /* ================= 1. Квиз «Кто из ROZ[grom]?» ================= */
