@@ -584,7 +584,7 @@ body.ny-choosing .ny-modebar{display:none!important}
 .ny-geo__title::after{content:"";display:block;width:46px;height:2px;margin-top:7px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(240,196,84,.55)}
 .ny-geo-sub{margin:6px 0 10px;font-size:12px;font-weight:600;letter-spacing:.4px;color:rgba(168,236,212,.82)}
 .ny-geo-emblem{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 2px;padding:0 2px;box-sizing:border-box}
-.ny-geo-emblem__name{flex:0 1 auto;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(19px,3.1vw,30px);letter-spacing:.12em;line-height:1.2;text-align:center;white-space:nowrap;color:#ffe7ad;text-shadow:0 0 16px rgba(240,196,84,.6),0 2px 14px rgba(240,196,84,.35),0 1px 0 rgba(255,255,255,.25)}
+.ny-geo-emblem__name{flex:0 1 auto;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(19px,3.1vw,30px);letter-spacing:.12em;line-height:1.2;text-align:center;white-space:nowrap;color:#ffe7ad;text-shadow:0 0 16px rgba(240,196,84,.6),0 2px 14px rgba(240,196,84,.35),0 1px 0 rgba(255,255,255,.25);animation:ny-emblem-glow 5.4s ease-in-out infinite}
 .ny-geo-emblem__line{flex:1 1 auto;max-width:96px;height:1px;min-width:14px;position:relative;background:linear-gradient(90deg,transparent,rgba(240,196,84,.8))}
 .ny-geo-emblem__line:last-child{transform:scaleX(-1)}
 .ny-geo-emblem__line::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#f2d18b;box-shadow:0 0 8px rgba(240,196,84,.75)}
@@ -604,6 +604,12 @@ body.ny-choosing .ny-modebar{display:none!important}
 .ny-geo-chip.geo-hot{text-decoration:underline;text-decoration-color:rgba(240,196,84,.6);text-shadow:0 0 9px var(--gold);box-shadow:0 0 0 1px rgba(240,196,84,.45),inset 0 0 8px rgba(240,196,84,.18);transform:scale(1.06)}
 .geo-planet,.geo-rim,.geo-land,.geo-land-atmo,.geo-night,.geo-sign-orn{pointer-events:none}
 .geo-night circle{pointer-events:none}
+.geo-dust{pointer-events:none}
+.geo-stars circle{animation:geo-star 3.3s ease-in-out infinite;transform-box:fill-box}
+.geo-stars circle:nth-child(6n+2){animation-delay:.5s}.geo-stars circle:nth-child(6n+3){animation-delay:1.1s}.geo-stars circle:nth-child(6n+4){animation-delay:1.7s}.geo-stars circle:nth-child(6n+5){animation-delay:2.3s}.geo-stars circle:nth-child(6n){animation-delay:2.9s}
+@keyframes geo-star{0%,100%{opacity:.3}50%{opacity:.9}}
+@keyframes ny-emblem-glow{0%,100%{text-shadow:0 0 8px rgba(240,196,84,.45),0 2px 12px rgba(240,196,84,.3)}50%{text-shadow:0 0 16px rgba(240,196,84,.62),0 0 26px rgba(240,196,84,.4),0 0 44px rgba(242,209,139,.22)}}
+@media (prefers-reduced-motion:reduce){.geo-dot{animation:none}.ny-geo-chip,.geo-dot,.geo-union-float{transition:none;animation:none}.geo-stars circle{animation:none}.ny-geo-emblem__name{animation:none}}
 .geo-dot{animation:geo-beam 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%;cursor:pointer;transition:transform .26s ease,opacity .26s ease,filter .26s ease}
 .geo-dot:hover{filter:drop-shadow(0 0 5px #f6c47a)}
 .geo-dot.geo-hot{transform:scale(2.2);filter:drop-shadow(0 0 9px #f6c47a);opacity:1;transition:transform .26s,filter .26s}
@@ -1111,6 +1117,7 @@ body.ny-choosing .ny-modebar{display:none!important}
       </g>
       <text class="geo-union-float" x="50" y="3.8" text-anchor="middle" font-size="4.2" fill="url(#geoGoldText)" filter="url(#geoFloatGlow)">Союз ROZ[grom]</text>
       <g id="geo-dots"></g>
+      <g id="geo-dust" aria-hidden="true"></g>
     </svg>
     <div class="geo-tip" id="geo-tip" role="status" aria-live="polite" aria-hidden="true"></div>
   </div>
@@ -2033,6 +2040,7 @@ const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.
     setHot(idx); showTip(idx);
     if(picked) picked.textContent=places[idx];
   });
+  (function(){try{var g=document.getElementById('geo-dust');if(!g)return;var svg=g.ownerSVGElement;if(!svg)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var n=16;for(var i=0;i<n;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('fill','#ffe0a0');c.setAttribute('opacity','.3');c.setAttribute('r','.4');g.appendChild(c);} var mots=[].slice.call(g.children);function spawn(m){m._x=4+Math.random()*92;m._y=9+Math.random()*46;m._a=0;} mots.forEach(spawn);function frame(){ mots.forEach(function(m){ if(!m._x)return; var k=0.012+Math.random()*0.01; m._x+=(50-m._x)*k; m._y+=(9.6-m._y)*k; m._a++; if(Math.hypot(50-m._x,9.6-m._y)<1.7||m._a>360){ spawn(m); } m.setAttribute('cx',m._x.toFixed(1)); m.setAttribute('cy',m._y.toFixed(1)); }); requestAnimationFrame(frame);} requestAnimationFrame(frame);}catch(e){} })();
 })();
     var WISHES={"Добрый":"Пусть сны будут сладкими, а «мои хорошие» — рядом","Самурай":"Пусть дела подождут, а команда дождётся","Мав":"Пусть ресурсы не кончаются, а сходки продолжаются","Текила":"Пусть конфликты решаются, а нефть качается","Алечка":"Пусть чат зажигается, как гирлянда","Петя":"Пусть ночи будут добрыми, а боты — только мы","Полли":"Пусть нефть идёт по часам, а приказы — с юмором","Симона":"Пусть правда звучит с любовью, а характер помогает","Макря":"Пусть силы прибавляются, а броски попадают","Пухыхлик":"Пусть утро будет добрым, а Самурай — не против","Ice-D":"Пусть рок звучит громче, а сын гордится","Карамелька":"Пусть возвращения будут тёплыми, а ожидание — коротким","Ламия":"Пусть тебя находят даже под новым ником","Рваное мясо":"Пусть всё решается само, а встречи случаются","Радист":"Пусть маяк горит, а шеф радует","Капитан Бо":"Пусть штурвал держится, а команда встаёт","Технолог":"Пусть маяк не гаснет, а опыт помогает","Ада":"Пусть секреты открываются, а Москва удивляет","Маша":"Пусть домики не горят, а объятия согревают","Дьяволица":"Пусть интриги будут добрыми, а аккаунты целы","Дидилда":"Пусть резервуар идёт как часы, а настолки собирают","Василиса":"Пусть чай не остывает, а мудрость — с юмором","Вольный Сокол":"Пусть оливье хватает, а шутки долетают","Дина":"Пусть три аккаунта успевают, а сон находится","Кучер":"Пусть праздник приходит вовремя — как ты","Мих-Мих":"Пусть солнце заглядывает чаще, а тепло остаётся","Ириска":"Пусть радость находится в кармане, как конфета","Ёла":"Пусть год будет ярким, как ёлочная игрушка","Вадястый":"Пусть объятия будут золотыми, а отряд сильнее","Anastasha":"Пусть тепло согревает, а игра радует","add.infinitum":"Пусть оптимизм не заканчивается — он бесконечен","Админ":"Пусть пожары будут только в игре, а движение вечным","Бастет":"Пусть грация не теряется, а дом ждёт","Lilu-ся":"Пусть звёздочка сияет, а праздник длится","MiAcXe24":"Пусть опыт растёт, а наставник рядом","Зебра":"Пусть клады находятся, а сила прибавляется","Labrador":"Пусть верность ценится, а друг всегда рядом","Елена":"Пусть часовые пояса не мешают, а сердце — с союзом","Дядюшка Ау":"Пусть всё будет под контролем, даже если непонятно что","Yumi":"Пусть рестарты случаются реже, а фонарик всегда горит","Stasya":"Пусть день будет ярким, как гирлянда, и никогда — серым","Muse":"Пусть муза вдохновляет, а сила всегда будет на месте"};
     var CURATED=[
