@@ -910,8 +910,7 @@ body.ny-choosing .music-toggle{display:none!important}
   /* ===== сворачивание панели форматов ===== */
   body.ny-fold-modebar .ny-modebar{width:62px;height:64px;padding:0;border-radius:18px;align-items:center;justify-content:center}
   body.ny-fold-modebar .ny-modebar__label,body.ny-fold-modebar .ny-modebar__seg{display:none}
-  body.ny-fold-modebar .ny-modebar__fold{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;border-radius:50%;border:1px solid rgba(240,196,84,.5);background:rgba(240,196,84,.16);color:#ffe6a8;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-  body:not(.ny-fold-modebar) .ny-modebar__fold{display:none}
+  .ny-modebar__fold{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 0 0 10px;border-radius:50%;border:1px solid rgba(240,196,84,.5);background:rgba(240,196,84,.16);color:#ffe6a8;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
   .ny-modebar__fold:focus-visible{outline:2px solid #ffcf62;outline-offset:2px}
   body:not(.ny-fold-modebar) .ny-finale,body:not(.ny-fold-modebar) .ny-share-row,body:not(.ny-fold-modebar) .ny-wishes{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   @media (max-width:640px){body:not(.ny-fold-modebar) .ny-finale,body:not(.ny-fold-modebar) .ny-share-row,body:not(.ny-fold-modebar) .ny-wishes{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
