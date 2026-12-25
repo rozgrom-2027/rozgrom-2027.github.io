@@ -2868,5 +2868,46 @@ try{(function(){try{var a=document.getElementById('newyear-music');if(!a)return;
   try{ if(localStorage.getItem(M)==='on'){ ducks['ext']=1; apply(); } }catch(e){}
 })();
 </script>
+
+<style>
+.egg{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin:10px 4px 0;border-radius:50%;border:1px solid rgba(255,214,120,.4);background:rgba(255,224,150,.12);color:#ffe7ad;font-size:26px;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .16s,border-color .2s,background .2s}
+.egg:hover{transform:translateY(-2px);border-color:rgba(255,224,150,.7)}
+.egg:active{transform:scale(.92)}
+@media (prefers-reduced-motion: reduce){ .egg{transition:none} }
+</style>
+<script>
+(function(){
+  var phrases=["Мои хорошие","сколько бм, якорей","поднять щиты","делаем ВС","так и было задумано","креееп, сбивай","Игру по-крупному","семья года"];
+  var idx=0;
+  function show(text){
+    var el=document.getElementById('ny-egg');
+    if(!el) return;
+    el.textContent=String(text); el.classList.add('show'); clearTimeout(show.__t); show.__t=setTimeout(function(){ el.classList.remove('show'); },3200);
+  }
+  function saluteNow(){ try{ if(window.launchSalut) window.launchSalut(); }catch(e){} try{ var b=document.getElementById('ny-salute')||document.querySelector('[data-ny="ny-salute"]'); if(b) b.click(); }catch(e){} }
+  function applyPulse(t){ try{ t.classList.add('egg-pulse'); setTimeout(function(){ t.classList.remove('egg-pulse'); },600); }catch(e){} }
+  function tap(e,t){
+    if(e) try{ e.preventDefault(); }catch(e2){}
+    var k=t.getAttribute('data-egg');
+    if(k==='snowman-end'){ saluteNow(); show('🎇 '+phrases[idx%phrases.length]); idx++; }
+    else if(k==='tree-end'){ saluteNow(); show('Ёлка стоит — сад рядом. С Новым годом, РОЗ!'); }
+    else if(k==='phrase'){ show(phrases[(idx++)%phrases.length]); applyPulse(t); }
+    else if(k==='nums'){ show('Итоги не сходятся дважды: год и так полный.'); applyPulse(t); }
+    else { show(phrases[(idx++)%phrases.length]); }
+  }
+  function addEgg(parent, html){ if(!parent) return; var d=document.createElement('div'); d.innerHTML=html; var n; while((n=d.firstChild)){ if(n.nodeType===1) parent.appendChild(n); else d.removeChild(n); } }
+  function ensureFinalEggs(){
+    addEgg(document.querySelector('.ny-finale'), '<span class="egg egg-snowman" data-egg="snowman-end" role="button" tabindex="0" aria-label="Снеговик (пасхалка)">☃</span><span class="egg egg-tree" data-egg="tree-end" role="button" tabindex="0" aria-label="Ёлка (пасхалка)">🎄</span>');
+    addEgg(document.querySelector('.ny-phrases'), '<span class="egg egg-star" data-egg="phrase" role="button" tabindex="0" aria-label="Тайная фраза (пасхалка)">✧</span>');
+    addEgg(document.querySelector('.ny-nums-bar'), '<span class="egg egg-star" data-egg="nums" role="button" tabindex="0" aria-label="Секрет итогов (пасхалка)">✦</span>');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', ensureFinalEggs); else ensureFinalEggs();
+  document.addEventListener('click', function(e){ var t=e.target&&e.target.closest?e.target.closest('[data-egg]'):null; if(t){ try{ e.preventDefault(); }catch(e2){} try{ e.stopPropagation(); }catch(e2){} tap(e,t); } });
+  document.addEventListener('pointerdown', function(e){ if(!e||e.pointerType!=='touch'&&e.pointerType!=='pen') return; var t=e.target&&e.target.closest?e.target.closest('[data-egg]'):null; if(t){ try{ tap(e,t); }catch(e2){} } }, true);
+  document.addEventListener('keydown', function(e){ if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest&&e.target.closest('[data-egg]')){ e.preventDefault(); tap(e,e.target.closest('[data-egg]')); } });
+  try{ var st=document.createElement('style'); st.textContent='@keyframes eggPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}} .egg-pulse{animation:eggPulse .45s ease}'; document.head.appendChild(st); }catch(e){}
+})();
+</script>
+
 </body>
 </html>
