@@ -2809,5 +2809,64 @@ const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.
 try{(function(){try{var a=document.getElementById('newyear-music');if(!a)return;if(window.__MusicKeepDone)return;window.__MusicKeepDone=1;var store=window.sessionStorage||{setItem:function(){},getItem:function(){return null;}};var K='nyMusicOn',KP='nyMusicPos';function playing(){try{return !(a.paused||a.ended);}catch(e){return false;}}function savePos(){try{store.setItem(K,playing()?'1':'0');if(!isNaN(a.currentTime))store.setItem(KP,String(a.currentTime));}catch(e){}}function resume(){try{if(store.getItem(K)!=='1')return;var p=parseFloat(store.getItem(KP)||'0');if(isNaN(p)||p<0)p=0;if(a.readyState>=1&&p>0&&p!==a.currentTime){try{a.currentTime=p;}catch(e2){}}if(a.paused){var pl=a.play();if(pl&&typeof pl.then==='function'){pl.then(function(){try{var b=document.getElementById('music-toggle');if(b)b.setAttribute('aria-label','Поставить музыку на паузу');}catch(e3){};}).catch(function(){});}}}catch(e){}}function kick(){try{if(store.getItem(K)!=='1')return;if(a.paused){var p=parseFloat(store.getItem(KP)||'0');if(!isNaN(p)&&p>0&&a.readyState>=1){try{a.currentTime=p;}catch(e){}}a.play().catch(function(){});}}catch(e){}}if(document.addEventListener){document.addEventListener('pointerdown',kick,{once:true,passive:true});document.addEventListener('keydown',kick,{once:true,passive:true});document.addEventListener('visibilitychange',function(){try{if(document.hidden){savePos();return;}if(a&&a.volume<0.55&&(!a.dataset||a.dataset.mutedBy!=='clip')){try{a.volume=0.55;}catch(e){}}resume();}catch(e){}});window.addEventListener('pageshow',resume);window.addEventListener('pagehide',savePos);}try{a.addEventListener('timeupdate',function(){try{if(!a.paused){store.setItem(KP,String(a.currentTime));if(playing())store.setItem(K,'1');}}catch(e){}},{passive:true});}catch(e){}setTimeout(function(){try{resume();}catch(e){}},1200);}catch(e){}})();
 }catch(e){}
 </script>
+<script>
+(function(){
+  var music=document.getElementById('newyear-music');
+  if(!music) return;
+  var M='rozmusic';
+  var ducks={};
+  var ducked=false;
+  var wasPlaying=false;
+  var musicId='newyear-music';
+  function need(){ var any=false; for(var k in ducks){ if(ducks[k]>0) any=true; } return any; }
+  function apply(){
+    var n=need();
+    if(n&&!ducked){
+      ducked=true;
+      try{ wasPlaying=(!music.paused&&!music.ended); }catch(e){}
+      try{ localStorage.setItem(M,'on'); }catch(e){}
+      try{ music.volume=0; music.pause(); }catch(e){}
+      var b=document.getElementById('music-toggle');
+      if(b){ try{ b.classList.remove('playing'); b.setAttribute('aria-pressed','false'); }catch(e){} }
+    } else if(!n&&ducked){
+      ducked=false;
+      try{ localStorage.setItem(M,'off'); }catch(e){}
+      if(wasPlaying&&music.paused){
+        var p=null; try{ p=music.play(); }catch(e){}
+        if(p&&p.catch){ try{ p.catch(function(){}); }catch(e){} }
+      }
+      try{ music.volume=0.55; }catch(e){}
+    }
+  }
+  function duck(src){
+    ducks[src||'x']=(ducks[src||'x']||0)+1;
+    try{ if(window.__chronMusicDuck) window.__chronMusicDuck(src||'media'); }catch(e){}
+    apply();
+  }
+  function unduck(src){
+    ducks[src||'x']=Math.max(0,(ducks[src||'x']||0)-1);
+    try{ if(window.__chronMusicUnduck) window.__chronMusicUnduck(src||'media'); }catch(e){}
+    apply();
+  }
+  window.__duckSflixBroadcast=function(){ try{ localStorage.setItem(M,'on'); }catch(e){} };
+  window.__unduckSflixBroadcast=function(){ try{ localStorage.setItem(M,'off'); }catch(e){} };
+  function isOwn(el){ return !!(el&&el.id===musicId); }
+  ['play','pause','ended'].forEach(function(evt){
+    document.addEventListener(evt, function(e){
+      var el=e.target;
+      if(!el) return;
+      var isMedia=(el.tagName==='AUDIO'||el.tagName==='VIDEO');
+      if(!isMedia) return;
+      if(isOwn(el)) return;
+      if(evt==='play') duck('media');
+      else unduck('media');
+    }, true);
+  });
+  window.addEventListener('storage', function(ev){
+    try{ if(!ev||ev.key!==M) return; if(ev.newValue==='on') duck('ext'); else if(ev.newValue==='off'||ev.newValue===null||ev.newValue==='') unduck('ext'); }catch(e){}
+  });
+  try{ if(localStorage.getItem(M)==='on'){ ducks['ext']=1; apply(); } }catch(e){}
+})();
+</script>
 </body>
 </html>
