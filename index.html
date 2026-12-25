@@ -582,14 +582,26 @@ body.ny-choosing .ny-modebar{display:none!important}
 .ny-geo{position:relative;width:calc(100% - 20px);max-width:960px;margin:0 auto 14px;padding:16px 12px;border-radius:16px;overflow:hidden;background-color:#060811;background:radial-gradient(circle at 50% 40%,#0f1c38 34%,#070916 100%);background-image:radial-gradient(1.1px 1.1px at 6% 8%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 94% 6%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 8% 93%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 93% 90%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 17% 5%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 83% 11%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 3% 44%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 97% 48%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 13% 85%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 89% 18%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 24% 96%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 76% 3%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 4% 68%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 22% 18%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 70% 9%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 55% 3%,#f2d18b52,transparent 60%),radial-gradient(1.1px 1.1px at 92% 52%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 15% 72%,#f2d18b4d,transparent 60%),radial-gradient(1.1px 1.1px at 87% 66%,#f2d18b4d,transparent 60%),radial-gradient(circle at 50% 40%,#0f1c38 34%,#070916 100%);border:1px solid rgba(255,214,120,.3);box-shadow:0 10px 30px rgba(2,8,22,.45),inset 0 1px 0 rgba(255,255,255,.06);z-index:4}
 .ny-geo__title{margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(19px,2.4vw,25px);color:#fff;line-height:1.15;text-shadow:0 2px 12px rgba(240,196,84,.35);white-space:nowrap}
 .ny-geo__title::after{content:"";display:block;width:46px;height:2px;margin-top:7px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(240,196,84,.55)}
-.ny-geo-sub{margin:6px 0 10px;font-size:12px;font-weight:600;letter-spacing:.4px;color:rgba(168,236,212,.82)}
+.ny-geo-manifest{display:flex;flex-direction:column;align-items:center;gap:6px;margin:9px 0 6px}
+.ny-geo-slogan{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:820px;margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(14px,2vw,19px);letter-spacing:.12em;line-height:1.22;text-transform:uppercase;text-align:center;color:#ffe7ad;text-shadow:0 0 16px rgba(240,196,84,.55),0 2px 12px rgba(240,196,84,.35),0 1px 0 rgba(255,255,255,.25)}
+.ny-geo-slogan__text{display:inline-block;padding:0 2px}
+.ny-geo-slogan__line{flex:0 1 96px;min-width:16px;height:1px;position:relative;background:linear-gradient(90deg,transparent,rgba(240,196,84,.85))}
+.ny-geo-slogan__line--r{transform:scaleX(-1)}
+.ny-geo-slogan__line::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#f2d18b;box-shadow:0 0 8px rgba(240,196,84,.75)}
+.ny-geo-slogan__star{flex:0 0 auto;font-size:.56em;line-height:1;color:#f2d18b;text-shadow:0 0 10px rgba(240,196,84,.85)}
+.ny-geo-stats{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+.ny-geo-stat{display:inline-flex;align-items:baseline;gap:5px;padding:3px 10px 4px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.3px;color:rgba(214,232,244,.86);background:linear-gradient(180deg,rgba(255,214,120,.11),rgba(255,214,120,.03));border:1px solid rgba(255,214,120,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 8px rgba(2,8,22,.25)}
+.ny-geo-stat b{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:15px;line-height:1;color:#ffe7ad;text-shadow:0 0 10px rgba(240,196,84,.5)}
 .ny-geo-emblem{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0 2px;padding:0 2px;box-sizing:border-box}
 .ny-geo-emblem__name{flex:0 1 auto;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(19px,3.1vw,30px);letter-spacing:.12em;line-height:1.2;text-align:center;white-space:nowrap;color:#ffe7ad;text-shadow:0 0 16px rgba(240,196,84,.6),0 2px 14px rgba(240,196,84,.35),0 1px 0 rgba(255,255,255,.25);animation:ny-emblem-glow 5.4s ease-in-out infinite}
 .ny-geo-emblem__line{flex:1 1 auto;max-width:96px;height:1px;min-width:14px;position:relative;background:linear-gradient(90deg,transparent,rgba(240,196,84,.8))}
 .ny-geo-emblem__line:last-child{transform:scaleX(-1)}
 .ny-geo-emblem__line::after{content:"";position:absolute;right:-2px;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#f2d18b;box-shadow:0 0 8px rgba(240,196,84,.75)}
-@media (max-width:640px){.ny-geo-emblem{gap:8px;margin-top:8px.ny-geo-legend{font-size:11px;padding:6px 10px}}.ny-geo-emblem__name{font-size:19px;letter-spacing:.06em}.ny-geo-emblem__line{max-width:44px}}
-  .ny-geo-legend{margin:10px 2px 4px;padding:7px 12px;font-size:12px;font-weight:600;letter-spacing:.3px;color:rgba(168,236,212,.8);text-align:center;background:linear-gradient(180deg,rgba(255,214,120,.12),rgba(255,214,120,.03));border:1px solid rgba(255,214,120,.28);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+@media (max-width:640px){.ny-geo-emblem{gap:8px;margin-top:8px}.ny-geo-legend{font-size:11px;padding:6px 10px;gap:5px 12px}.ny-geo-emblem__name{font-size:19px;letter-spacing:.06em}.ny-geo-emblem__line{max-width:44px}}
+  .ny-geo-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 20px;margin:10px 2px 4px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.3px;color:rgba(168,236,212,.82);text-align:center;background:linear-gradient(180deg,rgba(255,214,120,.12),rgba(255,214,120,.03));border:1px solid rgba(255,214,120,.28);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.ny-geo-key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ny-geo-key__dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8ea,#f6c47a 55%,#c98a2e);box-shadow:0 0 7px rgba(240,196,84,.75)}
+.ny-geo-key__star{flex:0 0 auto;font-size:12px;line-height:1;color:#f2d18b;text-shadow:0 0 8px rgba(240,196,84,.85)}
 
 
 
@@ -598,7 +610,8 @@ body.ny-choosing .ny-modebar{display:none!important}
 .ny-geo-map__svg{display:block;width:100%;height:auto}
 .geo-tip{position:absolute;left:0;top:0;min-width:96px;max-width:176px;padding:5px 9px;border-radius:8px;font-size:12px;line-height:1.3;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(2,8,22,.6);background:linear-gradient(160deg,rgba(255,214,120,.92),rgba(240,196,84,.78));border:1px solid rgba(255,214,120,.5);box-shadow:0 4px 14px rgba(2,8,22,.4);pointer-events:none;opacity:0;transform:translate(10px,-50%);transition:opacity .18s ease;z-index:6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .geo-tip.is-on{opacity:1}
-.ny-geo-picked{min-height:18px;margin:8px 0 10px;font-size:12px;font-weight:600;color:rgba(168,236,212,.9);letter-spacing:.3px}
+.ny-geo-picked{min-height:18px;margin:8px 0 10px;font-size:12px;font-weight:600;color:#ffe7ad;letter-spacing:.3px;text-align:center;text-shadow:0 0 10px rgba(240,196,84,.35)}
+.ny-geo-picked.is-hint{color:rgba(168,236,212,.62);font-weight:500;letter-spacing:.2px;text-shadow:none}
 .ny-geo-list{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:6px 0 4px;padding:0}
 .ny-geo-chip{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;font-size:13px;line-height:1.3;font-weight:600;color:var(--fur);background:rgba(28,42,71,.55);border:1px solid rgba(255,214,120,.24);cursor:pointer;transition:transform .18s ease,text-shadow .18s ease,box-shadow .18s ease}
 .ny-geo-chip::before{content:"";flex:0 0 auto;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(240,196,84,.55)}
@@ -622,7 +635,7 @@ body.ny-choosing .ny-modebar{display:none!important}
 .geo-union-float{font-family:Georgia,'Times New Roman',serif;font-weight:400;white-space:nowrap;letter-spacing:1.6px;animation:geo-float 6.6s ease-in-out infinite}
 .geo-land-atmo{fill:none;stroke:#f2d18b;stroke-width:2.2;stroke-opacity:.28}
 @media (prefers-reduced-motion:reduce){.geo-dot{animation:none}.ny-geo-chip,.geo-dot,.geo-union-float{transition:none;animation:none}}
-@media (max-width:640px){.ny-geo{padding:14px 10px;margin-bottom:12px}.ny-geo-sub{font-size:11px;margin-bottom:10px}.ny-geo-map{border-radius:10px}.ny-geo-list{gap:6px}.ny-geo-chip{padding:5px 9px;font-size:12px}.geo-tip{max-width:140px;font-size:11px}.geo-union-float{font-size:3.2px;letter-spacing:1.1px}.geo-spike{stroke-width:.6}.geo-unity{r:3.2}}
+@media (max-width:640px){.ny-geo{padding:14px 10px;margin-bottom:12px}.ny-geo-manifest{gap:6px;margin:9px 0 7px}.ny-geo-slogan{font-size:14px;letter-spacing:.04em;gap:8px}.ny-geo-slogan__line{display:none}.ny-geo-stats{display:grid;grid-template-columns:repeat(2,auto);gap:6px 8px;justify-content:center}.ny-geo-stat{padding:3px 10px 4px;font-size:11px;gap:4px}.ny-geo-stat b{font-size:14px}.ny-geo-map{border-radius:10px}.ny-geo-list{gap:6px}.ny-geo-chip{padding:5px 9px;font-size:12px}.geo-tip{max-width:140px;font-size:11px}.geo-union-float{font-size:3.2px;letter-spacing:1.1px}.geo-spike{stroke-width:.6}.geo-unity{r:3.2}}
   /* Поиск «Найди себя» */
   .ny-search{display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:700px;margin:0 auto 16px;padding:8px 12px;border-radius:999px;position:relative;z-index:5;
     background:linear-gradient(180deg,rgba(10,28,52,.86),rgba(7,20,40,.9));border:1px solid rgba(255,214,120,.38);
@@ -1058,7 +1071,21 @@ body.ny-choosing .ny-modebar{display:none!important}
     <span class="ny-geo-emblem__name">Союз ROZ[grom]</span>
     <span class="ny-geo-emblem__line" aria-hidden="true"></span>
   </div>
-  <p class="ny-geo-sub" id="geo-sub"></p>
+  <div class="ny-geo-manifest">
+    <p class="ny-geo-slogan" id="geo-sub">
+      <span class="ny-geo-slogan__star" aria-hidden="true">✦</span>
+      <span class="ny-geo-slogan__line" aria-hidden="true"></span>
+      <span class="ny-geo-slogan__text">Мы из разных городов — один союз</span>
+      <span class="ny-geo-slogan__line ny-geo-slogan__line--r" aria-hidden="true"></span>
+      <span class="ny-geo-slogan__star" aria-hidden="true">✦</span>
+    </p>
+    <ul class="ny-geo-stats" aria-label="География союза в цифрах">
+      <li class="ny-geo-stat"><b id="geo-city-count">25</b><span>на карте</span></li>
+      <li class="ny-geo-stat"><b id="geo-tz-count">6</b><span>часовых поясов</span></li>
+      <li class="ny-geo-stat"><b>42</b><span>героя</span></li>
+      <li class="ny-geo-stat"><b>1</b><span>союз</span></li>
+    </ul>
+  </div>
   <div class="ny-geo-map" id="ny-geo-map">
     <svg class="ny-geo-map__svg" viewBox="0 0 100 62" role="img" aria-label="Ночная карта России: города союза светятся золотыми огнями" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1110,9 +1137,9 @@ body.ny-choosing .ny-modebar{display:none!important}
     </svg>
     <div class="geo-tip" id="geo-tip" role="status" aria-live="polite" aria-hidden="true"></div>
   </div>
-    <p class="ny-geo-legend" id="geo-legend">✦ Каждый город союза · луч ведёт к общей точке · наведи на город — имя · тап по городу — имя в строке ниже</p>
+    <p class="ny-geo-legend" id="geo-legend"><span class="ny-geo-key"><span class="ny-geo-key__dot" aria-hidden="true"></span>город союза</span><span class="ny-geo-key"><span class="ny-geo-key__star" aria-hidden="true">✦</span>общая точка — «Союз ROZ[grom]»</span></p>
     
-  <p class="ny-geo-picked" id="geo-picked" role="status" aria-live="polite"></p>
+  <p class="ny-geo-picked is-hint" id="geo-picked" role="status" aria-live="polite">Выбери город на карте или в списке</p>
   <ul class="ny-geo-list" id="geo-list"></ul>
 </section>
 <div class="ny-stats" role="list" aria-label="Итоги года в цифрах">
@@ -1970,12 +1997,17 @@ const NY_NUMS={heroes:42,roster:47,frames:86,cities:4,meetups:3,clip:'2:34',film
   document.querySelectorAll('[data-ny-num]').forEach(function(el){ var v=n[el.getAttribute('data-ny-num')]; if(v!==undefined) el.textContent=v; });
   document.querySelectorAll('[data-ny-tpl]').forEach(function(el){ var t=el.getAttribute('data-ny-tpl'); if(!t) return; el.textContent=t.replace(/\{(\w+)\}/g,function(_,k){ return (k in n)?n[k]:'{'+k+'}'; }); });
 })();
-const GEO_PLACES=['Омск','Деревня Энколово','Шлиссельбург','Белгород','Глазов','Казань','Калуга','Ковалевское','Раменское','Выборг','Нижневартовск','Екатеринбург','Полевской','Москва','Санкт-Петербург','Великий Новгород','Иваново','Ульяновск','Краснодар','Усть джегута','Чита','Хабаровск','Благовещенск','Тверь','Махачкала'];
+const GEO_PLACES=['Омск','Деревня Энколово','Шлиссельбург','Белгород','Глазов','Казань','Калуга','Ковалевское','Раменское','Выборг','Нижневартовск','Екатеринбург','Полевской','Москва','Санкт-Петербург','Великий Новгород','Иваново','Ульяновск','Краснодар','Усть-Джегута','Чита','Хабаровск','Благовещенск','Тверь','Махачкала'];
 const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.5],[17.4,31.2],[20.9,24.4],[19.2,31.5],[20.9,23.3],[41.3,40.1],[30.7,40.1],[30.2,40.4],[19.1,31],[20.6,24.6],[19.5,25.9],[21.6,31.8],[22.6,37.5],[9.9,39.5],[10.6,42],[63.8,51.8],[80.3,50],[74.2,50.7],[19.5,29.4],[13,46.4]];
 (function(){
   var sec=document.getElementById('ny-geo'); if(!sec) return;
   if(typeof GEO_PLACES==='undefined'||typeof GEO_POS==='undefined') return;
   var places=GEO_PLACES, pos=GEO_POS;
+  var GEO_TZ=[6,3,3,3,4,3,3,3,3,3,5,5,5,3,3,3,3,4,3,3,9,10,9,3,3];
+  var cityCount=document.getElementById('geo-city-count');
+  if(cityCount) cityCount.textContent=places.length;
+  var tzCount=document.getElementById('geo-tz-count');
+  if(tzCount){ var tzSeen={}, tzN=0; for(var ti=0;ti<GEO_TZ.length&&ti<places.length;ti++){ if(!tzSeen[GEO_TZ[ti]]){ tzSeen[GEO_TZ[ti]]=1; tzN++; } } tzCount.textContent=tzN; }
   var n=Math.min(places.length,pos.length);
   var dots=document.getElementById('geo-dots');
   if(dots){
@@ -1996,9 +2028,14 @@ const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.
     }
     list.innerHTML=lf;
   }
-  var sub=document.getElementById('geo-sub');
-  if(sub) sub.textContent='мы из разных городов — один союз';
   var tip=document.getElementById('geo-tip'), picked=document.getElementById('geo-picked');
+  var GEO_HINT='Выбери город на карте или в списке';
+  function showPicked(name){
+    if(!picked) return;
+    if(name){ picked.textContent=name; picked.classList.remove('is-hint'); }
+    else { picked.textContent=GEO_HINT; picked.classList.add('is-hint'); }
+  }
+  showPicked('');
   function clearHot(){ sec.querySelectorAll('.geo-hot').forEach(function(el){ el.classList.remove('geo-hot'); }); hotIdx=null; }
   function clearTip(){ if(tip){ tip.classList.remove('is-on'); tip.setAttribute('aria-hidden','true'); } }
   function showTip(idx){
@@ -2028,9 +2065,9 @@ const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.
     if(!t) return;
     var idx=parseInt(t.getAttribute('data-geo'),10);
     if(isNaN(idx)) return;
-    if(hotIdx===idx){ clearHot(); clearTip(); if(picked) picked.textContent=''; return; }
+    if(hotIdx===idx){ clearHot(); clearTip(); showPicked(''); return; }
     setHot(idx); showTip(idx);
-    if(picked) picked.textContent=places[idx];
+    showPicked(places[idx]);
   });
   sec.addEventListener('mouseleave', function(){ clearHot(); clearTip(); });
   sec.addEventListener('keydown', function(e){
@@ -2040,9 +2077,9 @@ const GEO_POS=[[37,45.9],[20.7,24.6],[20.8,24.9],[13.9,34.1],[27.6,36],[24.1,36.
     e.preventDefault();
     var idx=parseInt(t.getAttribute('data-geo'),10);
     if(isNaN(idx)) return;
-    if(hotIdx===idx){ clearHot(); clearTip(); if(picked) picked.textContent=''; return; }
+    if(hotIdx===idx){ clearHot(); clearTip(); showPicked(''); return; }
     setHot(idx); showTip(idx);
-    if(picked) picked.textContent=places[idx];
+    showPicked(places[idx]);
   });
   (function(){try{var g=document.getElementById('geo-dust');if(!g)return;var svg=g.ownerSVGElement;if(!svg)return;if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var n=16;for(var i=0;i<n;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('fill','#ffe0a0');c.setAttribute('opacity','.3');c.setAttribute('r','.4');g.appendChild(c);} var mots=[].slice.call(g.children);function spawn(m){m._x=4+Math.random()*92;m._y=9+Math.random()*46;m._a=0;} mots.forEach(spawn);function frame(){ mots.forEach(function(m){ if(!m._x)return; var k=0.012+Math.random()*0.01; m._x+=(50-m._x)*k; m._y+=(9.6-m._y)*k; m._a++; if(Math.hypot(50-m._x,9.6-m._y)<1.7||m._a>360){ spawn(m); } m.setAttribute('cx',m._x.toFixed(1)); m.setAttribute('cy',m._y.toFixed(1)); }); requestAnimationFrame(frame);} requestAnimationFrame(frame);}catch(e){} })();
 })();
